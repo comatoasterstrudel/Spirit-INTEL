@@ -205,6 +205,7 @@ class Constants
 	public static final itemDataFolder:String = "assets/data/items/";
 	public static final itemDataPrefix:String = "item_";
 	public static final itemDataPath:String = itemDataFolder + itemDataPrefix;
+	public static final maxItemCount:Int = 99;
 	// battle misc
 	public static final battleMiscGraphicPath:String = "assets/images/battlemisc/battlemisc_";
 	//

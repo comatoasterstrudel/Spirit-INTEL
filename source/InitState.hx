@@ -219,6 +219,7 @@ class InitState extends FlxState{
 		CtScript.setDefaultValue({name: "MainMenuState", value: MainMenuState});
 		CtScript.setDefaultValue({name: "GameStatus", value: GameStatus});
 		CtScript.setDefaultValue({name: "ItemData", value: ItemData});
+		CtScript.setDefaultValue({name: "Items", value: Items});
 	}
 
 	function initSave():Void

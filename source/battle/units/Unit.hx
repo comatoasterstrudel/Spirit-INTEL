@@ -317,7 +317,7 @@ class Unit extends CtSprite
 	}
 	public static function getListOfUnits():Array<String>
 	{
-		return CtUtil.stripTextFromStrings(CtUtil.findFilesInPath(Constants.unitDataFolder, [".json"], false, false), ["unit_", ".json"]);
+		return CtUtil.stripTextFromStrings(CtUtil.findFilesInPath(Constants.unitDataFolder, [".json"], false, false), [Constants.unitDataPrefix, ".json"]);
 	}
 	public static function getListOfUnlockedUnits():Array<String>
 	{

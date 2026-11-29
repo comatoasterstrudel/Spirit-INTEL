@@ -13,6 +13,8 @@ class ItemData extends CtJsonLoader
 
 	public var effects:SkillEffects;
 
+    public var single:Bool = false; // if true you can only have one of this item
+
     public function new(id:String){
         this.id = id;
                 
@@ -23,7 +25,9 @@ class ItemData extends CtJsonLoader
 
         this.selectType = data.selectType ?? "";
 
-        effects = SkillData.mapSkillEffects(data);
-		range = SkillData.mapSkillRange(data);
+        this.effects = SkillData.mapSkillEffects(data);
+		this.range = SkillData.mapSkillRange(data);
+
+        this.single = data.single ?? false;
     }
 }

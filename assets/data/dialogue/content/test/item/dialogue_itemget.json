@@ -1,0 +1,26 @@
+[
+	{
+		"speed": 0.03,
+		"diaPitch": 1,
+		"events": [],
+		"dialogue": "Hi robin i found a Ham n' Cheese sandwich on the ground do you want it?",
+		"choicerOptions": [],
+		"portrait": "raisedbrows",
+		"continueLine": false,
+		"voiceLine": "",
+		"actor": "laurin",
+		"autoSkip": false
+	},
+	{
+		"speed": 0.03,
+		"diaPitch": 1,
+		"events": [],
+		"dialogue": "Ok",
+		"choicerOptions": [],
+		"portrait": "smiletalk",
+		"continueLine": false,
+		"voiceLine": "",
+		"actor": "robin",
+		"autoSkip": false
+	}
+]

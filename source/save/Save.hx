@@ -81,9 +81,13 @@ class Save
 		// reset saved hp / mp
 		resetSavedHpMp();
 
+		//player menu
 		allowSpirits = false;
 		allowItems = false;
 		allowPatches = false;
+
+		//items
+		Items.clearItems();
 	}
 
 	public static function save(?slot:Int = -5, ?onComplete:Void->Void):Void
@@ -154,8 +158,13 @@ class Save
 		save.data.allowItems = allowItems;
 		save.data.allowPatches = allowPatches;
 
+		//items
+		save.data.items = new Map<String, Int>();
+		for(item in Items.getListOfItems()){
+			save.data.items.set(item, Items.items.get(item));
+		}
+
 		// flush
-        
 		save.flush();
 
 		trace("Finished Save (Slot " + loadedSaveSlot + ")");
@@ -269,6 +278,17 @@ class Save
 		if(save.data.allowSpirits != null) allowSpirits = save.data.allowSpirits;
 		if(save.data.allowItems != null) allowItems = save.data.allowItems;
 		if(save.data.allowPatches != null) allowPatches = save.data.allowPatches;
+
+		//items
+		if(save.data.items != null){
+			for(item in Items.getListOfItems()){
+				var savedItems:Map<String, Int> = save.data.items;
+				
+				if(savedItems.exists(item)){
+					Items.addItem(item, savedItems.get(item));
+				}
+			}
+		}
 
 		// adjust save compatability 
 		adjustSaveCompatability();

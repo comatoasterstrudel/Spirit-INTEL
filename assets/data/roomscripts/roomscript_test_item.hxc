@@ -3,3 +3,16 @@ function create(){
 
     trace(Registry.get(ItemData, "hamandcheese").name);
 }
+
+function talk_laurin(){
+    if(Items.items.get("hamandcheese") >= Constants.maxItemCount){
+        startDialogue(["test/item/dialogue_itembad"]);
+    } else {
+        startDialogue(["test/item/dialogue_itemget"]);
+        Items.addItem("hamandcheese", 1);
+    }
+}
+
+function talk_manager(){
+    startDialogue(["test/item/dialogue_itemcheck"], null, [["[[ITEM]]", Items.items.get("hamandcheese")]]);
+}

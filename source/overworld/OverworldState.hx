@@ -1229,11 +1229,12 @@ class OverworldState extends FlxState
 	 * Call this to start a dialogue box cutscene!!
 	 * @param dialogues 
 	 */
-	function startDialogue(dialogues:Array<String>, ?onComplete:Void->Void):Void
+	function startDialogue(dialogues:Array<String>, ?onComplete:Void->Void, ?textReplacements:Array<Array<String>>):Void
 	{
 		inCutsceneBeforeDialogue = inCutscene;
 		inCutscene = true;
 		dialogueBox.loadDialogueFiles(dialogues);
+		dialogueBox.setTextReplacements(textReplacements);
 		dialogueBox.openBox();
 		dialogueBox.playDialogue();
 		onDialogueComplete = onComplete;
