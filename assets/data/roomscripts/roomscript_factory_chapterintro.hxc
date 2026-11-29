@@ -8,7 +8,7 @@ var startingBeat:Int = 16;
 var endingBeat:Int = 24;
 
 var text:Array<String> = ["P", "R", "O", "L", "O", "G", "U", "E"];
-var chapterName = "Tommorow is my birthday";
+var chapterName = "Tomorrow is my birthday";
 
 var bottom:CtSprite;
 
