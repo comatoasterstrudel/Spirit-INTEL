@@ -3,18 +3,6 @@
 		"speed": 0.03,
 		"diaPitch": 1,
 		"events": [],
-		"dialogue": "...",
-		"choicerOptions": [],
-		"portrait": "frown",
-		"continueLine": false,
-		"voiceLine": "",
-		"actor": "laurin",
-		"autoSkip": false
-	},
-	{
-		"speed": 0.03,
-		"diaPitch": 1,
-		"events": [],
 		"dialogue": "Excuse me?",
 		"choicerOptions": [],
 		"portrait": "peeved_right",
