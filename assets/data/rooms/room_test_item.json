@@ -1,0 +1,5 @@
+{
+    "name": "test_item",
+    "map": "test_item",
+    "script": ["test_item"]
+}

@@ -1,0 +1,8 @@
+{
+    "name": "Hoagie",
+    "description": "Heal Massive HP for the Unit who uses this item",
+    "selectType": "self",
+    "effects": {
+        "eff_heal": 30
+    }
+}

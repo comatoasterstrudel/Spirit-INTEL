@@ -1,7 +1,5 @@
 package;
 
-import overworld.scrollingprops.ScrollingPropData;
-
 /**
  * Class that manages all of the json registries used here ..
  */
@@ -31,6 +29,10 @@ class Registry
         registry.addRegistry(
             StatusEffectData, 
             CtUtil.stripTextFromStrings(CtUtil.findFilesInPath(Constants.statusEffectDataFolder, [".json"], false, false), [Constants.statusEffectDataPrefix, ".json"])
+        );
+        registry.addRegistry(
+            ItemData, 
+            CtUtil.stripTextFromStrings(CtUtil.findFilesInPath(Constants.itemDataFolder, [".json"], false, false), [Constants.itemDataPrefix, ".json"])
         );
         registry.addRegistry(
             RoomData, 

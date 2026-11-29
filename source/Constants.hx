@@ -201,6 +201,10 @@ class Constants
 	public static final spBarMidPathBlank:String = "assets/images/gridunitplacer/gridUnitPlacer_spMid_blank.png";
 	public static final spBarBottomPathBlank:String = "assets/images/gridunitplacer/gridUnitPlacer_spBottom_blank.png";
 	public static final spBarBadPath:String = "assets/images/gridunitplacer/gridUnitPlacer_spBad.png";
+	// Items
+	public static final itemDataFolder:String = "assets/data/items/";
+	public static final itemDataPrefix:String = "item_";
+	public static final itemDataPath:String = itemDataFolder + itemDataPrefix;
 	// battle misc
 	public static final battleMiscGraphicPath:String = "assets/images/battlemisc/battlemisc_";
 	//

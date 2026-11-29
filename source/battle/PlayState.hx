@@ -1132,7 +1132,7 @@ class PlayState extends FlxState
 	{
 		unit.mp.changeValue(-skillData.mpCost);
 
-		var affectedSpaces = getAffectedSpacesForSkill(skillData, unit, grid, position);
+		var affectedSpaces = getAffectedSpacesForSkill(skillData.range, unit, grid, position);
 		
 		eventManager.addEvent(function():Void
 		{
@@ -1198,6 +1198,14 @@ class PlayState extends FlxState
 					unit.heal(effects.eff_heal);
 			});
 		}
+		if (effects.eff_mpheal > 0)
+		{
+			eventManager.addEvent(function():Void
+			{
+				if (unit != null)
+					unit.healMp(effects.eff_mpheal);
+			});
+		}
 		if (effects.eff_statuses.length > 0)
 		{
 			for (effect in effects.eff_statuses)
@@ -1235,14 +1243,14 @@ class PlayState extends FlxState
 		return(Std.int((skill.effects.eff_damage * (attackingStat / 100)) * passiveDamageMult));
 	}
 
-	public static function getAffectedSpacesForSkill(skillData:SkillData, unit:Unit, grid:Grid, position:FlxPoint)
+	public static function getAffectedSpacesForSkill(range:SkillRange, unit:Unit, grid:Grid, position:FlxPoint)
 	{
 		var affectedSpaces:Array<GridSpace> = [];
-		if (skillData.rangeX >= 1 && skillData.rangeY >= 1)
+		if (range.rangeX >= 1 && range.rangeY >= 1)
 		{
 			affectedSpaces.push(Grid.getGridSpaceFromGrid(grid, position));
 
-			for (i in 0...skillData.rangeX)
+			for (i in 0...range.rangeX)
 			{
 				var gridSpaceXNeg = Grid.getGridSpaceFromGrid(grid, FlxPoint.get(affectedSpaces[0].position.x - i, affectedSpaces[0].position.y));
 
@@ -1260,7 +1268,7 @@ class PlayState extends FlxState
 				}
 			}
 
-			for (i in 0...skillData.rangeY)
+			for (i in 0...range.rangeY)
 			{
 				var gridSpaceYNeg = Grid.getGridSpaceFromGrid(grid, FlxPoint.get(affectedSpaces[0].position.x, affectedSpaces[0].position.y - i));
 
@@ -1291,6 +1299,7 @@ class PlayState extends FlxState
 			{
 				if (switch (type)
 					{
+						case "self": (space.unit != null && space.unit.uniqueUnitID == unit.uniqueUnitID); // the space this unit is on
 						case "ally_sameRow": (unit.grid == grid
 								&& space.position.y == unit.position.y); // all allies in the same row as the current unit
 						case "enemy_sameRow": (unit.grid != grid
@@ -1450,7 +1459,7 @@ class PlayState extends FlxState
 					{
 						var skill = currentTurnUnit.skills[menuManagerPlayerUI.curSelected - (disableInspectButton ? 0 : 1)];
 
-						var affectedSpaces = getAffectedSpacesForSkill(skill, currentTurnUnit,space.grid, space.position);
+						var affectedSpaces = getAffectedSpacesForSkill(skill.range, currentTurnUnit,space.grid, space.position);
 
 						var affectedUnits:Int = 0;
 
@@ -1513,7 +1522,7 @@ class PlayState extends FlxState
 					
 					if (uiStatus == GRID_SKILL)
 					{
-						space.grid.updateFlashingSprites(getAffectedSpacesForSkill(currentTurnUnit.skills[menuManagerPlayerUI.curSelected - (disableInspectButton ? 0 : 1)],
+						space.grid.updateFlashingSprites(getAffectedSpacesForSkill(currentTurnUnit.skills[menuManagerPlayerUI.curSelected - (disableInspectButton ? 0 : 1)].range,
 							currentTurnUnit, space.grid, FlxPoint.get(space.position.x, space.position.y)));
 					}
 					else if (uiStatus == GRID_INSPECT || uiStatus == GRID_PLACER_INSPECT)

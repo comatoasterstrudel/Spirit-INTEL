@@ -223,9 +223,33 @@ class Unit extends CtSprite
 		{
 			PlayState.eventManager.finishTransaction(transactionName);
 		});
-		cast(FlxG.state, PlayState).damageTextSignal.dispatch(this, "+ " + Std.string(amount), FlxColor.LIME);
+		cast(FlxG.state, PlayState).damageTextSignal.dispatch(this, "+ " + Std.string(amount), Constants.color_hp);
 		CtSound.play(Constants.sfx_bat_heal).pitch = FlxG.random.float(.8, 1.3);
 	}
+	public function healMp(amount:Int):Void
+	{
+		if (dead)
+			return;
+		
+		var transactionName = uniqueUnitID + "_" + "healMpAnim";
+
+		if (amount < 0)
+		{
+			takeDamage(amount);
+			return;
+		}
+		
+		PlayState.eventManager.finishTransaction(transactionName);
+		var transaction = PlayState.eventManager.startTransaction(transactionName);
+		changeStat("mp", amount);
+		FlxFlicker.flicker(this, .2, 0.01, this.visible, function(f):Void // placeholder
+		{
+			PlayState.eventManager.finishTransaction(transactionName);
+		});
+		cast(FlxG.state, PlayState).damageTextSignal.dispatch(this, "+ " + Std.string(amount), Constants.color_mp);
+		CtSound.play(Constants.sfx_bat_heal).pitch = FlxG.random.float(.8, 1.3);
+	}
+
 	public function applyStatusEffect(id:String, turns:Int):Void
 	{
 		var statusData = new StatusEffect(id, turns);

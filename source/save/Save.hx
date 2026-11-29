@@ -1,7 +1,7 @@
 package save;
 
 class Save
-{
+{ 
 	// story flags
     public static var storyFlags:Map<String, StoryFlag> = [];
     
@@ -22,6 +22,11 @@ class Save
 	// these dont actually get saved
 	public static var savedUnitHP:Map<String, Int> = [];
 	public static var savedUnitMP:Map<String, Int> = [];
+
+	// allowed player menu options
+	public static var allowSpirits:Bool = false;
+	public static var allowItems:Bool = false;
+	public static var allowPatches:Bool = false;
 
     public static function init():Void{
         // add story flags
@@ -75,6 +80,10 @@ class Save
 
 		// reset saved hp / mp
 		resetSavedHpMp();
+
+		allowSpirits = false;
+		allowItems = false;
+		allowPatches = false;
 	}
 
 	public static function save(?slot:Int = -5, ?onComplete:Void->Void):Void
@@ -139,6 +148,12 @@ class Save
 		for(levelUnit in levelUnits){
 			save.data.levelUnitsExp.set(levelUnit.name, levelUnit.exp);
 		}
+
+		//player menu
+		save.data.allowSpirits = allowSpirits;
+		save.data.allowItems = allowItems;
+		save.data.allowPatches = allowPatches;
+
 		// flush
         
 		save.flush();
@@ -250,12 +265,27 @@ class Save
 		// reset saved hp / mp
 		resetSavedHpMp();
 		
+		// player menu
+		if(save.data.allowSpirits != null) allowSpirits = save.data.allowSpirits;
+		if(save.data.allowItems != null) allowItems = save.data.allowItems;
+		if(save.data.allowPatches != null) allowPatches = save.data.allowPatches;
+
+		// adjust save compatability 
+		adjustSaveCompatability();
+
 		trace("Finished Load (Slot " + loadedSaveSlot + ")");
 		if (onComplete != null)
 		{
 			onComplete();
 		}
 	}
+
+	public static function adjustSaveCompatability():Void{
+		if(Save.storyFlags.get("factory_scarymode").val_bool && !allowSpirits){
+			allowSpirits = true;
+		}
+	}
+
 	public static function isSaveStarted(slot:Int):Bool
 	{
 		var save = new FlxSave();

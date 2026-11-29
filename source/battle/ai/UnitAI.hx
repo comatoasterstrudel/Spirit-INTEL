@@ -57,7 +57,7 @@ class UnitAi
             for(space in availableSpaces){
                 var affectedSpacesWithUnits:Int = 0;
 
-                for(affectedSpace in PlayState.getAffectedSpacesForSkill(skill, unit, space.grid, space.position)){
+                for(affectedSpace in PlayState.getAffectedSpacesForSkill(skill.range, unit, space.grid, space.position)){
                     if(affectedSpace.unit != null) affectedSpacesWithUnits += 1;
                 }
 
@@ -92,7 +92,7 @@ class UnitAi
             for(space in spaces){
                 var points:Int = 0;
 
-                for(affectedSpace in PlayState.getAffectedSpacesForSkill(skill, unit, space.grid, space.position)){
+                for(affectedSpace in PlayState.getAffectedSpacesForSkill(skill.range, unit, space.grid, space.position)){
                     if(affectedSpace.unit != null){
                         var affectedUnit = affectedSpace.unit;
 

@@ -1,0 +1,8 @@
+{
+    "name": "Lemonade",
+    "description": "Heal Massive MP for the Unit who uses this item",
+    "selectType": "self",
+    "effects": {
+        "eff_mpheal": 30
+    }
+}

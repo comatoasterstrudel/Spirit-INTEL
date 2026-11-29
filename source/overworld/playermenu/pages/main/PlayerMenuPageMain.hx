@@ -14,7 +14,6 @@ class PlayerMenuPageMain extends PlayerMenuPage
         super(playerMenu, "main");
         
         initMenu();
-        addOptions();
 		polaroid = new PlayerMenuPolaroid(bg.bgCenter);
 		add(polaroid);
     }
@@ -34,22 +33,30 @@ class PlayerMenuPageMain extends PlayerMenuPage
     }
     
     function addOptions():Void{
+        menuManager.setMenuOptions([[]], true);
+
+        for(text in texts){
+            remove(text, true);
+        }
+
+        texts = cast CtUtil.destroyArrayOfSprites(cast texts);
+
         addMenuOption("Status", function():Void{
            playerMenu.addPage("status");
         });
-        
+         
         addMenuOption("Spirits", function():Void{
            playerMenu.addPage("unitselector");
-		}, Save.storyFlags.get("factory_scarymode").val_bool);
+		}, Save.allowSpirits);
         
         addMenuOption("Item", function():Void{
            // 
-		}, false);
+		}, Save.allowItems);
 
 		addMenuOption("Patches", function():Void
 		{
 			//
-		}, false);
+		}, Save.allowPatches);
         
         menuManager.setMenuOptions(menuOptions);
     }
@@ -63,8 +70,8 @@ class PlayerMenuPageMain extends PlayerMenuPage
         texts.push(text);
         
         menuOptions.push([{sprite: text, cursorDirection: LEFT, clickFunction: function(f):Void{
-					if (unlocked)
-						onClick();
+            if (unlocked)
+                onClick();
         }, cancelFunction: function(F):Void{
             removeActivePage();
             new FlxTimer().start(0.01, function(f):Void{
@@ -77,6 +84,7 @@ class PlayerMenuPageMain extends PlayerMenuPage
     override function openPage(xPos:Int):Void{
         super.openPage(xPos);
         
+        addOptions();
         for(text in texts){
             text.x = xPos + 50;
         }

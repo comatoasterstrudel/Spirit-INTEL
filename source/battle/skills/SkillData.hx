@@ -10,9 +10,8 @@ class SkillData extends CtJsonLoader
     public var iconGraphic:String;
     
 	public var selectType:String;
-    
-	public var rangeX:Int;
-	public var rangeY:Int;
+
+	public var range:SkillRange;
 
 	public var effects:SkillEffects;
 	
@@ -48,8 +47,6 @@ class SkillData extends CtJsonLoader
         this.iconGraphic = data.iconGraphic;
 
 		this.selectType = data.selectType ?? "";
-		this.rangeX = data.rangeX ?? 1;
-		this.rangeY = data.rangeY ?? 1;
 
 		if(types.contains(data.type)){
 			this.type = data.type;
@@ -65,6 +62,8 @@ class SkillData extends CtJsonLoader
 		 
 		effects = mapSkillEffects(data);
 
+		range = mapSkillRange(data);
+
 		this.mpCost = data.mpCost == null ? 0 : data.mpCost;
 
 		this.allowEmptySpaces = data.allowEmptySpaces == null ? false : data.allowEmptySpaces;
@@ -77,6 +76,7 @@ class SkillData extends CtJsonLoader
 		var effects:SkillEffects = {
 			eff_damage: data.effects.eff_damage ?? 0,
 			eff_heal: data.effects.eff_heal ?? 0,
+			eff_mpheal: data.effects.eff_mpheal ?? 0,
 			eff_statuses: StatusEffect.mapStatusParams(data.effects.eff_statuses) ?? thing,
 			eff_hpleech: data.effects.eff_hpleech == null ? 0 : data.effects.eff_hpleech,
 			eff_exactdamage: data.effects.eff_exactdamage ?? 0,
@@ -93,5 +93,17 @@ class SkillData extends CtJsonLoader
 		};
 
 		return effects;
+	}
+
+	public static function mapSkillRange(data:Dynamic):SkillRange
+	{		
+		if(data.range == null) return {rangeX: 1, rangeY: 1};
+		
+		var range:SkillRange = {
+			rangeX: data.range.rangeX ?? 1,
+			rangeY: data.effects.rangeY ?? 1,
+		};
+
+		return range;
 	}
 }

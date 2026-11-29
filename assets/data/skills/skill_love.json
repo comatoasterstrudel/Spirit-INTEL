@@ -1,6 +1,6 @@
 {
     "name": "Love",
-    "description": "Heal an allied Unit in the same Column",
+    "description": "Heal Light HP for an allied Unit in the same Column",
     "iconGraphic": "love",
     "selectType": "ally_sameColumn",
     "effects": {

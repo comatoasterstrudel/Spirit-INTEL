@@ -1,0 +1,8 @@
+{
+    "name": "Ham n' Cheese",
+    "description": "Heal Light HP for the Unit who uses this item",
+    "selectType": "self",
+    "effects": {
+        "eff_heal": 10
+    }
+}

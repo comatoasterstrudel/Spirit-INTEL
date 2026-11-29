@@ -3,8 +3,10 @@
     "description": "Kill yourself NOW.",
     "iconGraphic": "suicide",
     "selectType": "ally_all",
-    "rangeX": 99,
-    "rangeY": 99,
+    "range": {
+        "rangeX": 99,
+        "rangeY": 99
+    },
     "effects": {
         "eff_damage": 99999 
     },

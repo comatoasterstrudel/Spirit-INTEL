@@ -849,6 +849,7 @@ function startEndOfTutorialCutscene():Void{
 			character_player.facing = DOWN;
 
 			Save.storyFlags.get("factory_scarymode").val_bool = true;
+			Save.allowSpirits = true;
 
 			OverworldState.lastTransitionTime = 0.5;
 
