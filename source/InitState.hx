@@ -77,7 +77,7 @@ class InitState extends FlxState{
 		CtControls.registerControl({id: "right", inputKey: [RIGHT, D], inputPad: [DPAD_RIGHT, LEFT_STICK_DIGITAL_RIGHT]});
 		CtControls.registerControl({id: "up", inputKey: [UP, W], inputPad: [DPAD_UP, LEFT_STICK_DIGITAL_UP]});
 		CtControls.registerControl({id: "down", inputKey: [DOWN, S], inputPad: [DPAD_DOWN, LEFT_STICK_DIGITAL_DOWN]});
-		CtControls.registerControl({id: "accept", inputKey: [Z, ENTER], inputPad: [A]});
+		CtControls.registerControl({id: "accept", inputKey: [Z, ENTER, SPACE], inputPad: [A]});
 		CtControls.registerControl({id: "cancel", inputKey: [X, BACKSPACE], inputPad: [B]});
 		CtControls.registerControl({id: "skipDialogue", inputKey: [C, SEVEN], inputPad: [Y]});
 		CtControls.registerControl({id: "exit", inputKey: [ESCAPE], inputPad: [START]});
