@@ -1,6 +1,8 @@
 {
-    "name": "Ham n' Cheese",
+    "name": "Ham N' Cheese",
     "description": "Heal Light HP for the Unit who uses this item",
+    "usableInOverworld": true,
+    "owDescription": "Heal Light HP for a Unit",
     "smallIcon": "sandwich",
     "categories": [
         "HP"

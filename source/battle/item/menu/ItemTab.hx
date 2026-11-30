@@ -23,7 +23,7 @@ class ItemTab extends FlxSpriteGroup
         this.data = cast Registry.get(ItemData, item);
         this.bg = bg;
 
-        tabbg = new CtSprite().createColorBlock(280, 110, FlxColor.RED);
+        tabbg = new CtSprite().createColorBlock(320, 110, FlxColor.RED);
         tabbg.lerpManager.lerpY = true;
         tabbg.visible = false;
         add(tabbg);
@@ -42,7 +42,8 @@ class ItemTab extends FlxSpriteGroup
         add(quantityText);
 
         if(data.smallIcon != ""){
-            smallIcon = new CtSprite(0,0,false).createFromImage(Constants.itemSmallIconPath + data.smallIcon + ".png");
+            smallIcon = new CtSprite().createFromImage(Constants.itemSmallIconPath + data.smallIcon + ".png");
+            smallIcon.antialiasing = false;
             add(smallIcon);
         }
 

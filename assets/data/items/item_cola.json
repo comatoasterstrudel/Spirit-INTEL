@@ -1,6 +1,8 @@
 {
     "name": "Cola",
     "description": "Heal Medium MP for the Unit who uses this item",
+    "usableInOverworld": true,
+    "owDescription": "Heal Medium MP for a Unit",
     "smallIcon": "drink",
     "categories": [
         "MP"

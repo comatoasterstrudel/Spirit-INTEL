@@ -7,9 +7,9 @@ class PlayerMenuPageItems extends PlayerMenuPage
     public function new(playerMenu:PlayerMenu):Void{
         super(playerMenu, "items");
         
-        makeBg(800, 550);
+        makeBg(950, 550);
 
-        menu = new ItemsMenu(bg.bgCenter);
+        menu = new ItemsMenu(bg.bgCenter, false);
         add(menu);
     }
     

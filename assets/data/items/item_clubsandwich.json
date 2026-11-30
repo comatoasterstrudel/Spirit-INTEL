@@ -1,6 +1,8 @@
 {
     "name": "Club Sandwich",
     "description": "Heal Medium HP for the Unit who uses this item",
+    "usableInOverworld": true,
+    "owDescription": "Heal Medium HP for a Unit",
     "smallIcon": "sandwich",
     "categories": [
         "HP"

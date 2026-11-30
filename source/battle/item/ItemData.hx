@@ -6,9 +6,13 @@ class ItemData extends CtJsonLoader
 
     public var name:String;
     public var description:String;
+    
+    public var usableInOverworld:Bool;
+    public var owDescription:String;
 
     public var smallIcon:String;
-    
+    public var bigIcon:String;
+
     public var categories:Array<String> = [];
 
     public var selectType:String;
@@ -27,8 +31,12 @@ class ItemData extends CtJsonLoader
         this.name = data.name ?? "";
         this.description = data.description ?? "";
 
+        this.usableInOverworld = data.usableInOverworld ?? false;
+        this.owDescription = data.owDescription ?? "";
+
         this.smallIcon = data.smallIcon ?? "";
-        
+        this.bigIcon = data.bigIcon ?? "";
+
         this.categories = data.categories ?? cast [];
         this.categories.insert(0, "All");
 
