@@ -2,6 +2,9 @@
     "name": "Ham n' Cheese",
     "description": "Heal Light HP for the Unit who uses this item",
     "smallIcon": "sandwich",
+    "categories": [
+        "HP"
+    ],
     "selectType": "self",
     "effects": {
         "eff_heal": 10

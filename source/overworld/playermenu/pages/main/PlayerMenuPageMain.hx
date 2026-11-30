@@ -51,7 +51,7 @@ class PlayerMenuPageMain extends PlayerMenuPage
         
         addMenuOption("Items", function():Void{
            playerMenu.addPage("items");
-		}, Save.allowItems);
+		}, Save.allowItems && Items.getListOfAvailableItems().length >= 1);
 
 		addMenuOption("Patches", function():Void
 		{

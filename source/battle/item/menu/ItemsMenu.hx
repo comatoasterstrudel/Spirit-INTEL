@@ -5,6 +5,8 @@ class ItemsMenu extends FlxSpriteGroup
     var itemTexts:FlxSpriteGroup;
     var itemTextsMap:Map<String, ItemTab> = [];
 
+    var curItems:Array<String> = [];
+
     var cursor:Cursor;
     var menuManager:CtMenuManager;
 
@@ -61,7 +63,9 @@ class ItemsMenu extends FlxSpriteGroup
         //add current items
         var options:Array<Array<CtMenuOption>> = [];
 
-        for(item in getItemsInCategory(category)){
+        curItems = getItemsInCategory(category);
+
+        for(item in curItems){
             var tab:ItemTab = cast itemTextsMap.get(item);
             tab.adjustQuantity();
             tab.revive();
@@ -74,8 +78,8 @@ class ItemsMenu extends FlxSpriteGroup
     function updateTabPositions(snap:Bool = false):Void{
         var counter:Int = 0;
 
-        for(tab in itemTexts){
-            var text:ItemTab = cast tab;
+         for(item in curItems){
+            var text:ItemTab = cast itemTextsMap.get(item);
 
             if(!text.alive) return;
 
@@ -92,13 +96,22 @@ class ItemsMenu extends FlxSpriteGroup
 
     function getItemsInCategory(category:String):Array<String>
     {
-        //return Items.getListOfAvailableItems();
+        var trueList:Array<String> = [];
 
-        return Items.getListOfItems();
+        var list = Items.getListOfAvailableItems();
+
+        for(item in list){
+            var data:ItemData = Registry.get(ItemData, item);
+            if(data.categories.contains(category)){
+                trueList.push(item);
+            }
+        }
+
+        return trueList;
     }
 
     public function openMenu():Void{
-        updateAvailableItems("all");
+        updateAvailableItems("All");
         updateTabPositions(true);
     }
 

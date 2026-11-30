@@ -8,6 +8,8 @@ class ItemData extends CtJsonLoader
     public var description:String;
 
     public var smallIcon:String;
+    
+    public var categories:Array<String> = [];
 
     public var selectType:String;
 
@@ -27,6 +29,9 @@ class ItemData extends CtJsonLoader
 
         this.smallIcon = data.smallIcon ?? "";
         
+        this.categories = data.categories ?? cast [];
+        this.categories.insert(0, "All");
+
         this.selectType = data.selectType ?? "";
 
         this.effects = SkillData.mapSkillEffects(data);

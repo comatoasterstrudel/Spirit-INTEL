@@ -207,6 +207,10 @@ class Constants
 	public static final itemDataPath:String = itemDataFolder + itemDataPrefix;
 	public static final maxItemCount:Int = 99;
 	public static final itemSmallIconPath:String = "assets/images/itemsmall/itemsmall_";
+	public static final itemCategories:Array<String> = [
+		"HP",
+		"MP"
+	];
 	// battle misc
 	public static final battleMiscGraphicPath:String = "assets/images/battlemisc/battlemisc_";
 	//

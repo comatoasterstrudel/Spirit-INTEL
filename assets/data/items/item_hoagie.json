@@ -2,6 +2,9 @@
     "name": "Hoagie",
     "description": "Heal Massive HP for the Unit who uses this item",
     "smallIcon": "sandwich",
+    "categories": [
+        "HP"
+    ],
     "selectType": "self",
     "effects": {
         "eff_heal": 30

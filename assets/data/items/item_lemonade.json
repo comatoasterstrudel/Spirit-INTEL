@@ -2,6 +2,9 @@
     "name": "Lemonade",
     "description": "Heal Massive MP for the Unit who uses this item",
     "smallIcon": "drink",
+    "categories": [
+        "MP"
+    ],
     "selectType": "self",
     "effects": {
         "eff_mpheal": 30

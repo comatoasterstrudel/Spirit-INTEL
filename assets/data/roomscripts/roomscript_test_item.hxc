@@ -1,7 +1,5 @@
 function create(){
     Save.allowItems = true; 
-
-    trace(Registry.get(ItemData, "hamandcheese").name);
 }
 
 function talk_laurin(){
