@@ -6,5 +6,6 @@ class Cursor extends CtSprite
 		super(0, 0, false);
         
 		createFromImage(path);
+    antialiasing = false;
     }
 }

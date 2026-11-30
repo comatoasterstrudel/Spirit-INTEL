@@ -7,6 +7,8 @@ class ItemData extends CtJsonLoader
     public var name:String;
     public var description:String;
 
+    public var smallIcon:String;
+
     public var selectType:String;
 
 	public var range:SkillRange;
@@ -23,6 +25,8 @@ class ItemData extends CtJsonLoader
         this.name = data.name ?? "";
         this.description = data.description ?? "";
 
+        this.smallIcon = data.smallIcon ?? "";
+        
         this.selectType = data.selectType ?? "";
 
         this.effects = SkillData.mapSkillEffects(data);

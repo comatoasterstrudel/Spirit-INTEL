@@ -1,6 +1,7 @@
 {
     "name": "Club Sandwich",
     "description": "Heal Medium HP for the Unit who uses this item",
+    "smallIcon": "sandwich",
     "selectType": "self",
     "effects": {
         "eff_heal": 20

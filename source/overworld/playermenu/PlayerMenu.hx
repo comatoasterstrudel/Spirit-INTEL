@@ -17,6 +17,7 @@ class PlayerMenu extends FlxSubState
     public var page_status:PlayerMenuPageStatus;
     public var page_unitselector:PlayerMenuPageUnitSelector;
     public var page_unitstatus:PlayerMenuPageUnitStatus;
+    public var page_items:PlayerMenuPageItems;
 
     public var onStart = new FlxSignal();
     public var onExit = new FlxSignal();
@@ -89,6 +90,10 @@ class PlayerMenu extends FlxSubState
         page_unitstatus = new PlayerMenuPageUnitStatus(this);
         pageGroup.add(page_unitstatus);
         pages.push(page_unitstatus);
+
+        page_items = new PlayerMenuPageItems(this);
+        pageGroup.add(page_items);
+        pages.push(page_items);
     }
     
     public function addPage(tag:String):Void{

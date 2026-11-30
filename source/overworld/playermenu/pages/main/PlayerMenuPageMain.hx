@@ -49,8 +49,8 @@ class PlayerMenuPageMain extends PlayerMenuPage
            playerMenu.addPage("unitselector");
 		}, Save.allowSpirits);
         
-        addMenuOption("Item", function():Void{
-           // 
+        addMenuOption("Items", function():Void{
+           playerMenu.addPage("items");
 		}, Save.allowItems);
 
 		addMenuOption("Patches", function():Void

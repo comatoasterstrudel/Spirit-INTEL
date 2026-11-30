@@ -1,6 +1,7 @@
 {
     "name": "Bottled Water",
     "description": "Heal Light MP for the Unit who uses this item",
+    "smallIcon": "drink",
     "selectType": "self",
     "effects": {
         "eff_mpheal": 10
