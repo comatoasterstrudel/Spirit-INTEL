@@ -2,7 +2,7 @@
     "name": "Lemonade",
     "description": "Heal Massive MP for the Unit who uses this item",
     "usableInOverworld": true,
-    "owDescription": "Heal Massive HP for a Unit",
+    "owDescription": "Heal Massive MP for a Unit",
     "smallIcon": "drink",
     "categories": [
         "MP"

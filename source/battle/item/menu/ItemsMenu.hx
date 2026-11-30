@@ -10,12 +10,24 @@ class ItemsMenu extends FlxSpriteGroup
     var cursor:Cursor;
     var menuManager:CtMenuManager;
 
+    var menuManagerHoriz:CtMenuManager;
+
+    var curCategory:String = "All";
+
+    // right side
     var rightBg:CtSprite;
+    var realRightBg:CtSprite;
+    var topRight:CtSprite;
     var itemIcon:CtSprite;
+    var itemIconShadow:CtSprite;
     var itemName:CtText;
     var inBattleText:CtText;
     var notBattleText:CtText;
 
+    // top
+    var topBg:CtSprite;
+    var topTexts:Array<CtText> = [];
+    
     var bg:CtSprite;
     var inBattle:Bool;
 
@@ -25,16 +37,41 @@ class ItemsMenu extends FlxSpriteGroup
         this.bg = bg;
         this.inBattle = inBattle;
 
-        rightBg = new CtSprite().createFromImage(Constants.itemMenuBgPath);
-        rightBg.alpha = .6;
+        setupMenu();
+
+        createTexts();
+
+        // top
+        topBg = new CtSprite().createColorBlock(630, 50, FlxColor.GRAY);
+        topBg.alpha = .9;
+        add(topBg);
+
+        createTopTexts();
+
+        // right side
+        rightBg = new CtSprite().createColorBlock(434, 630, FlxColor.RED);
+        rightBg.visible = false; // just for positioning
         add(rightBg);
+
+        realRightBg = new CtSprite().createFromImage(Constants.itemMenuBgPath);
+        realRightBg.antialiasing = false;
+        add(realRightBg);
+
+        topRight = new CtSprite().createFromImage(Constants.itemMenuTopRightPath);
+        topRight.antialiasing = false;
+        add(topRight);
+
+        itemIconShadow = new CtSprite();
+        itemIconShadow.antialiasing = false;
+        itemIconShadow.alpha = .6;
+        add(itemIconShadow);
 
         itemIcon = new CtSprite();
         itemIcon.antialiasing = false;
         add(itemIcon);
 
         itemName = new CtText();
-        itemName.setFormat(Constants.fontName, 35, FlxColor.WHITE);
+        itemName.setFormat(Constants.fontName, 45, FlxColor.WHITE);
         add(itemName);
 
         inBattleText = new CtText();
@@ -49,9 +86,7 @@ class ItemsMenu extends FlxSpriteGroup
             add(notBattleText);
         }
 
-        createTexts();
-        setupMenu();
-        updateAvailableItems("all");
+        updateAvailableItems(curCategory);
 
         updateSprPositions();
     }
@@ -63,6 +98,7 @@ class ItemsMenu extends FlxSpriteGroup
         updateSprPositions();
 
         menuManager.update();
+        menuManagerHoriz.update();
     }
 
     /**
@@ -81,13 +117,48 @@ class ItemsMenu extends FlxSpriteGroup
         }
     }
 
+    function createTopTexts():Void{
+        var categories:Array<String> = ["All"];
+
+        for(category in Constants.itemCategories){
+            categories.push(category);
+        }
+
+        var options:Array<CtMenuOption> = [];
+
+        for(category in categories){
+            var text = new CtText(0,0,category);
+            text.setFormat(Constants.fontName, 25, FlxColor.BLACK);
+            add(text);
+
+            topTexts.push(text);
+
+            options.push({sprite: text, hoverFunction: function(f):Void{
+                if(!text.visible){
+                    text.visible = true;
+                    updateAvailableItems(category);
+                    updateTabPositions(true);
+                    menuManager.updateCursorWithOption(menuManager.menuOptions[menuManager.curRack][menuManager.curSelected]);
+                }
+            }, nonHoverFunction: function(f):Void{
+                text.visible = false;
+            }});
+        }
+
+        menuManagerHoriz.setMenuOptions([options]);
+    }
+
     function setupMenu():Void{
         menuManager = new CtMenuManager();
 		cursor = new Cursor(Constants.cursorArrowGraphic);
-		add(menuManager.addCursor(cursor, 80, false, true));            
+		add(menuManager.addCursor(cursor, 80, false, true));  
+        
+        menuManagerHoriz = new CtMenuManager();
     }
 
     function updateAvailableItems(category:String):Void{
+        curCategory = category;
+        
         //reset stuff first
         menuManager.setMenuOptions([[]]);
 
@@ -128,24 +199,42 @@ class ItemsMenu extends FlxSpriteGroup
             }
 
             counter += 1;
+            
+            text.updatePositions();
         }
     }
 
     function updateSprPositions():Void{
+        // top
+        topBg.setPosition(bg.x - 30, bg.y - 20);
+        
+        for(text in topTexts){
+            CtUtil.centerSpriteOnSprite(text, topBg, true, true);
+        }
+
+        // right side
         CtUtil.centerSpriteOnSprite(rightBg, bg, false, true);
-        rightBg.x = bg.x + bg.width - rightBg.width + 30;
+        rightBg.x = bg.x + bg.width - rightBg.width + 60;
 
         CtUtil.centerSpriteOnSprite(itemIcon, rightBg, true, false);
-        itemIcon.y = rightBg.y + 80;
+        itemIcon.y = rightBg.y + 40;
+
+        itemIconShadow.setPosition(itemIcon.x, itemIcon.y + 15);
 
         CtUtil.centerSpriteOnSprite(itemName, rightBg, true, false);
-        itemName.y = itemIcon.y + itemIcon.height + 10;
+        itemName.y = itemIcon.y + itemIcon.height + 60;
 
         CtUtil.centerSpriteOnSprite(inBattleText, rightBg, true, false);
-        inBattleText.y = rightBg.y + 340;
+        inBattleText.y = rightBg.y + 360;
 
         CtUtil.centerSpriteOnSprite(notBattleText, rightBg, true, false);
-        notBattleText.y = rightBg.y + 450;
+        notBattleText.y = rightBg.y + 470;
+
+        CtUtil.centerSpriteOnSprite(realRightBg, bg, false, true);
+        realRightBg.x = bg.x + bg.width - realRightBg.width + 20;
+        realRightBg.y += 6;
+
+        topRight.setPosition(bg.x + bg.width, bg.y - topRight.height);
     }
 
     function updateRightSide(item:String):Void{
@@ -158,6 +247,9 @@ class ItemsMenu extends FlxSpriteGroup
         } else {
             itemIcon.createFromImage(Constants.itemBigIconPath + "placeholder.png");
         }
+
+        itemIconShadow.loadGraphicFromSprite(itemIcon);
+        itemIconShadow.color = FlxColor.BLACK;
 
         itemName.text = data.name;
 
@@ -199,15 +291,17 @@ class ItemsMenu extends FlxSpriteGroup
     }
 
     public function openMenu():Void{
-        updateAvailableItems("All");
+        updateAvailableItems(curCategory);
         updateTabPositions(true);
     }
 
     public function activate():Void{
         menuManager.enable();
+        menuManagerHoriz.enable();
     }
 
     public function deactivate():Void{
         menuManager.disable();
+        menuManagerHoriz.disable();
     }
 }

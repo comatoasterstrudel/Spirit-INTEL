@@ -13,7 +13,7 @@ class Items
     public static function addItem(item:String, ?amount:Int = 1):Void{
         var data:ItemData = cast Registry.get(ItemData, item);
 
-        items.set(item, Std.int(FlxMath.bound(items.get(item) + amount, 0, data.single ? 1 : Constants.maxItemCount)));
+        items.set(item, Std.int(FlxMath.bound(items.get(item) + amount, 0, data.single ? 1 : null)));
     }
 
     public static function removeItem(item:String, ?amount:Int = 1):Void{

@@ -1,0 +1,38 @@
+[
+	{
+		"speed": 0.03,
+		"diaPitch": 1,
+		"events": [],
+		"dialogue": "Hey its me its robiny",
+		"choicerOptions": [],
+		"portrait": "work_sleepyshock",
+		"continueLine": false,
+		"voiceLine": "",
+		"actor": "robin",
+		"autoSkip": false
+	},
+	{
+		"dialogue": " i'll give you [[WAVE]]everything!!![[ENDWAVE]]",
+		"events": [],
+		"continueLine": true,
+		"portrait": "work_smiletalk",
+		"diaPitch": 1,
+		"actor": "robin",
+		"choicerOptions": [],
+		"autoSkip": false,
+		"voiceLine": "",
+		"speed": 0.03
+	},
+	{
+		"dialogue": "Oh",
+		"events": [],
+		"continueLine": false,
+		"portrait": "snark_right",
+		"diaPitch": 1,
+		"actor": "robin",
+		"choicerOptions": [],
+		"voiceLine": "",
+		"autoSkip": false,
+		"speed": 0.03
+	}
+]
