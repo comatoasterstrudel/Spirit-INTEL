@@ -52,11 +52,11 @@ class BottomBar extends FlxSpriteGroup
 		inspect.kill();
 		add(inspect);
 		
-		endTurn = new CtSprite(1050, 567).createFromImage(Constants.endTurnButtonGraphicPath);
+		endTurn = new CtSprite(Constants.endTurnPositionX, 567).createFromImage(Constants.endTurnButtonGraphicPath);
 		endTurn.kill();
 		add(endTurn);
 
-		status = new CtSprite(1050, 567).createFromImage(Constants.statusButtonGraphicPath);
+		status = new CtSprite(Constants.endTurnPositionX, 567).createFromImage(Constants.statusButtonGraphicPath);
 		status.kill();
 		add(status);
 

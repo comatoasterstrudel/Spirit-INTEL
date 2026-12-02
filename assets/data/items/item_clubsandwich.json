@@ -4,6 +4,7 @@
     "usableInOverworld": true,
     "owDescription": "Heal Medium HP for a Unit",
     "smallIcon": "sandwich",
+    "bigIcon": "clubsandwich",
     "categories": [
         "HP"
     ],
