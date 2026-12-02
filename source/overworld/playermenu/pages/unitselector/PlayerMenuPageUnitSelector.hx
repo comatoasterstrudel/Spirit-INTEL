@@ -16,7 +16,7 @@ class PlayerMenuPageUnitSelector extends PlayerMenuPage
         tabs = new FlxSpriteGroup();
         add(tabs);
 
-        var unlockedUnits = Unit.getListOfUnlockedUnits();
+        var unlockedUnits = Unit.sortListOfUnits(Unit.getListOfUnlockedUnits());
 
         #if fillUnitSelector
         unlockedUnits = ["chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair"];

@@ -34,6 +34,10 @@ class UnitData extends CtJsonLoader
 	public var turns:Int;
 	public var turnSpeed:Array<Null<Int>>;
 
+	public var playable:Bool;
+
+	public var sort:Int;
+
     public function new(id:String){
         this.id = id;
                 
@@ -68,5 +72,9 @@ class UnitData extends CtJsonLoader
 
 		this.turns = Std.int(FlxMath.bound(data.turns == null ? 1 : data.turns, 0));
 		this.turnSpeed = data.turnSpeed == null ? [] : data.turnSpeed;
+
+		this.playable = data.playable ?? true;
+
+		this.sort = Std.int(FlxMath.bound(data.sort, 0)) ?? 0;
     }
 }

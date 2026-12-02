@@ -315,10 +315,22 @@ class Unit extends CtSprite
 			}
 		}
 	}
+
+	public function getPassiveEffects():Array<PassiveSkillEffects>{
+		var passiveEffects:Array<PassiveSkillEffects> = [];
+
+		for(status in statuses){
+			passiveEffects.push(status.data.passiveEffects);
+		}
+
+		return passiveEffects;
+	}
+
 	public static function getListOfUnits():Array<String>
 	{
 		return CtUtil.stripTextFromStrings(CtUtil.findFilesInPath(Constants.unitDataFolder, [".json"], false, false), [Constants.unitDataPrefix, ".json"]);
 	}
+	
 	public static function getListOfUnlockedUnits():Array<String>
 	{
 		var list = getListOfUnits();
@@ -332,13 +344,67 @@ class Unit extends CtSprite
 		return(trueList);
 	}
 
-	public function getPassiveEffects():Array<PassiveSkillEffects>{
-		var passiveEffects:Array<PassiveSkillEffects> = [];
+	public static function getListOfPlayableUnits():Array<String>
+	{
+		var ogList = getListOfUnits();
 
-		for(status in statuses){
-			passiveEffects.push(status.data.passiveEffects);
+		var newList:Array<String> = [];
+
+		for(unit in ogList){
+			if(cast(Registry.get(UnitData, unit), UnitData).playable) newList.push(unit);
 		}
 
-		return passiveEffects;
+		return newList;
+	}
+
+	public static function sortListOfUnits(list:Array<String>):Array<String>
+    {
+        var duplicatedList:Array<String> = [];
+
+        for(unit in list){
+            duplicatedList.push(unit);
+        }
+        
+        var trueList:Array<String> = [];
+        
+        while(trueList.length < list.length){ 
+            if(duplicatedList.length <= 0) break;
+
+            var smallest:String = "";
+            var smallestNum:Int = 0;
+
+            var sortedOnce:Bool = false;
+
+            for(unit in duplicatedList){
+                var data:UnitData = Registry.get(UnitData, unit);
+
+                if(!sortedOnce || data.sort <= smallestNum){
+                    smallestNum = data.sort;
+                    smallest = unit;
+                }
+
+                sortedOnce = true;
+            }
+            
+            duplicatedList.remove(smallest);
+            trueList.push(smallest);
+        }   
+
+        return trueList;
+    }
+
+	public static function getUnitNumber(unit:String):Int
+	{
+		var num:Int = -1;
+		
+		var list = sortListOfUnits(getListOfPlayableUnits());
+
+		for(i in 0...list.length){
+			if(list[i] == unit) {
+				num = i+1;
+				break;
+			}
+		}
+		return num;
 	}
 }

@@ -149,7 +149,7 @@ class GridUnitPlacer extends FlxSpriteGroup
         unitIcons.alpha = 0;
         add(unitIcons);
         
-		var listOfUnits:Array<String> = Unit.getListOfUnlockedUnits();
+		var listOfUnits:Array<String> = Unit.sortListOfUnits(Unit.getListOfUnlockedUnits());
         
         #if forceUnitPlacerUnits
         listOfUnits = ["chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", "chair", ];

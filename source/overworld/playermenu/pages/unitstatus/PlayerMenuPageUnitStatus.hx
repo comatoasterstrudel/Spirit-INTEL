@@ -7,6 +7,8 @@ class PlayerMenuPageUnitStatus extends PlayerMenuPage
     var nameText:CtText;
     var lvlText:CtText;
     
+    var numText:CtText;
+
     var unitSprite:CtSprite; 
 
     var hpBar:UnitSelectorBar;
@@ -37,6 +39,10 @@ class PlayerMenuPageUnitStatus extends PlayerMenuPage
         lvlText = new CtText(0, 0, "");
 		lvlText.setFormat(Constants.fontName, 40, FlxColor.GRAY);
 		add(lvlText);
+
+        numText = new CtText(0, 0, "");
+		numText.setFormat(Constants.fontName, 50, FlxColor.GRAY.getLightened(.5));
+		add(numText);
 
         unitSprite = new CtSprite();
         unitSprite.antialiasing = false;
@@ -188,6 +194,8 @@ class PlayerMenuPageUnitStatus extends PlayerMenuPage
 
         menuManager.setMenuOptions([menuOptions]);
 
+        numText.text = "# " + StringTools.lpad(Std.string(Unit.getUnitNumber(unit)), "0", 2);
+
         positionStuff();
 	}
 
@@ -195,6 +203,9 @@ class PlayerMenuPageUnitStatus extends PlayerMenuPage
         nameText.setPosition(bg.bgCenter.x + 10, bg.bgCenter.y + 10);
         lvlText.setPosition(nameText.x + nameText.width + 10, nameText.y + nameText.height - lvlText.height);
 
+        numText.y = nameText.y + nameText.height - numText.height;
+        numText.x = bg.bgCenter.x + bg.bgCenter.width - numText.width - 5;
+        
         unitSprite.setPosition(bg.bgCenter.x + bg.bgCenter.width - unitSprite.width + 15, bg.bgCenter.y + bg.bgCenter.height - unitSprite.height + 20);
 
         hpBar.bar.setPosition(nameText.x, nameText.y + nameText.height + 20);

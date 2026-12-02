@@ -17,5 +17,6 @@
     "ai_buff": 1,
     "isBoss": true,
     "turns": 2,
-    "turnSpeed": [-9999, 9999]
+    "turnSpeed": [-9999, 9999],
+    "playable": false
 }

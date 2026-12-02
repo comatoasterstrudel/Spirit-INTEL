@@ -115,7 +115,7 @@ class UnitSelectorTab extends FlxSpriteGroup
     }
 
     public function updatePositions(enabled:Bool):Void{
-        baseSprite.x = page.bg.bgCenter.x + 65;
+        baseSprite.x = page.bg.bgCenter.x + 70;
 
         unitIcon.setPosition(baseSprite.x, baseSprite.y);
 

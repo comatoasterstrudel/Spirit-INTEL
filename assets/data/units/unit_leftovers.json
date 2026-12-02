@@ -14,5 +14,6 @@
     "ai_healing": 1.3,
     "ai_debuff": 1,
     "ai_buff": 2,
-    "spCost": 4
+    "spCost": 4,
+    "sort": 400
 }
