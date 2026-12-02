@@ -36,6 +36,19 @@ class Items
         return list;
 	}
 
+    public static function getListOfAvailableBattleItems():Array<String>
+    {
+        var list:Array<String> = [];
+
+        for(item in getListOfAvailableItems()){
+            var data:ItemData = cast Registry.get(ItemData, item);
+
+            if(data.usableInBattle) list.push(item);
+        }
+
+        return list;
+    }
+
     public static function sortListOfItems(list:Array<String>):Array<String>
     {
         var duplicatedList:Array<String> = [];

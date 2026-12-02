@@ -30,4 +30,6 @@ enum UIStatus{
 	SEEING_SKILLS;
 
 	SEEING_SKILLS_PLACER;
+
+    GRID_ITEM;
 }

@@ -5,6 +5,8 @@ class ItemData extends CtJsonLoader
     public var id:String;
 
     public var name:String;
+
+    public var usableInBattle:Bool;
     public var description:String;
     
     public var usableInOverworld:Bool;
@@ -31,6 +33,8 @@ class ItemData extends CtJsonLoader
         super(Constants.itemDataPath + id + '.json', Constants.itemDataPath + 'hamandcheese.json');
 
         this.name = data.name ?? "";
+
+        this.usableInBattle = data.usableInBattle ?? false;
         this.description = data.description ?? "";
 
         this.usableInOverworld = data.usableInOverworld ?? false;

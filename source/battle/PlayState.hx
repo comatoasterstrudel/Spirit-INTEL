@@ -111,6 +111,22 @@ class PlayState extends FlxState
 	// groverhouse
 	var loadBearingUnitKilled:Bool = false;
 
+	//ITEMS
+
+	/**
+	 * Is the item button active at all?
+	**/
+	var itemsAllowed:Bool = Save.allowItems;
+ 
+	/**
+	 *  should items be allowed this turn?
+	**/
+	var itemsActive:Bool = false;
+
+	var itemsMenu:PlayerMenuPageItems;
+	var itemsMenuBg:CtSprite;
+	var currentItem:String = "";
+
 	override public function create()
 	{
 		//no more lag on victory screen
@@ -377,6 +393,26 @@ class PlayState extends FlxState
 		statusEffectInfoBox = new StatusEffectInfoBox();
 		statusEffectInfoBox.camera = camGame;
 		statusEffectInfoBox.kill();
+
+		itemsMenuBg = new CtSprite().createColorBlock(FlxG.width, FlxG.height, FlxColor.WHITE);
+		itemsMenuBg.alpha = .75;
+		itemsMenuBg.camera = camUI;
+		itemsMenuBg.kill();
+		add(itemsMenuBg);
+
+		itemsMenu = new PlayerMenuPageItems(null, true);
+		itemsMenu.removeActivePage();
+        itemsMenu.camera = camUI;
+        itemsMenu.kill();
+		add(itemsMenu);
+
+		itemsMenu.exitSignal.add(function():Void{
+			closeItemsMenu();
+		});
+
+		itemsMenu.clickSignal.add(function(item:String):Void{
+			startUsingItem(item);
+		});
 	}
 
 	/**
@@ -656,6 +692,10 @@ class PlayState extends FlxState
 					return;
 				}
 
+				itemsActive = checkItemValidity();
+				
+				bottomBar.itemsActive = itemsActive;
+
 				if (currentTurnUnit.controllable){
 					bottomBar.addMenu();
 					if(disableEndTurnButton){
@@ -798,6 +838,24 @@ class PlayState extends FlxState
 			menuOptions[0].push(i);
 		}
 
+		if(itemsAllowed){
+			menuOptions[0].push({
+				sprite: bottomBar.item,
+				cursorDirection: UP,
+				clickFunction: function(spr:FlxSprite):Void{
+					if(itemsActive){
+						openItemsMenu();
+					} else {
+						bottomBar.updateText("[[GRAY]](NO ITEMS!)[[GRAY]]");
+						bottomBar.shakeText();
+					}
+				},
+				hoverFunction: function(f):Void{
+					bottomBar.updateText("Use an item");
+				}
+			});
+		}
+
 		if(!disableEndTurnButton){
 			menuOptions[0].push({
 				sprite: bottomBar.endTurn,
@@ -918,7 +976,7 @@ class PlayState extends FlxState
 									addGridSelector();		
 								});
 							} else {
-								bottomBar.updateText(" [[DARKBLUE]](NOT ENOUGH MP!)[[DARKBLUE]]");
+								bottomBar.updateText("[[DARKBLUE]](NOT ENOUGH MP!)[[DARKBLUE]]");
 								bottomBar.shakeText();
 								i.shakeBox();
 							}
@@ -1128,11 +1186,24 @@ class PlayState extends FlxState
 	 * @param grid which grid
 	 * @param position where on the grid its being used
 	 */
-	function useSkill(skillData:SkillData, unit:Unit, grid:Grid, position:FlxPoint, ?onFinish:Void->Void):Void
+	function useSkill(?skillData:SkillData, ?effects:SkillEffects, ?range:SkillRange, unit:Unit, grid:Grid, position:FlxPoint, ?onFinish:Void->Void):Void
 	{
-		unit.mp.changeValue(-skillData.mpCost);
+		var trueRange:SkillRange = null;
+		var trueEffects:SkillEffects;
+		var mpCost:Int = 0;
 
-		var affectedSpaces = getAffectedSpacesForSkill(skillData.range, unit, grid, position);
+		if(skillData != null){
+			trueRange = skillData.range;
+			trueEffects = skillData.effects;
+			mpCost = skillData.mpCost;
+		} else {
+			trueRange = range;
+			trueEffects = effects;
+		}
+
+		unit.mp.changeValue(-mpCost);
+
+		var affectedSpaces = getAffectedSpacesForSkill(trueRange, unit, grid, position);
 		
 		eventManager.addEvent(function():Void
 		{
@@ -1140,7 +1211,7 @@ class PlayState extends FlxState
 			{
 				if (space.unit != null)
 				{ // this has a unit on it !!!
-					applySkillEffects(space.unit, unit, skillData.effects, skillData);
+					applySkillEffects(space.unit, unit, trueEffects, skillData);
 				}
 			}
 		});
@@ -1422,7 +1493,14 @@ class PlayState extends FlxState
 					gridUnitPlacer.activate();
 				}
 			});
+		} else if(uiStatus == GRID_ITEM)
+		{
+			uiStatus = SELECTING_SKILLS;
+			new FlxTimer().start(0.001, function(f):Void{
+				openItemsMenu();
+			});
 		}
+
 		for (grid in grids)
 		{
 			for (space in grid.spaces)
@@ -1455,11 +1533,29 @@ class PlayState extends FlxState
 				cursorDirection: UP,
 				clickFunction: function(sprite):Void
 				{
-					if (uiStatus == GRID_SKILL)
+					if (uiStatus == GRID_SKILL || uiStatus == GRID_ITEM)
 					{
-						var skill = currentTurnUnit.skills[menuManagerPlayerUI.curSelected - (disableInspectButton ? 0 : 1)];
+						var skill:SkillData = null;
+						var range:SkillRange = null;
+						var effects:SkillEffects = null;
+						var allowEmptySpaces:Bool = false;
 
-						var affectedSpaces = getAffectedSpacesForSkill(skill.range, currentTurnUnit,space.grid, space.position);
+						if(uiStatus == GRID_SKILL){
+							skill = currentTurnUnit.skills[menuManagerPlayerUI.curSelected - (disableInspectButton ? 0 : 1)];
+
+							range = skill.range;
+							effects = skill.effects;
+							allowEmptySpaces = skill.allowEmptySpaces;
+						} else if(uiStatus == GRID_ITEM){
+							var item:ItemData = cast Registry.get(ItemData, currentItem);
+
+							range = item.range;
+							effects = item.effects;
+
+							Items.removeItem(currentItem);
+						}
+
+						var affectedSpaces = getAffectedSpacesForSkill(range, currentTurnUnit,space.grid, space.position);
 
 						var affectedUnits:Int = 0;
 
@@ -1467,13 +1563,13 @@ class PlayState extends FlxState
 							if(space.unit != null) affectedUnits += 1;
 						}
 
-						if(affectedUnits > 0 || skill.allowEmptySpaces){
+						if(affectedUnits > 0 || allowEmptySpaces){
 							uiStatus = INACTIVE;
 							cameraTrackerType = CENTERED;
 
 							removeGridSelector();
 
-							useSkill(skill, currentTurnUnit, space.grid, space.position, function():Void
+							useSkill(skill, effects, range, currentTurnUnit, space.grid, space.position, function():Void
 							{
 								endPlayerTurn();
 							});
@@ -1524,6 +1620,12 @@ class PlayState extends FlxState
 					{
 						space.grid.updateFlashingSprites(getAffectedSpacesForSkill(currentTurnUnit.skills[menuManagerPlayerUI.curSelected - (disableInspectButton ? 0 : 1)].range,
 							currentTurnUnit, space.grid, FlxPoint.get(space.position.x, space.position.y)));
+					}
+					else if(uiStatus == GRID_ITEM)
+					{
+						var item:ItemData = cast Registry.get(ItemData, currentItem);
+
+						space.grid.updateFlashingSprites(getAffectedSpacesForSkill(item.range, currentTurnUnit, space.grid, FlxPoint.get(space.position.x, space.position.y)));
 					}
 					else if (uiStatus == GRID_INSPECT || uiStatus == GRID_PLACER_INSPECT)
 					{
@@ -1963,6 +2065,48 @@ class PlayState extends FlxState
 					CtSound.play(Constants.sfx_gridPlace).pitch = FlxG.random.float(.6, 1.4);
 				}
 			}
+		});
+	}
+
+	/**
+	 * check if items should be usable this turn
+	**/
+	function checkItemValidity():Bool{
+		var list = Items.getListOfAvailableBattleItems();
+
+		return list.length > 0; 
+	}
+
+	function openItemsMenu():Void{
+		itemsMenu.openPage(Std.int(FlxG.width / 2 - itemsMenu.bg.bgCenter.width / 2));
+		itemsMenu.setActivePage();
+		menuManagerPlayerUI.disable(false);
+		itemsMenuBg.revive();
+
+		for (grid in grids)
+		{
+			grid.updateFlashingSprites([]);
+		}
+	}
+
+	function closeItemsMenu(openPlayerUI:Bool = true):Void{
+		itemsMenu.removeActivePage();
+		itemsMenu.closePage();
+		if(openPlayerUI) menuManagerPlayerUI.enable();
+		itemsMenuBg.kill();
+	}
+
+	function startUsingItem(item:String):Void{
+		currentItem = item;
+
+		uiStatus = GRID_ITEM;
+		closeItemsMenu(false);
+
+		new FlxTimer().start(0.01, function(f):Void{
+			var data:ItemData = cast Registry.get(ItemData, item);
+
+			updateGridSelectorOptions(data.selectType);
+			addGridSelector();	
 		});
 	}
 

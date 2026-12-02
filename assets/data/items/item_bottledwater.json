@@ -1,5 +1,6 @@
 {
     "name": "Bottled Water",
+    "usableInBattle": true,
     "description": "Heal Light MP for the Unit who uses this item",
     "usableInOverworld": true,
     "owDescription": "Heal Light MP for a Unit",

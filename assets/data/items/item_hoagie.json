@@ -1,5 +1,6 @@
 {
     "name": "Hoagie",
+    "usableInBattle": true,
     "description": "Heal Massive HP for the Unit who uses this item",
     "usableInOverworld": true,
     "owDescription": "Heal Massive HP for a Unit",

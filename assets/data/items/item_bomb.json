@@ -1,0 +1,16 @@
+{
+    "name": "Bomb",
+    "usableInBattle": true,
+    "description": "Kill",
+    "bigIcon": "bomb",
+    "categories": [],
+    "selectType": "enemy_all",
+    "range": {
+        "rangeX": 2,
+        "rangeY": 2
+    },
+    "effects": {
+        "eff_damage": 100
+    },
+    "sort": 99999
+}

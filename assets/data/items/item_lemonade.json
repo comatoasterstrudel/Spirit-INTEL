@@ -1,5 +1,6 @@
 {
     "name": "Lemonade",
+    "usableInBattle": true,
     "description": "Heal Massive MP for the Unit who uses this item",
     "usableInOverworld": true,
     "owDescription": "Heal Massive MP for a Unit",

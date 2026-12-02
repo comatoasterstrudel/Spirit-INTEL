@@ -61,7 +61,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "test_test", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "test_disableunitplacer", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
         },
         {
           "name": "character",

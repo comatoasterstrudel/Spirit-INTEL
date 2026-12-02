@@ -14,6 +14,9 @@ class BottomBar extends FlxSpriteGroup
 
 	public var status:CtSprite;
 
+	public var item:CtSprite;
+	public var item2:CtSprite;
+
 	public var descriptionText:CtText;
 	var textBgMiddle:CtSprite;
     var textBgLeftEdge:CtSprite;
@@ -23,6 +26,9 @@ class BottomBar extends FlxSpriteGroup
 	var lastUnit:Unit;
 
 	var shakeTween:FlxTween;
+
+	var itemsAllowed:Bool = Save.allowItems;
+	public var itemsActive:Bool = false;
 
 	public function new(style:String = "placeholder"):Void
 	{
@@ -48,6 +54,7 @@ class BottomBar extends FlxSpriteGroup
         }
         
         CtUtil.centerGroup(skillOutlines, 20);
+
 		inspect = new CtSprite(300, 575).createFromImage(Constants.inspectButtonGraphicPath);
 		inspect.kill();
 		add(inspect);
@@ -59,6 +66,16 @@ class BottomBar extends FlxSpriteGroup
 		status = new CtSprite(Constants.endTurnPositionX, 567).createFromImage(Constants.statusButtonGraphicPath);
 		status.kill();
 		add(status);
+
+		if(itemsAllowed){
+			item = new CtSprite(Constants.itemButtonPositionX, 567).createFromImage(Constants.itemButtonGraphicPath);
+			item.kill();
+			add(item);
+
+			item2 = new CtSprite(Constants.itemButtonPositionX, 567).createFromImage(Constants.item2ButtonGraphicPath);
+			item2.kill();
+			add(item2);
+		}
 
 		textBgLeftEdge = new CtSprite().createFromImage(Constants.bottomBarTextEdge);
         add(textBgLeftEdge);
@@ -119,6 +136,15 @@ class BottomBar extends FlxSpriteGroup
 		inspect.revive();
 		endTurn.revive();
 		descriptionText.revive();
+		if(itemsAllowed) {
+			if(itemsActive){
+				item.revive();
+				item2.kill();
+			} else {
+				item.kill();
+				item2.revive();
+			}
+		}
 	}
 
 	public function removeMenu():Void
@@ -127,6 +153,10 @@ class BottomBar extends FlxSpriteGroup
 		endTurn.kill();
 		descriptionText.kill();
 		descriptionText.visible = false;
+		if(itemsAllowed) {
+			item.kill();
+			item2.kill();
+		}
 	}
 
 	public function updateText(text:String):Void

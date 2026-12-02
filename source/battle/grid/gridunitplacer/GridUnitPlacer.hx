@@ -693,7 +693,7 @@ class GridUnitPlacer extends FlxSpriteGroup
 
     function initInfoPanel():Void{
         infoPanelBg = new CtSprite().createColorBlock(FlxG.width, FlxG.height, FlxColor.WHITE);
-        infoPanelBg.alpha = .6;
+        infoPanelBg.alpha = .75;
         infoPanelBg.scrollFactor.set(0,0);
         infoPanelBg.visible = false;
         infoPanelBg.camera = cursorCamera;

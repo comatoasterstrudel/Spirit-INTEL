@@ -1,4 +1,4 @@
-package battle.item.menu;
+package overworld.playermenu.pages.items;
 
 class ItemTab extends FlxSpriteGroup
 {

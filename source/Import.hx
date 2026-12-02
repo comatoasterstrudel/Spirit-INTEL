@@ -14,7 +14,6 @@ import battle.grid.GridSpace;
 import battle.grid.gridunitplacer.*;
 import battle.item.ItemData;
 import battle.item.Items;
-import battle.item.menu.ItemsMenu;
 import battle.result.ResultState;
 import battle.result.ResultType;
 import battle.skills.PassiveSkillEffects;

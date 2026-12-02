@@ -1,5 +1,6 @@
 {
     "name": "Cola",
+    "usableInBattle": true,
     "description": "Heal Medium MP for the Unit who uses this item",
     "usableInOverworld": true,
     "owDescription": "Heal Medium MP for a Unit",

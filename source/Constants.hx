@@ -108,10 +108,13 @@ class Constants
 	public static final inspectButtonGraphicPath:String = "assets/images/bottombar/inspect.png";
 	public static final inspect2ButtonGraphicPath:String = "assets/images/bottombar/inspect2.png";
 	public static final endTurnButtonGraphicPath:String = "assets/images/bottombar/endturn.png";
+	public static final itemButtonGraphicPath:String = "assets/images/bottombar/item.png";
+	public static final item2ButtonGraphicPath:String = "assets/images/bottombar/item2.png";
 	public static final statusButtonGraphicPath:String = "assets/images/bottombar/status.png";
 	public static final bottomBarTextMiddle:String = "assets/images/bottombar/desctext_bgMiddle.png";
 	public static final bottomBarTextEdge:String = "assets/images/bottombar/desctext_bgEdge.png";
 	public static final endTurnPositionX:Float = 1100;
+	public static final itemButtonPositionX:Float = 950;
 	// Cursors
 	public static final cursorArrowGraphic:String = "assets/images/cursors/cursor_arrow.png";
 	// LevelSelectorState
