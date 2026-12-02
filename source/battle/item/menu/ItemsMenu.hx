@@ -85,7 +85,9 @@ class ItemsMenu extends FlxSpriteGroup
         add(itemIcon);
 
         itemName = new CtText();
-        itemName.setFormat(Constants.fontName, 45, FlxColor.WHITE);
+        itemName.setFormat(Constants.fontName, 45, FlxColor.WHITE, CENTER, SHADOW, FlxColor.GRAY.getDarkened(.5));
+        itemName.borderSize = 3;
+        itemName.antialiasing = false;
         add(itemName);
 
         inBattleText = new CtText();
@@ -328,7 +330,7 @@ class ItemsMenu extends FlxSpriteGroup
         for(text in [inBattleText, notBattleText]){
             if(text == null) continue;
             text.applyMarkup(text.text, [
-                new FlxTextFormatMarkerPair(new FlxTextFormat(0xFF0018A0), "[[GRAY]]")
+                new FlxTextFormatMarkerPair(new FlxTextFormat(0xFF0026FF), "[[GRAY]]")
             ]);
         }
 
