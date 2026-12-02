@@ -10,5 +10,6 @@
     "selectType": "self",
     "effects": {
         "eff_mpheal": 20
-    }
+    },
+    "sort": 201
 }

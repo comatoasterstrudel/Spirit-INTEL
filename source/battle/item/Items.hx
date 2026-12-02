@@ -35,4 +35,40 @@ class Items
 
         return list;
 	}
+
+    public static function sortListOfItems(list:Array<String>):Array<String>
+    {
+        var duplicatedList:Array<String> = [];
+
+        for(item in list){
+            duplicatedList.push(item);
+        }
+        
+        var trueList:Array<String> = [];
+        
+        while(trueList.length < list.length){ 
+            if(duplicatedList.length <= 0) break;
+
+            var smallest:String = "";
+            var smallestNum:Int = 0;
+
+            var sortedOnce:Bool = false;
+
+            for(item in duplicatedList){
+                var data:ItemData = Registry.get(ItemData, item);
+
+                if(!sortedOnce || data.sort <= smallestNum){
+                    smallestNum = data.sort;
+                    smallest = item;
+                }
+
+                sortedOnce = true;
+            }
+            
+            duplicatedList.remove(smallest);
+            trueList.push(smallest);
+        }   
+
+        return trueList;
+    }
 }

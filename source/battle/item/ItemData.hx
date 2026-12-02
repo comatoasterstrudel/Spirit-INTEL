@@ -23,6 +23,8 @@ class ItemData extends CtJsonLoader
 
     public var single:Bool = false; // if true you can only have one of this item
 
+    public var sort:Int;
+
     public function new(id:String){
         this.id = id;
                 
@@ -46,5 +48,7 @@ class ItemData extends CtJsonLoader
 		this.range = SkillData.mapSkillRange(data);
 
         this.single = data.single ?? false;
+
+        this.sort = Std.int(FlxMath.bound(data.sort, 0)) ?? 0;
     }
 }

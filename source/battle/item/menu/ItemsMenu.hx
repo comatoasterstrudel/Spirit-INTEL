@@ -27,9 +27,14 @@ class ItemsMenu extends FlxSpriteGroup
     // top
     var topBg:CtSprite;
     var topTexts:Array<CtText> = [];
-    
+    var arrowL:CtSprite;
+    var arrowR:CtSprite;
+
     var bg:CtSprite;
     var inBattle:Bool;
+
+    // ahh
+    var noItemsText:CtText;
 
     public function new(bg:CtSprite, inBattle:Bool){
         super();
@@ -42,11 +47,20 @@ class ItemsMenu extends FlxSpriteGroup
         createTexts();
 
         // top
-        topBg = new CtSprite().createColorBlock(630, 50, FlxColor.GRAY);
-        topBg.alpha = .9;
+        topBg = new CtSprite().createColorBlock(630, 57, FlxColor.GRAY.getLightened(.1));
+        topBg.alpha = .95;
         add(topBg);
 
         createTopTexts();
+
+        arrowL = new CtSprite().createFromImage(Constants.itemMenuArrowPath);
+        arrowL.antialiasing = false;
+        add(arrowL);
+
+        arrowR = new CtSprite().createFromImage(Constants.itemMenuArrowPath);
+        arrowR.antialiasing = false;
+        arrowR.flipX = true;
+        add(arrowR);
 
         // right side
         rightBg = new CtSprite().createColorBlock(434, 630, FlxColor.RED);
@@ -85,6 +99,13 @@ class ItemsMenu extends FlxSpriteGroup
             notBattleText.fieldWidth = 250;
             add(notBattleText);
         }
+
+        noItemsText = new CtText(0,0,"(No Items in this category..)");
+        noItemsText.setFormat(Constants.fontName, 25, FlxColor.GRAY);
+        noItemsText.alpha = .5;
+        noItemsText.kill();
+        noItemsText.antialiasing = false;
+        add(noItemsText);
 
         updateAvailableItems(curCategory);
 
@@ -128,7 +149,9 @@ class ItemsMenu extends FlxSpriteGroup
 
         for(category in categories){
             var text = new CtText(0,0,category);
-            text.setFormat(Constants.fontName, 25, FlxColor.BLACK);
+            text.setFormat(Constants.fontName, 33, FlxColor.BLACK, SHADOW, FlxColor.GRAY.getDarkened(.5));
+            text.updateHitbox();
+            text.antialiasing = false;
             add(text);
 
             topTexts.push(text);
@@ -154,6 +177,7 @@ class ItemsMenu extends FlxSpriteGroup
 		add(menuManager.addCursor(cursor, 80, false, true));  
         
         menuManagerHoriz = new CtMenuManager();
+        menuManagerHoriz.disableLooping = true;
     }
 
     function updateAvailableItems(category:String):Void{
@@ -181,6 +205,34 @@ class ItemsMenu extends FlxSpriteGroup
         }
 
         menuManager.setMenuOptions(options, true);
+
+        if(menuManagerHoriz.curSelected == 0){
+            arrowL.kill();
+        } else {
+            arrowL.revive();
+        }
+
+        if(menuManagerHoriz.curSelected == menuManagerHoriz.menuOptions[0].length - 1){
+            arrowR.kill();
+        } else {
+            arrowR.revive();
+        }
+
+        var rightSprites = [itemIcon, itemIconShadow, itemName, inBattleText, notBattleText];
+
+        if(curItems.length == 0){
+            cursor.visible = false;
+
+            for(i in rightSprites) i.kill();
+
+            noItemsText.revive();
+        } else {
+            cursor.visible = true;
+
+            for(i in rightSprites) i.revive();
+
+            noItemsText.kill();
+        }
     }
 
     function updateTabPositions(snap:Bool = false):Void{
@@ -212,6 +264,12 @@ class ItemsMenu extends FlxSpriteGroup
             CtUtil.centerSpriteOnSprite(text, topBg, true, true);
         }
 
+        CtUtil.centerSpriteOnSprite(arrowL, topBg, true, true);
+        arrowL.x -= 200;
+
+        CtUtil.centerSpriteOnSprite(arrowR, topBg, true, true);
+        arrowR.x += 200;
+
         // right side
         CtUtil.centerSpriteOnSprite(rightBg, bg, false, true);
         rightBg.x = bg.x + bg.width - rightBg.width + 60;
@@ -235,6 +293,9 @@ class ItemsMenu extends FlxSpriteGroup
         realRightBg.y += 6;
 
         topRight.setPosition(bg.x + bg.width, bg.y - topRight.height);
+
+        CtUtil.centerSpriteOnSprite(noItemsText, topBg, true, false);
+        CtUtil.centerSpriteOnSprite(noItemsText, bg, false, true);
     }
 
     function updateRightSide(item:String):Void{
@@ -258,9 +319,9 @@ class ItemsMenu extends FlxSpriteGroup
         if(notBattleText != null){
             if(data.usableInOverworld){
                 notBattleText.text = "[[GRAY]]Outside of Battle[[GRAY]]\n" + data.owDescription;
-                notBattleText.revive();
+                notBattleText.visible = true;
             } else {
-                notBattleText.kill();
+                notBattleText.visible = false;
             }
         }
 
@@ -287,7 +348,7 @@ class ItemsMenu extends FlxSpriteGroup
             }
         }
 
-        return trueList;
+        return Items.sortListOfItems(trueList);
     }
 
     public function openMenu():Void{

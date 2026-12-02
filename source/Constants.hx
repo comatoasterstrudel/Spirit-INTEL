@@ -209,10 +209,14 @@ class Constants
 	public static final itemBigIconPath:String = "assets/images/item/itembig/itembig_";
 	public static final itemCategories:Array<String> = [
 		"HP",
-		"MP"
+		"MP",
+		"Status Effect",
+		"Key"
 	];
 	public static final itemMenuBgPath:String = "assets/images/item/bg.png";
 	public static final itemMenuTopRightPath:String = "assets/images/item/topright.png";
+	public static final itemMenuArrowPath:String = "assets/images/item/arrow.png";
+
 	// battle misc
 	public static final battleMiscGraphicPath:String = "assets/images/battlemisc/battlemisc_";
 	//

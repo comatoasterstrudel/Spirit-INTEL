@@ -10,5 +10,6 @@
     "selectType": "self",
     "effects": {
         "eff_heal": 10
-    }
+    },
+    "sort": 100
 }
