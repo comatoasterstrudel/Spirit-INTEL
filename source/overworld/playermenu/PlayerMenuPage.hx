@@ -10,6 +10,8 @@ class PlayerMenuPage extends FlxSpriteGroup{
     // tag
     public var tag:String = "";
     
+    public var activePage:Bool = false;
+
     public function new(playerMenu:PlayerMenu, tag:String):Void{
         super();
         
@@ -50,9 +52,13 @@ class PlayerMenuPage extends FlxSpriteGroup{
     
     public function setActivePage():Void{
         highlightBg.visible = true;
+
+        activePage = true;
     }
     
     public function removeActivePage():Void{
         highlightBg.visible = false;
+
+        activePage = false;
     }
 }

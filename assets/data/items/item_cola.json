@@ -4,6 +4,7 @@
     "description": "Heal Medium MP for the Unit who uses this item",
     "usableInOverworld": true,
     "owDescription": "Heal Medium MP for a Unit",
+    "owMp": 20,
     "smallIcon": "drink",
     "categories": [
         "MP"

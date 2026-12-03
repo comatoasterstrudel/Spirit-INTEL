@@ -128,7 +128,7 @@ class PlayerMenuPageItems extends PlayerMenuPage
         menuManager.update();
         menuManagerHoriz.update();
 
-        if(CtControls.checkInput("cancel", JUSTPRESSED)){
+        if(activePage && CtControls.checkInput("cancel", JUSTPRESSED)){
             CtMenuManager.playUISound(Constants.sfx_ui_back);
             if(playerMenu != null) playerMenu.removePage("items");
             exitSignal.dispatch();
@@ -219,6 +219,11 @@ class PlayerMenuPageItems extends PlayerMenuPage
                     updateRightSide(item);
                 },
                 clickFunction: function(f):Void{
+                    if(!inBattle && cast(Registry.get(ItemData, item), ItemData).usableInOverworld){
+                        playerMenu.page_unitselectoritem.item = item;
+                        playerMenu.addPage("unitselectoritem");
+                    }
+
                     if(!noItemsText.alive) clickSignal.dispatch(item); // holy jank LOL
                 }
             }]);
@@ -379,16 +384,18 @@ class PlayerMenuPageItems extends PlayerMenuPage
 
     override function openPage(xPos:Int):Void{
         super.openPage(xPos);
-
-        updateAvailableItems(curCategory);
-        updateTabPositions(true);
     }
     
     override function setActivePage():Void{
         super.setActivePage();
 
-        menuManager.enable();
-        menuManagerHoriz.enable();
+        updateAvailableItems(curCategory);
+        updateTabPositions(true);
+
+        new FlxTimer().start(0.0001, function(f):Void{
+            menuManager.enable();
+            menuManagerHoriz.enable();
+        });
     }
     
     override function removeActivePage():Void{

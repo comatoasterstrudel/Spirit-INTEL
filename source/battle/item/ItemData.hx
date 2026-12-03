@@ -11,6 +11,10 @@ class ItemData extends CtJsonLoader
     
     public var usableInOverworld:Bool;
     public var owDescription:String;
+    public var owUses:Int;
+
+    public var owHp:Int;
+    public var owMp:Int;
 
     public var smallIcon:String;
     public var bigIcon:String;
@@ -39,6 +43,10 @@ class ItemData extends CtJsonLoader
 
         this.usableInOverworld = data.usableInOverworld ?? false;
         this.owDescription = data.owDescription ?? "";
+        this.owUses = Std.int(FlxMath.bound(data.owUses, 1)) ?? 1;
+
+        this.owHp = Std.int(FlxMath.bound(data.owHp, 0)) ?? 0;
+        this.owMp = Std.int(FlxMath.bound(data.owMp, 0)) ?? 0;
 
         this.smallIcon = data.smallIcon ?? "";
         this.bigIcon = data.bigIcon ?? "";

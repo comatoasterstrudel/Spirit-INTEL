@@ -5,7 +5,7 @@ package battle.ui.damagetext;
  */
 class DamageText extends CtText
 {
-    public function new(unit:Unit, text:String, color:FlxColor):Void{
+    public function new(unit:FlxSprite, text:String, color:FlxColor):Void{
 		super(0, 0, text, Constants.fontName, 50);
        
         scale.set(4, 3);

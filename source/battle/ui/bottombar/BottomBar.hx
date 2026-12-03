@@ -53,7 +53,7 @@ class BottomBar extends FlxSpriteGroup
             skillOutlines.push(skillIcon.outlineSprite);
         }
         
-        CtUtil.centerGroup(skillOutlines, 20);
+        CtUtil.centerGroup(X, skillOutlines, 20);
 
 		inspect = new CtSprite(300, 575).createFromImage(Constants.inspectButtonGraphicPath);
 		inspect.kill();

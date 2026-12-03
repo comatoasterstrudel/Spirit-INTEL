@@ -4,6 +4,7 @@
     "description": "Heal Light HP for the Unit who uses this item",
     "usableInOverworld": true, 
     "owDescription": "Heal Light HP for a Unit",
+    "owHp": 10,
     "smallIcon": "sandwich",
     "bigIcon": "hamandcheese",
     "categories": [

@@ -8,8 +8,8 @@ class UnitSelectorTab extends FlxSpriteGroup
     var nameText:CtText;
     var levelText:CtText;
 
-    var hpBar:UnitSelectorBar;
-    var mpBar:UnitSelectorBar;
+    public var hpBar:UnitSelectorBar;
+    public var mpBar:UnitSelectorBar;
 
     public var bars:Array<UnitSelectorBar> = [];
     var barSprites:Array<FlxBar> = [];
@@ -25,7 +25,9 @@ class UnitSelectorTab extends FlxSpriteGroup
 
     public var realUnit:Unit;
 
-    public function new(unit:String, page:PlayerMenuPage, id:Int):Void{
+    public var itemBg:CtSprite;
+
+    public function new(unit:String, page:PlayerMenuPage, id:Int, items:Bool):Void{
         super();
 
         this.unit = unit;
@@ -45,6 +47,13 @@ class UnitSelectorTab extends FlxSpriteGroup
         #end
         add(baseSprite);
 
+        if(items){
+            itemBg = new CtSprite().createColorBlock(Std.int(page.bg.bgCenter.width + 50), Std.int(baseSprite.height + 28), FlxColor.WHITE);
+            itemBg.color = 0xFFDEE7FF;
+            itemBg.kill();
+            add(itemBg);
+        }
+        
         unitIcon = new CtSprite().createFromImage(Constants.unitGridGraphicPath + unitData.gridGraphic + ".png", 1.5);
         unitIcon.antialiasing = false;
         add(unitIcon);
@@ -82,6 +91,8 @@ class UnitSelectorTab extends FlxSpriteGroup
 
         sprites = [unitIcon, nameText, levelText];
 
+        if(itemBg != null) sprites.push(itemBg);
+
         for(bar in bars){
             sprites.push(bar.bar);
             sprites.push(bar.text);
@@ -100,6 +111,18 @@ class UnitSelectorTab extends FlxSpriteGroup
     override function draw():Void{
         updateCropEffects();
 
+        if(itemBg != null){
+            if(itemBg.alive){
+                for(bar in bars){
+                    bar.overlay.color = itemBg.color;
+                }
+            } else {
+                for(bar in bars){
+                    bar.overlay.color = FlxColor.WHITE;
+                }
+            }
+        }
+        
         super.draw();
     }
     
@@ -107,14 +130,14 @@ class UnitSelectorTab extends FlxSpriteGroup
         var crop:Float = 50;
 
         for(sprite in sprites){
-            var cropEffect = new UnitSelectorCrop(sprite, 0, FlxG.width, crop, FlxG.height - crop);
+            var cropEffect = new UnitSelectorCrop(sprite, 0, FlxG.width * 9, crop, FlxG.height - crop);
             sprite.shader = cropEffect;
 
             cropEffects.push(cropEffect);
         }
     }
 
-    public function updatePositions(enabled:Bool):Void{
+    public function updatePositions():Void{
         baseSprite.x = page.bg.bgCenter.x + 70;
 
         unitIcon.setPosition(baseSprite.x, baseSprite.y);
@@ -124,11 +147,16 @@ class UnitSelectorTab extends FlxSpriteGroup
 
         levelText.setPosition(nameText.x + nameText.width + 15, nameText.y + nameText.height - levelText.height);
 
-        CtUtil.centerGroup(cast barSprites, 20, baseSprite.x + baseSprite.width / 2);
+        CtUtil.centerGroup(X, cast barSprites, 20, baseSprite.x + baseSprite.width / 2);
 
         for(bar in bars){
             bar.y = baseSprite.y + 60;
             bar.updatePosition();    
+        }
+
+        if(itemBg != null){
+            CtUtil.centerSpriteOnSprite(itemBg, baseSprite, false, true);
+            itemBg.x = page.bg.bgCenter.x - 30;
         }
     }
 

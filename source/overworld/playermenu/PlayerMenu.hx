@@ -18,6 +18,7 @@ class PlayerMenu extends FlxSubState
     public var page_unitselector:PlayerMenuPageUnitSelector;
     public var page_unitstatus:PlayerMenuPageUnitStatus;
     public var page_items:PlayerMenuPageItems;
+    public var page_unitselectoritem:PlayerMenuPageUnitSelector;
 
     public var onStart = new FlxSignal();
     public var onExit = new FlxSignal();
@@ -35,7 +36,7 @@ class PlayerMenu extends FlxSubState
         add(bg);
         
         initPages();
-    }
+    } 
 
     override function update(elapsed:Float):Void{
         super.update(elapsed);
@@ -94,6 +95,10 @@ class PlayerMenu extends FlxSubState
         page_items = new PlayerMenuPageItems(this);
         pageGroup.add(page_items);
         pages.push(page_items);
+
+        page_unitselectoritem = new PlayerMenuPageUnitSelector(this, true);
+        pageGroup.add(page_unitselectoritem);
+        pages.push(page_unitselectoritem);
     }
     
     public function addPage(tag:String):Void{

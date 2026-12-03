@@ -567,8 +567,6 @@ class PlayState extends FlxState
 		statusEffectBars.removeBarByUnit(unit);
 		miniHealthBars.removeBarByUnit(unit);
 
-		traceTurnOrder();
-
 		var offset:Int = 0;
 
 		for (i in 0...turnOrder.length)
@@ -607,8 +605,6 @@ class PlayState extends FlxState
 		turnNum += offset;
 		turnOrderDisplay.updateTurnOrderDisplay(turnOrder);
 		
-		traceTurnOrder();
-
 		for (grid in grids)
 		{
 			for (space in grid.spaces)
@@ -2108,16 +2104,6 @@ class PlayState extends FlxState
 			updateGridSelectorOptions(data.selectType);
 			addGridSelector();	
 		});
-	}
-
-	function traceTurnOrder():Void{
-		#if traceTurnOrder
-		trace("TURN ORDER:");
-		for(turn in turnOrder){
-			trace(turn.data.name);
-		}
-		trace("CUR: " + turnNum);
-		#end
 	}
 
 	override function destroy():Void{

@@ -49,7 +49,7 @@ class RoundAnim extends FlxSpriteGroup
                 add(letter);
                 letters.push(letter);
                 
-                CtUtil.centerGroup(cast letters, 30);
+                CtUtil.centerGroup(X, cast letters, 30);
                 
                 if(i == (trueText.length - 1)){
                     new FlxTimer().start(.5, function(f):Void{
