@@ -22,7 +22,10 @@ class Interactable extends CtSprite
 	
 	public var saveBgName:String = "";
 
+	public var items:Array<String> = [];
+
 	public var triggerSignal = new FlxSignal();
+	public var postTriggerSignal = new FlxSignal();
 
 	public var disabled:Bool = false;
 	
@@ -52,13 +55,13 @@ class Interactable extends CtSprite
 		openSave = entity.values.openSave;
 		saveName = entity.values.saveName;
 		saveBgName = entity.values.saveBgName;
-
+		items = Chest.getItemsFromString(entity.values.items);
 		return this;
 	}
 
 	public function addManually(x:Float, y:Float, width:Int, height:Int, ?type:InteractableType, ?tag:String, ?dialogue:String, ?room:String,
 			?roomTransitionTime:Float,
-		?encounterName:String, ?scriptFunction:String, ?openSave:Bool, ?saveName:String, ?saveBgName:String):Void
+		?encounterName:String, ?scriptFunction:String, ?openSave:Bool, ?saveName:String, ?saveBgName:String, ?items:String):Void
 	{
 		setPosition(x, y);
 		createColorBlock(width, height, FlxColor.BLUE);
@@ -73,5 +76,6 @@ class Interactable extends CtSprite
 		this.openSave = openSave ?? false;
 		this.saveName = saveName ?? "";
 		this.saveBgName = saveBgName ?? "";
+		this.items = Chest.getItemsFromString(items) ?? [];
     }
 }

@@ -119,7 +119,7 @@
           "height": 48,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/lobby/dialogue_lobbysecretary", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "jessdialogue", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/lobby/dialogue_lobbysecretary", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "jessdialogue", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "character",
@@ -167,7 +167,7 @@
           "height": 48,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/lobby/dialogue_table", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/lobby/dialogue_table", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -179,7 +179,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/lobby/dialogue_chair", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/lobby/dialogue_chair", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -191,7 +191,7 @@
           "height": 80,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/lobby/dialogue_couch", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/lobby/dialogue_couch", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -203,7 +203,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/lobby/jesscorpse/dialogue_corpse", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "corpsedia", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/lobby/jesscorpse/dialogue_corpse", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "corpsedia", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "prop",

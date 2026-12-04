@@ -28,6 +28,9 @@ class Save
 	public static var allowItems:Bool = false;
 	public static var allowPatches:Bool = false;
 
+	// opened chests
+	public static var openedChests:Array<String> = [];
+
     public static function init():Void{
         // add story flags
         for (storyFlagName in CtUtil.stripTextFromStrings(CtUtil.findFilesInPath(Constants.storyFlagsDataFolder, [".json"], false, false), ["storyflag_", ".json"]))
@@ -88,6 +91,9 @@ class Save
 
 		//items
 		Items.clearItems();
+
+		//opened items
+		Save.openedChests = [];
 	}
 
 	public static function save(?slot:Int = -5, ?onComplete:Void->Void):Void
@@ -163,6 +169,9 @@ class Save
 		for(item in Items.getListOfItems()){
 			save.data.items.set(item, Items.items.get(item));
 		}
+
+		// saved chests
+		save.data.openedChests = openedChests;
 
 		// flush
 		save.flush();
@@ -289,6 +298,9 @@ class Save
 				}
 			}
 		}
+
+		// saved chests
+		if(save.data.openedChests != null) openedChests = save.data.openedChests;
 
 		// adjust save compatability 
 		adjustSaveCompatability();

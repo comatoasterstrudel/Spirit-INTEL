@@ -277,6 +277,9 @@ class OverworldState extends FlxState
 
 				FlxG.collide(player.hitbox, trueProp.hitbox);
 			}
+			if(prop is Chest){
+				FlxG.collide(player.hitbox, prop);
+			}
 		}
 
 		if (!inCutscene)
@@ -836,7 +839,7 @@ class OverworldState extends FlxState
 					props.add(door);
 					interactInteractables.add(door);
 				case "prop":
-					var makeProp:Void->Prop = function():Prop{
+					function makeProp():Prop{ //WTF ??
 						return new Prop(entity.values.propName, entity.values.tag, entity.x, entity.y);
 					};
 
@@ -881,6 +884,10 @@ class OverworldState extends FlxState
 					walkInteractables.add(stairTrigger);
 
 					stairManager.addStairs(stairTrigger);
+				case "chest":					
+					var chest = new Chest(entity.values.name, entity.values.items, entity.values.saveTag, Std.int(entity.x * Constants.overworldPixelScale), Std.int(entity.y * Constants.overworldPixelScale), entity.values.tag);
+					props.add(chest);
+					interactInteractables.add(chest);
 				default:
 					//
 			}
@@ -1084,6 +1091,22 @@ class OverworldState extends FlxState
 		return null;
 	}
 	
+	function getChestByTag(tag:String):Chest
+	{
+		for (prop in props)
+		{
+			if (prop is Chest)
+			{
+				var chest:Chest = cast prop;
+
+				if (chest.tag == tag)
+					return chest;
+			}
+		}
+
+		return null;
+	}
+
 	/**
 	 * Call this to trigger an interactable object!!
 	 * @param interactable the interactable object to trigger
@@ -1142,7 +1165,12 @@ class OverworldState extends FlxState
 				openSaveMenu(interactable.saveName, interactable.saveBgName);
 			}
 		}
-		
+		if(interactable.items.length > 0){							
+			addItems(interactable.items);
+		}
+
+		interactable.postTriggerSignal.dispatch();
+
 		return TRIGGERED;
 	}
 
@@ -1423,6 +1451,16 @@ class OverworldState extends FlxState
 		}));
 	}
 	
+	function addItems(items:Array<String>):Void{
+		for(item in items){
+				Items.addItem(item);
+			}
+
+		startDialogue(["general/chest/dialogue_item"], function():Void{
+			CtSound.play(Constants.sfx_itemget);
+		}, [["[[ITEM]]", Chest.generateChestDialogue(items)]]);
+	}
+
 	function addScript(path:String):CtScript
 	{
 		var script = new CtScript(path);
@@ -1436,6 +1474,7 @@ class OverworldState extends FlxState
 		script.setValue({name: "getDoorByTag", value: getDoorByTag});
 		script.setValue({name: "getLightSourceByTag", value: getLightSourceByTag});
 		script.setValue({name: "getScrollingPropByTag", value: getScrollingPropByTag});
+		script.setValue({name: "getChestByTag", value: getChestByTag});
 
 		script.setValue({name: "player", value: player});
 		script.setValue({name: "startDialogue", value: startDialogue});
@@ -1455,6 +1494,8 @@ class OverworldState extends FlxState
 
 		script.setValue({name: "moveCameraBackToPlayer", value: moveCameraBackToPlayer});
 		script.setValue({name: "getDesiredCameraPosition", value: getDesiredCameraPosition});
+
+		script.setValue({name: "addItems", value: addItems});
 
 		// get, set
 		script.setValue({name: "get_inCutscene", value: get_inCutscene});

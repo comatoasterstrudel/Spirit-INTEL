@@ -191,7 +191,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": true, "dialogue": "factory/production/dialogue_cutsceneconfirm", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "factorycutscenetrigger", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": true, "dialogue": "factory/production/dialogue_cutsceneconfirm", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "factorycutscenetrigger", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "prop",
@@ -263,7 +263,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": true, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "doSnowScene", "tag": "snowdialogue", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": true, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "doSnowScene", "tag": "snowdialogue", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "character",
@@ -335,7 +335,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -347,7 +347,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -359,7 +359,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -371,7 +371,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -383,7 +383,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -395,7 +395,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -407,7 +407,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -419,7 +419,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -431,7 +431,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -443,7 +443,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -455,7 +455,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -467,7 +467,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -479,7 +479,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -491,7 +491,7 @@
           "height": 64,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -503,7 +503,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -515,7 +515,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -527,7 +527,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -539,7 +539,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -551,7 +551,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -563,7 +563,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -575,7 +575,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -587,7 +587,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -599,7 +599,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -611,7 +611,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -623,7 +623,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -635,7 +635,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -647,7 +647,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -659,7 +659,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": true, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "soapTrigger", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": true, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "soapTrigger", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -671,7 +671,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -683,7 +683,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -695,7 +695,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "box", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "prop",
@@ -719,7 +719,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/production/dialogue_cart", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/production/dialogue_cart", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -731,7 +731,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/production/dialogue_cart", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/production/dialogue_cart", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -743,7 +743,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/production/dialogue_cart", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/production/dialogue_cart", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -755,7 +755,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/production/dialogue_cart", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "blockerdialogue", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/production/dialogue_cart", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "blockerdialogue", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         }
       ]
     },

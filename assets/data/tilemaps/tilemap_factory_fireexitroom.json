@@ -83,7 +83,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/fireexitroom/dialogue_wall", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/fireexitroom/dialogue_wall", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -95,7 +95,7 @@
           "height": 16,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": true, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "doBossIntroScene", "tag": "", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": true, "dialogue": "", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "doBossIntroScene", "tag": "", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "character",
@@ -143,7 +143,7 @@
           "height": 48,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "factory/fireexitroom/dialogue_corpse", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "monsterdialogue", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "factory/fireexitroom/dialogue_corpse", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "monsterdialogue", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         }
       ]
     },

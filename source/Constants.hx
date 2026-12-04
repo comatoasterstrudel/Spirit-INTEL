@@ -43,7 +43,7 @@ class Constants
 	public static final sfx_saveSoundPath:String = sfxPath + "phone_";
 	public static final sfx_bossflare:String = sfxPath + "bossflare.ogg";
 	public static final sfx_tutorialappear:String = sfxPath + "tutorialappear.ogg";
-
+	public static final sfx_itemget:String = sfxPath + "itemget.ogg";
 	//MUSIC
 	public static final musicPath:String = "assets/music/mus_";
 	public static final mus_title:String = musicPath + "title.ogg";
@@ -260,6 +260,12 @@ class Constants
 	public static final doorOpenUpSoundPath:String = Constants.sfxPath + "dooropenup_";
 	public static final doorOpenDownSoundPath:String = Constants.sfxPath + "dooropendown_";
 	public static final doorLockSoundPath:String = Constants.sfxPath + "doorlock_";
+	// Chests
+	public static final chestGraphicPath:String = "assets/images/chest/chest_";
+	public static final chestDataFolder:String = "assets/data/chest/";
+	public static final chestDataPrefix:String = "chest_";
+	public static final chestDataPath:String = doorDataFolder + doorDataPrefix;
+	public static final chestOpenSoundPath:String = Constants.sfxPath + "chest_";
 	// Props
 	public static final propDataFolder:String = "assets/data/props/";
 	public static final propDataPrefix:String = "prop_";

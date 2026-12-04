@@ -123,6 +123,7 @@ import overworld.OverworldState;
 import overworld.battletransition.*;
 import overworld.character.*;
 import overworld.character.CharacterData;
+import overworld.chest.*;
 import overworld.door.*;
 import overworld.footstep.FootstepData;
 import overworld.footstep.FootstepTileData;

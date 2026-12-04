@@ -73,7 +73,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_1", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "talkedToCoworkerA", "tag": "coworkerA1", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_1", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "talkedToCoworkerA", "tag": "coworkerA1", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -85,7 +85,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_2", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "coworkerA2", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_2", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "coworkerA2", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -97,7 +97,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_mad", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "coworkerAMad", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_mad", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "coworkerAMad", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -109,7 +109,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_1", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "talkedToCoworkerB", "tag": "coworkerB1", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_1", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "talkedToCoworkerB", "tag": "coworkerB1", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -121,7 +121,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_2", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "coworkerB2", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_2", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "coworkerB2", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         },
         {
           "name": "interactable",
@@ -133,7 +133,7 @@
           "height": 32,
           "originX": 0,
           "originY": 0,
-          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_mad", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "coworkerBMad", "openSave": false, "saveName": "", "saveBgName": ""}
+          "values": {"triggerByWalkingOver": false, "dialogue": "test/testflags/dialogue_mad", "room": "", "roomTransitionTime": 0.3, "encounterName": "", "scriptFunction": "", "tag": "coworkerBMad", "openSave": false, "saveName": "", "saveBgName": "", "items": ""}
         }
       ]
     },

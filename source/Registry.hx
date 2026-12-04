@@ -70,6 +70,10 @@ class Registry
             LightSourceData, 
             CtUtil.stripTextFromStrings(CtUtil.findFilesInPath(Constants.lightSourceDataFolder, [".json"], false, false), [Constants.lightSourceDataPrefix, ".json"])
         );
+        registry.addRegistry(
+            ChestData,
+            CtUtil.stripTextFromStrings(CtUtil.findFilesInPath(Constants.chestDataFolder, [".json"], false, false), [Constants.chestDataPrefix, ".json"])
+        );
 
         // storyflagdata isnt set up here since its basically in its own registry
     }
