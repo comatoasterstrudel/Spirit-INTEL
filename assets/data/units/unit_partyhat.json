@@ -11,6 +11,7 @@
     "skills": ["stab", "shock", "whip"],
     "unlockedByDefault": true,
     "expReward": 6,
+    "moneyReward": 4,
     "ai_damage": 1.5,
     "ai_healing": 1,
     "ai_debuff": 1,

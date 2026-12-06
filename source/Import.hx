@@ -130,6 +130,7 @@ import overworld.footstep.FootstepTileData;
 import overworld.interactables.Interactable;
 import overworld.interactables.InteractableOutcome;
 import overworld.lighting.*;
+import overworld.money.*;
 import overworld.playermenu.PlayerMenu;
 import overworld.playermenu.pages.*;
 import overworld.playermenu.pages.items.*;

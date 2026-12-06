@@ -78,7 +78,14 @@ class VictoryScreenUnitUnlocker extends FlxSpriteGroup
         progress += amount;
 
         if(progress >= units.length){
-            finishedSignal.dispatch();
+            for(spr in [bg, spiritUnlocked, unitPortrait, unitText, lvlText]){
+                FlxTween.tween(spr, {alpha: 0}, .5, {onComplete: function(f):Void{
+                    spr.kill();
+                }});
+            }
+            new FlxTimer().start(.5, function(f):Void{
+                finishedSignal.dispatch();
+            });
         } else {
             var wait:Float = 0.01;
             if(spiritUnlocked.alive && unitPortrait.alive && unitText.alive && lvlText.alive){

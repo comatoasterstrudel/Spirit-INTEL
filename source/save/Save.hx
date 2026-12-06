@@ -94,6 +94,9 @@ class Save
 
 		//opened items
 		Save.openedChests = [];
+
+		//money
+		Money.money = 0;
 	}
 
 	public static function save(?slot:Int = -5, ?onComplete:Void->Void):Void
@@ -172,6 +175,9 @@ class Save
 
 		// saved chests
 		save.data.openedChests = openedChests;
+
+		// save money
+		save.data.money = Money.money;
 
 		// flush
 		save.flush();
@@ -299,8 +305,11 @@ class Save
 			}
 		}
 
-		// saved chests
+		// load chests
 		if(save.data.openedChests != null) openedChests = save.data.openedChests;
+
+		// load money
+		if(save.data.money != null) Money.money = save.data.money;
 
 		// adjust save compatability 
 		adjustSaveCompatability();

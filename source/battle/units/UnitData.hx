@@ -21,6 +21,7 @@ class UnitData extends CtJsonLoader
 	public var unlockedByDefault:Bool;
 
 	public var expReward:Int;
+	public var moneyReward:Float;
 
 	public var ai_damage:Float;
 	public var ai_healing:Float;
@@ -60,7 +61,8 @@ class UnitData extends CtJsonLoader
 
 		this.unlockedByDefault = data.unlockedByDefault == null ? false : data.unlockedByDefault;
 		this.expReward = data.expReward == null ? 0 : data.expReward;
-
+		this.moneyReward = data.moneyReward == null ? 0 : data.moneyReward;
+		
 		this.ai_damage = data.ai_damage == null ? 1 : data.ai_damage;
 		this.ai_healing = data.ai_healing == null ? 1 : data.ai_healing;
 		this.ai_debuff = data.ai_debuff == null ? 1 : data.ai_debuff;

@@ -101,6 +101,7 @@ class PlayState extends FlxState
 	
 	// EXP
 	var expReward:Int = 0;
+	var moneyReward:Float = 0;
 
 	public static var battleFrozen:Bool = false;
 	public static var preventBattleEnding:Bool = false;
@@ -527,6 +528,9 @@ class PlayState extends FlxState
 		else
 		{
 			expReward += Std.int(unit.data.expReward * (unit.level / 1.5));
+
+			moneyReward += Std.int(unit.data.moneyReward * (unit.level / 3));
+
 			if(bossEffect != null) enemyBossEffectGroup.add(bossEffect);
 			enemyUnitGroup.add(unit);
 		}
@@ -1083,7 +1087,7 @@ class PlayState extends FlxState
 								unitsToAdd.push(unit.data.id);
 							}
 						}
-						openSubState(new VictoryScreen(unitsToAdd, Std.int(FlxMath.bound(expReward, 1)), function():Void{
+						openSubState(new VictoryScreen(unitsToAdd, Std.int(FlxMath.bound(expReward, 1)), FlxMath.bound(moneyReward, FlxG.random.float(.5, 1)), function():Void{
 							goBackToOverworld();
 						}));
 					case LOSS | TIE:

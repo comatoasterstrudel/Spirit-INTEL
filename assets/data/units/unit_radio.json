@@ -10,6 +10,7 @@
     "stat_sattack": 100,
     "skills": ["poke", "dilute", "weaken"],
     "expReward": 50,
+    "moneyReward": 7,
     "ai_damage": 1,
     "ai_healing": 1,
     "ai_debuff": 2,

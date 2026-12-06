@@ -10,6 +10,7 @@
     "stat_sattack": 80,
     "skills": ["poke", "toxins", "love"],
     "expReward": 12,
+    "moneyReward": 2,
     "ai_damage": 1,
     "ai_healing": 0,
     "ai_debuff": 2,

@@ -2,7 +2,7 @@ package battle.victoryscreen;
 
 class VictoryScreen extends FlxSubState
 {
-    final stages = [EXP, UNLOCKUNITS, FINISH];
+    final stages = [EXP, UNLOCKUNITS, MONEY, FINISH];
     var stage:Int = 0;
 
     var victoryCam:CtCamera;
@@ -38,7 +38,10 @@ class VictoryScreen extends FlxSubState
     var levelUpSound:FlxSound;
     var levelUps:Int = 0;
 
-    public function new (unitsToAdd:Array<String>, expReward:Int, onComplete:Void->Void){
+    var moneyBox:MoneyBox;
+    var moneyReward:Float;
+
+    public function new (unitsToAdd:Array<String>, expReward:Int, moneyReward:Float, onComplete:Void->Void){
         super();
 
         fadeMusic();
@@ -47,6 +50,8 @@ class VictoryScreen extends FlxSubState
 
         this.unitsToAdd = unitsToAdd;
         this.expReward = expReward;
+
+        this.moneyReward = moneyReward;
 
         #if lotsOfResultsUnits
         this.unitsToAdd = ["chair", "partyhat", "chair", "chair", "partyhat", "chair", "chair"];
@@ -120,6 +125,13 @@ class VictoryScreen extends FlxSubState
         unitUnlocker = new VictoryScreenUnitUnlocker();
         unitUnlocker.camera = victoryCam;
         add(unitUnlocker);
+
+        moneyBox = new MoneyBox();
+        moneyBox.camera = victoryCam;
+        moneyBox.kill();
+        moneyBox.box.screenCenter();
+        moneyBox.box.y += 150;
+        add(moneyBox);
 
         sparkles = new CtSprite().createFromSparrow(Constants.vsSparklesPath + ".png", Constants.vsSparklesPath + ".xml");
         sparkles.animation.addByPrefix("idle", "idle", 1);
@@ -213,6 +225,8 @@ class VictoryScreen extends FlxSubState
 
             if(stages[stage] == UNLOCKUNITS){
                 unitUnlocker.advance(1);
+            } else if(stages[stage] == MONEY){
+                advanceStage();
             } else {
                 advanceStage();
             }
@@ -281,6 +295,8 @@ class VictoryScreen extends FlxSubState
                 // ???
             case UNLOCKUNITS:
                 unlockUnits();
+            case MONEY:
+                doMoneyReward();
             case FINISH:
                 doEnding();
         }
@@ -334,6 +350,33 @@ class VictoryScreen extends FlxSubState
         } else {
             advanceStage();
         }
+    }
+
+    function doMoneyReward():Void{
+        var wait:Float = 0.01;
+        
+        if(expUiEnabled){
+            hideExpUi();
+            wait = .5;
+        }
+
+        new FlxTimer().start(wait, function(f):Void{
+            moneyBox.revive();
+            moneyBox.playIntroAnimation();
+
+            Money.changeMoney(moneyReward * FlxG.random.float(1, 1.2));
+
+            new FlxTimer().start(1, function(f):Void{
+                moneyBox.tickMoney(function():Void{
+                    new FlxTimer().start(1, function(f):Void{
+                        continueText.x = moneyBox.box.x + 100;
+                        continueText.y = moneyBox.box.y - 80;
+                        continueText.visible = true;
+                        menuManager.enable();
+                    });
+                });
+            });
+        });
     }
 
     function doEnding():Void{

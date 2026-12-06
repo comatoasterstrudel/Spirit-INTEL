@@ -59,9 +59,10 @@ class PlayerMenuPageStatus extends PlayerMenuPage
 		var levelText:String = "LVL: " + Save.levelRobin.getLevel() + "\n";
 		var expText:String = "EXP: " + Save.levelRobin.getCurrentLevelExp() + "\n";
 		var nextLevelText:String = "EXP TO NEXT LVL: " + Save.levelRobin.getNextlevelExp() + "\n";
+		var moneyText:String = "MONEY: " + "$" + FlxStringUtil.formatMoney(Money.money) + "\n";
 		var timeText:String = "TIME: " + FlxStringUtil.formatTime(Save.playtime, false) + "\n";
 
-		var textToReplace:String = levelText + expText + nextLevelText + timeText;
+		var textToReplace:String = levelText + expText + nextLevelText + moneyText + timeText;
 
 		if(textToReplace == lastText) return;
 

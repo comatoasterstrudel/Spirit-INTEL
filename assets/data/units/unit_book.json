@@ -10,6 +10,7 @@
     "stat_sattack": 20,
     "skills": ["poke", "bite", "lick"],
     "expReward": 40,
+    "moneyReward": 5,
     "ai_damage": 2, 
     "ai_healing": 1,
     "ai_debuff": 1,

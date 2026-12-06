@@ -11,6 +11,7 @@
     "skills": ["gore", "slash", "shock", "whip"],
     "unlockedByDefault": false,
     "expReward": 500,
+    "moneyReward": 40,
     "ai_damage": 1,
     "ai_healing": 2,
     "ai_debuff": 1.3,

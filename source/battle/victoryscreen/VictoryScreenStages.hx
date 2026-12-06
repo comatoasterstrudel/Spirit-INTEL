@@ -4,5 +4,6 @@ enum VictoryScreenStages
 {
     EXP;
     UNLOCKUNITS;
+    MONEY;
     FINISH;
 }
