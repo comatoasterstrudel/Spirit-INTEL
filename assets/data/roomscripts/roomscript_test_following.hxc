@@ -1,0 +1,39 @@
+var char_manager:Character;
+var char_laurin:Character;
+var char_coworkerA:Character;
+var char_coworkerB:Character;
+var char_coworkerC:Character;
+
+function create(){
+    char_manager = getCharacterByTag("manager");
+    char_laurin = getCharacterByTag("laurin");
+    char_coworkerA = getCharacterByTag("coworkerA");
+    char_coworkerB = getCharacterByTag("coworkerB");
+    char_coworkerC = getCharacterByTag("coworkerC");
+}
+
+function manager(){
+    if(!followingManager.hasCharacter(char_manager)) addFollower(char_manager);
+}
+
+function laurin(){
+    if(!followingManager.hasCharacter(char_laurin)) addFollower(char_laurin);
+}
+
+function coworkerA(){
+    if(!followingManager.hasCharacter(char_coworkerA)) addFollower(char_coworkerA);
+}
+
+function coworkerB(){
+    if(!followingManager.hasCharacter(char_coworkerB)) addFollower(char_coworkerB);
+}
+
+function coworkerC(){
+    if(!followingManager.hasCharacter(char_coworkerC)) addFollower(char_coworkerC);
+}
+
+function addFollower(char:Character):Void{
+    startDialogue(["test/following/dialogue_followme"], function():Void{
+        followingManager.addCharacter(char);
+    });
+}

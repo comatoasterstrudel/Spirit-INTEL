@@ -322,6 +322,10 @@ class Constants
 	public static final playerMenuUnitSelectorBarOverlayPath:String = "assets/images/playermenu/unitselector/unitselector_baroverlay.png";
 	// Money
 	public static final moneyBoxBg:String = "assets/images/money/moneybox.png";
+	// CHARACTER FOLLOWING
+	public static final followingFrameDelay:Int = 7;
+	public static final followingDistanceToCatchUp:Float = 40;
+	public static final followingCatchUpSpeed:Float = 7;
 	//
 	// DIALOGUE STUFF !!
 	//

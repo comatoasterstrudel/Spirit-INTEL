@@ -37,6 +37,8 @@ class Character extends CtSprite
 	public var onStairs:Bool = false;
 	public var stairsMode:StairsMode;
 
+	public var disableNPCMovement:Bool = false;
+
 	public function new(id:String, tag:String):Void
 	{
         super();
@@ -114,6 +116,12 @@ class Character extends CtSprite
 	
 	function handleCharacterAnimations():Void
 	{
+		playAnimByNameWithPrefix(getDesiredMovementAnim());
+
+		previousPosition.set(hitbox.x, hitbox.y);
+	}
+    
+	public function getDesiredMovementAnim():String{
 		var direction:String = switch (facing)
 		{
 			case LEFT: "left";
@@ -126,24 +134,18 @@ class Character extends CtSprite
 			&& (hitbox.x != previousPosition.x || hitbox.y != previousPosition.y));
 		var type:String = moving ? "walk" : "idle";
 
-		var animName = animationPrefix + type + "_" + direction;
+		var animName = type + "_" + direction;
 
-		if (animation.exists(animName))
-			animation.play(animName, false);
-		else
-		{
-			if (type == "walk")
-				type = "idle";
-
-			animName = animationPrefix + type + "_" + direction;
-
-			if (animation.exists(animName))
-				animation.play(animName, false);
-		}
-		previousPosition.set(hitbox.x, hitbox.y);
+		return animName;
 	}
-    
+
+	public function playAnimByNameWithPrefix(name:String):Void{
+		animation.play(animationPrefix + name, false);
+	}
+
     function doMovement():Void{
+		if(disableNPCMovement && !Std.isOfType(this, Player)) return;
+
 		if(onStairs) handleStairs();
 
 		var speed = Constants.characterSpeed * movementSpeed;
@@ -301,6 +303,13 @@ class Character extends CtSprite
 		CtUtil.centerSpriteOnSprite(hitbox, this, true, false);
 		hitbox.y = y + height - hitbox.height;
 	}
+
+	public function positionCharacterByHitbox(x:Float, y:Float):Void
+	{
+		hitbox.setPosition(x, y);
+		centerSpriteOnHitbox();
+	}
+
 	public function positionCharacterByGrid(x:Float, y:Float):Void
 	{
 		positionCharacter(((x * Constants.overworldPixelScale) * 16), ((y * Constants.overworldPixelScale) * 16));

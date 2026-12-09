@@ -114,6 +114,9 @@ class OverworldState extends FlxState
 	// FOOTSTEPS
 	var footstepSprites:FlxTypedSpriteGroup<FootstepSprite>;
 
+	// FOLLOWIGN CHARACTER MANAGER
+	var followingManager:FollowingManager;
+
     override function create():Void{
         super.create();
 		
@@ -783,6 +786,9 @@ class OverworldState extends FlxState
 		props.add(player);
 		
 		stairManager.addCharacter(player);
+		
+		followingManager = new FollowingManager(player);
+		add(followingManager);
 		
 		var playerPlacePoints:Array<PlayerPlacePoint> = [];
 
@@ -1479,6 +1485,8 @@ class OverworldState extends FlxState
 		script.setValue({name: "player", value: player});
 		script.setValue({name: "startDialogue", value: startDialogue});
 
+		script.setValue({name: "followingManager", value: followingManager});
+
 		script.setValue({name: "lightingCover", value: lightingCover});
 				
 		script.setValue({name: "camGame", value: camGame});
@@ -1873,7 +1881,7 @@ class OverworldState extends FlxState
 			script.destroy();
 		}
 		scripts = [];
-		
+				
 		super.destroy();
 	}
 

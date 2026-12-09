@@ -125,6 +125,7 @@ import overworld.character.*;
 import overworld.character.CharacterData;
 import overworld.chest.*;
 import overworld.door.*;
+import overworld.following.*;
 import overworld.footstep.FootstepData;
 import overworld.footstep.FootstepTileData;
 import overworld.interactables.Interactable;
