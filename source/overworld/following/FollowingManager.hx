@@ -17,10 +17,10 @@ class FollowingManager extends FlxBasic
     override function update(elapsed:Float):Void{
         super.update(elapsed);
 
-        if(player.moving){
+        if(player.hitbox.velocity.x != 0 || player.hitbox.velocity.y != 0){
             frames.insert(0, {
-                x: player.hitbox.x, 
-                y: player.hitbox.y, 
+                x: player.x + player.width / 2, 
+                y: player.y + player.height, 
                 facing: player.facing,
                 animation: player.getDesiredMovementAnim(),
                 frame: player.animation.curAnim.curFrame,
@@ -30,23 +30,31 @@ class FollowingManager extends FlxBasic
             for(i in 0...characters.length){
                 var char:Character = characters[i];
 
-                var frame:FollowingPos = frames[Std.int(FlxMath.bound(Constants.followingFrameDelay * (i + 1), 0, frames.length - 1))];
+                var frameNumber = Std.int(FlxMath.bound(getFrameNumByInt(i, elapsed), 0, frames.length - 1));
+                var frame:FollowingPos = frames[frameNumber];
 
                 if(frame == null) continue;
 
-                var expectedPos = FlxPoint.get(frame.x, frame.y);
-                var curPos = FlxPoint.get(char.hitbox.x, char.hitbox.y);
+                var expectedPos = FlxPoint.get(frame.x - char.width / 2, frame.y - char.height);
+                var curPos = FlxPoint.get(char.x, char.y);
 
                 if(expectedPos.distanceTo(curPos) >= Constants.followingDistanceToCatchUp){ // catch up instead of teleporting
-                    char.positionCharacterByHitbox(CtUtil.lerpThing(char.hitbox.x, frame.x, elapsed, Constants.followingCatchUpSpeed), CtUtil.lerpThing(char.hitbox.y, frame.y, elapsed, Constants.followingCatchUpSpeed));
+                    char.positionCharacter(CtUtil.lerpThing(char.x, frame.x - char.width / 2, elapsed, Constants.followingCatchUpSpeed), CtUtil.lerpThing(char.y, frame.y - char.height, elapsed, Constants.followingCatchUpSpeed));
                 } else {
-                    char.positionCharacterByHitbox(frame.x, frame.y);
+                    char.positionCharacter(frame.x - char.width / 2, frame.y - char.height);
                 }
 
                 char.facing = frame.facing;
 
                 char.playAnimByNameWithPrefix(frame.animation);
                 char.animation.curAnim.curFrame = frame.frame;
+            }
+
+            // trim additional unneeded frames
+            var allowedFrames:Int = getFrameNumByInt(characters.length + 2, elapsed);
+
+            if(frames.length > allowedFrames){
+                frames.resize(allowedFrames);
             }
         } else {
             for(i in 0...characters.length){
@@ -62,6 +70,11 @@ class FollowingManager extends FlxBasic
                 characters[i].playAnimByNameWithPrefix("idle_" + direction);
             }
         }
+    }
+
+    function getFrameNumByInt(i:Int, elapsed:Float):Int
+    {
+        return Std.int(Constants.followingFrameDelay * (i + 1) * (elapsed * 30));
     }
 
     public function addCharacter(chara:Character):Void{
