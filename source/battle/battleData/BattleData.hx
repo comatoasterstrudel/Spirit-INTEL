@@ -22,6 +22,12 @@ class BattleData extends CtJsonLoader
 
     public var loadBearingUnit:String = "";
 
+    public var additionalExp:Int;
+    public var expMult:Float;
+
+    public var additionalMoney:Float;
+    public var moneyMult:Float;
+
     public function new(id:String){
         this.id = id;
         
@@ -70,6 +76,12 @@ class BattleData extends CtJsonLoader
         }
 
         this.loadBearingUnit = data.loadBearingUnit ?? "";
+
+        this.additionalExp = data.additionalExp ?? 0;
+        this.expMult = data.expMult ?? 1;
+
+        this.additionalMoney = data.additionalMoney ?? 0;
+        this.moneyMult = data.moneyMult ?? 1;
     }
 
     public static function isBoss(data:BattleData):Bool

@@ -195,7 +195,7 @@ class VictoryScreen extends FlxSubState
 
         if(levelUpSound != null) levelUpSound.stop();
         levelUpSound = CtSound.play(Constants.sfx_levelup);
-        levelUpSound.pitch = .8 + (levelUps > 0 ? levelUps / 10 : 0);
+        levelUpSound.pitch = FlxMath.bound(.8 + (levelUps > 0 ? levelUps / 10 : 0), null, 2);
         levelUps += 1;
     }
 
@@ -271,15 +271,19 @@ class VictoryScreen extends FlxSubState
     }
 
     function distributeExp(exp:Int, ending:Void->Void):Void{
-        var time:Float = 2 + (5 * FlxMath.bound(exp / 3000, 0));
+        var time:Float = 2 + (5 * FlxMath.bound(exp / 3000, 0, 1));
 
         var exptogive = Std.int(FlxMath.bound(exp / FlxMath.bound(unitsToAdd.length, 1), 1));
 
+        var targetRobin = Std.int(FlxMath.bound(Save.levelRobin.exp + exptogive, 0, CharacterLevel.getExpFromLevel(Constants.maxLevel)));
+
         // robin
-        FlxTween.tween(Save.levelRobin, {exp: Save.levelRobin.exp + exptogive, expFloat: Save.levelRobin.exp + exptogive}, time);
+        FlxTween.tween(Save.levelRobin, {exp: targetRobin, expFloat: targetRobin}, time);
 
         for(unit in unitsToAdd){
-            FlxTween.tween(Save.levelUnits.get(unit), {exp: Save.levelUnits.get(unit).exp + exptogive, expFloat: Save.levelUnits.get(unit).exp + exptogive}, time);
+            var targetUnit = Std.int(FlxMath.bound(Save.levelUnits.get(unit).exp + exptogive, 0, CharacterLevel.getExpFromLevel(Constants.maxLevel)));
+
+            FlxTween.tween(Save.levelUnits.get(unit), {exp: targetUnit, expFloat: targetUnit}, time);
         }
 
         new FlxTimer().start(time, function(f):Void{

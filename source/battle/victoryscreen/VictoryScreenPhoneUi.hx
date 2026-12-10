@@ -10,6 +10,8 @@ class VictoryScreenPhoneUi extends FlxSkewedSprite
 
     var bg:CtSprite;
     var expBar:FlxBar;
+    var maxBar:CtSprite;
+
     var levelText:CtText;
     
     var lastExp:Float = -45;
@@ -67,6 +69,10 @@ class VictoryScreenPhoneUi extends FlxSkewedSprite
         expBar.x += 6;
         expBar.y += 50;
 
+        maxBar = new CtSprite(expBar.x, expBar.y).createColorBlock(120, 20, FlxColor.BLUE);
+        maxBar.camera = bgCamera;
+        FlxG.state.add(maxBar);
+
         levelText = new CtText(0,0,"sdsd");
         levelText.setFormat(Constants.fontName, 20, FlxColor.WHITE);
         levelText.camera = bgCamera;
@@ -106,7 +112,16 @@ class VictoryScreenPhoneUi extends FlxSkewedSprite
     function updateExp(elapsed:Float):Void{
         if(Save.levelRobin.expFloat != lastExp){
             levelText.scale.set(1,1);
-            levelText.text = "LVL " + Save.levelRobin.getLevel() + "\nNEXT: " + (Save.levelRobin.getNextlevelExp());
+            levelText.text = "LVL " + Save.levelRobin.getLevel();
+            
+            if(Save.levelRobin.getLevel() < Constants.maxLevel){
+                levelText.text += "\nNEXT: " + (Save.levelRobin.getNextlevelExp());
+                maxBar.visible = false;
+            } else {
+                levelText.text += "\nMAX";
+                maxBar.visible = true;
+            }
+
             while(levelText.width > expBar.width - 5){
                 levelText.scale.x -= 0.01;
                 levelText.updateHitbox();

@@ -1087,7 +1087,11 @@ class PlayState extends FlxState
 								unitsToAdd.push(unit.data.id);
 							}
 						}
-						openSubState(new VictoryScreen(unitsToAdd, Std.int(FlxMath.bound(expReward, 1)), FlxMath.bound(moneyReward, FlxG.random.float(.5, 1)), function():Void{
+
+						var trueExp = Std.int(FlxMath.bound((expReward + battleData.additionalExp) * battleData.expMult, 1));
+						var trueMoney = FlxMath.bound((moneyReward + battleData.additionalMoney) * battleData.moneyMult, FlxG.random.float(.5, 1));
+
+						openSubState(new VictoryScreen(unitsToAdd, trueExp, trueMoney, function():Void{
 							goBackToOverworld();
 						}));
 					case LOSS | TIE:
