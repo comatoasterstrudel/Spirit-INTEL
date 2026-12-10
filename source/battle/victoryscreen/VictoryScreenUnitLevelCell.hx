@@ -11,6 +11,7 @@ class VictoryScreenUnitLevelCell extends FlxSpriteGroup
     var levelText:CtText;
 
     var expBar:FlxBar;
+    var maxBar:CtSprite;
 
     var lastExp:Float = -45;
     var lastLevel:Int = -5;
@@ -50,6 +51,9 @@ class VictoryScreenUnitLevelCell extends FlxSpriteGroup
         expBar.createColoredEmptyBar(FlxColor.BLACK, false);
         add(expBar);
 
+        maxBar = new CtSprite().createColorBlock(Std.int(expBar.width), Std.int(expBar.height), FlxColor.BLUE);
+        add(maxBar);
+
         levelText = new CtText(0,0,"HAHA");
         levelText.setFormat(Constants.fontName, 20, FlxColor.BLACK);
         levelText.antialiasing = false;
@@ -84,12 +88,21 @@ class VictoryScreenUnitLevelCell extends FlxSpriteGroup
         unitIcon.setPosition(baseSprite.x, baseSprite.y + baseSprite.height / 2 - unitIcon.height / 2);
 
         expBar.setPosition(unitIcon.x + unitIcon.width + 5, baseSprite.y + baseSprite.height - (expBar.height + 5));
+        maxBar.setPosition(expBar.x, expBar.y);
 
         unitNameText.y = (baseSprite.y);
         CtUtil.centerSpriteOnSprite(unitNameText, expBar, true, false);
 
         if(Save.levelUnits.get(unit).expFloat != lastExp){
-            levelText.text = "LVL " + Save.levelUnits.get(unit).getLevel() + "\nNEXT: " + (Save.levelUnits.get(unit).getNextlevelExp());
+            levelText.text = "LVL " + Save.levelUnits.get(unit).getLevel();
+            
+            if(Save.levelUnits.get(unit).getLevel() < Constants.maxLevel){
+                levelText.text += "\nNEXT: " + (Save.levelUnits.get(unit).getNextlevelExp());
+                maxBar.visible = false;
+            } else {
+                levelText.text += "\nMAX";
+                maxBar.visible = true;
+            }
 
             currentExp = Save.levelUnits.get(unit).getCurrentLevelExpFloat();
             currentMaxExp = CharacterLevel.getExpForNextLevel(Save.levelUnits.get(unit).getLevel());
