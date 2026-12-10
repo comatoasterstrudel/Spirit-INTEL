@@ -85,7 +85,7 @@ class MainMenuState extends FlxState
 		});
 
 		var allowContinue:Bool = Save.isAnySaveStarted();
-
+		
 		var continueText:CtText = addOption("Continue", function():Void
 		{
 			if (allowContinue)
@@ -100,10 +100,6 @@ class MainMenuState extends FlxState
 				saveloadmenu.leaveSignal.add(removeMusic);
 
 				openSubState(saveloadmenu);
-			}
-			else
-			{
-				//
 			}
 		});
 
@@ -122,10 +118,6 @@ class MainMenuState extends FlxState
 				{
 					menuManager.enable();
 				}));
-			}
-			else
-			{
-				//
 			}
 		});
 
