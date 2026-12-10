@@ -318,7 +318,7 @@ class Save
 	{
 		var yes:Bool = false;
 
-		for (i in 0...Constants.maxSaveFiles)
+		for (i in 0...(Constants.maxSaveFiles + 1))
 		{
 			if (isSaveStarted(i))
 			{
