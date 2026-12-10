@@ -124,7 +124,7 @@ class UnitSelectorTab extends FlxSpriteGroup
 
         levelText.setPosition(nameText.x + nameText.width + 15, nameText.y + nameText.height - levelText.height);
 
-        CtUtil.centerGroup(cast barSprites, 20, baseSprite.x + baseSprite.width / 2);
+        CtUtil.centerGroup(X, cast barSprites, 20, baseSprite.x + baseSprite.width / 2);
 
         for(bar in bars){
             bar.y = baseSprite.y + 60;

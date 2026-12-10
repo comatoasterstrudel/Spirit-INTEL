@@ -58,7 +58,7 @@ class StatusEffectBar extends FlxTypedGroup<StatusEffectIcon>
 		{
 			iconsToCenter.push(icon.baseSprite);
 		});
-		CtUtil.centerGroup(iconsToCenter, 2, unit.x + unit.width / 2);
+		CtUtil.centerGroup(X, iconsToCenter, 2, unit.x + unit.width / 2);
 		forEachAlive(function(icon):Void
 		{
 			icon.baseSprite.y = unit.y - 35;

@@ -219,7 +219,7 @@ class PlayerMenuPageUnitStatus extends PlayerMenuPage
             sprs.push(skill.outlineSprite);
         }
 
-        CtUtil.centerGroup(sprs, 10, bg.bgCenter.x + bg.bgCenter.width / 2);
+        CtUtil.centerGroup(X, sprs, 10, bg.bgCenter.x + bg.bgCenter.width / 2);
         
         for(skill in skillSprites){
             skill.outlineSprite.y = statText.y + statText.height + 80;

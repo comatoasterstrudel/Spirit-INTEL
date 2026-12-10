@@ -80,7 +80,7 @@ function setCode(newCode:Array<Int>):Void{
         texts.push(thing);
     }
 
-    CtUtil.centerGroup(texts, 30, FlxG.width / 2);
+    CtUtil.centerGroup(X, texts, 30, FlxG.width / 2);
 
     var menuOptions  = [[]];
     

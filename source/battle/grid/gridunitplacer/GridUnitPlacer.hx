@@ -258,7 +258,7 @@ class GridUnitPlacer extends FlxSpriteGroup
 			xPos+= 1;
 		}
 
-		CtUtil.centerGroup(cast topButtons, Constants.gridUnitPlacerUnitIconSpacing, uiBg.x + uiBg.width / 2);
+		CtUtil.centerGroup(X, cast topButtons, Constants.gridUnitPlacerUnitIconSpacing, uiBg.x + uiBg.width / 2);
         
         for(i in unitIconArray){
             if(menuOptions[i.yPos + 1] == null){

@@ -76,7 +76,7 @@ class VictoryScreenUnitLevelUi extends FlxSpriteGroup
         }
 
         for(i in 0...setsofthree.length){
-            CtUtil.centerGroup(cast setsofthree[i], 35, bg.x + bg.width / 2);
+            CtUtil.centerGroup(X, cast setsofthree[i], 35, bg.x + bg.width / 2);
             for(base in setsofthree[i]){
                 base.y = (bg.y + (Constants.vsUnitLevelUiCellHeight * i)) + 10;
             }
