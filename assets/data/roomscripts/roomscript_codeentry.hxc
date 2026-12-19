@@ -94,7 +94,7 @@ function setCode(newCode:Array<Int>):Void{
                 arrowDown.setPosition(f.x + 37 / 2 - arrowDown.width / 2, f.y + f.height / 2 - arrowDown.height / 2 - (spacing));
                 arrowUp.setPosition(arrowDown.x, f.y + f.height / 2 - arrowDown.height / 2 + (spacing));
             }, nonHoverFunction: function(f):Void{
-                f.alpha = .3;
+                f.alpha = 1;
             }, clickFunction: function(f):Void{
                 end();
             }, cancelFunction: function(f):Void{
