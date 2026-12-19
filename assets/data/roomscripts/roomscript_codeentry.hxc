@@ -77,10 +77,10 @@ function setCode(newCode:Array<Int>):Void{
     var texts:Array<FlxSprite> = [];
 
     for(thing in numberSprites){
-        texts.push(thing);
+        texts.push(thing); 
     }
 
-    CtUtil.centerGroup(X, texts, 30, FlxG.width / 2);
+    CtUtil.centerGroup(0x01, texts, 30, FlxG.width / 2); //oh my god
 
     var menuOptions  = [[]];
     
