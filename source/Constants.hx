@@ -88,7 +88,6 @@ class Constants
 	public static final turnOrderDisplayUpperBarGraphicPath:String = "assets/images/turnorder/upperBar.png";
 	public static final turnOrderDisplayUpperBarDarkGraphicPath:String = "assets/images/turnorder/upperBarDark.png";
 	public static final turnOrderDisplayUpperBarOverlayGraphicPath:String = "assets/images/turnorder/upperBarOverlay.png";
-	public static final turnOrderDisplayIncomingCallsGraphicPath:String = "assets/images/turnorder/incomingCalls.png";
 	public static final turnOrderDisplayStartingX:Float = 400;
 	// Top Bar
 	public static final topBarTalkerAnimPath:String = "assets/images/turnorder/top/top_talkeranim";
@@ -98,8 +97,8 @@ class Constants
 	public static final topBarStatDisplayMinWidth:Int = 150;
 	public static final topBarStatDisplayMaxWidth:Int = Std.int(turnOrderDisplayStartingX - 50);
 	// TurnOrderIcon
-	public static final turnOrderIcon:String = "assets/images/turnorder/turnOrderIcon.png";
-	public static final turnOrderIconOutline:String = "assets/images/turnorder/turnOrderIconOutline.png";
+	public static final turnOrderCircle:String = "assets/images/turnorder/turnOrderCircle.png";
+	public static final turnOrderPointer:String = "assets/images/turnorder/pointer.png";
 	// BottomBar
 	public static final bottomBarGraphicPath:String = "assets/images/bottombar/bar/bottombar_";
 	public static final unitUiGraphicPath:String = "assets/images/unitportraits/portrait_";

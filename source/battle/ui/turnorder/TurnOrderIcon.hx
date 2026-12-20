@@ -2,37 +2,48 @@ package battle.ui.turnorder;
 
 class TurnOrderIcon extends FlxSpriteGroup
 {
+	var shadow:CtSprite;
     public var bg:CtSprite;
     
     public var unitGraphic:CtSprite;
-    
-	public var bgOutline:CtSprite;
-		
+    		
+	var pointer:CtSprite;
+
 	var curUnit:Unit;
     
 	var ogColor:FlxColor = FlxColor.WHITE;
 	 
 	var targetLightening:Float = .8;
 	var lightening:Float = .8;
-
-	public var scaleFactor:Float = 1;
 	
 	public var uniqueID:Int = 0;
 
-    public function new():Void{
+	var upperBar:CtSprite;
+
+	var selected:Bool = false;
+	var yOffset:Float = 0;
+
+    public function new(upperBar:CtSprite):Void{
         super();
         
-		bg = new CtSprite();
+		this.upperBar = upperBar;
+
+		shadow = new CtSprite().createFromImage(Constants.turnOrderCircle);
+		shadow.color = FlxColor.BLACK;
+        add(shadow);
+
+		bg = new CtSprite().createFromImage(Constants.turnOrderCircle);
         add(bg);
         
         unitGraphic = new CtSprite();
         add(unitGraphic);
         
-		bgOutline = new CtSprite();
-		add(bgOutline);
-        
+		pointer = new CtSprite().createFromImage(Constants.turnOrderPointer);
+		add(pointer);
+		
 		bg.antialiasing = false;
 		unitGraphic.antialiasing = false;
+		shadow.antialiasing = false;
     }
     
     override function update(elapsed:Float):Void{
@@ -44,35 +55,56 @@ class TurnOrderIcon extends FlxSpriteGroup
 	public function updateTurnOrderIcon(unit:Unit):Void
 	{
 		this.curUnit = unit;
-		bg.createFromImage(Constants.turnOrderIcon);
-		bgOutline.createFromImage(Constants.turnOrderIconOutline);
+
 		unitGraphic.loadGraphicFromSprite(curUnit);
 		unitGraphic.scale.set(2,2);
 		unitGraphic.updateHitbox();
+
 		ogColor = curUnit.controllable ? FlxColor.LIME : FlxColor.RED;
+
 		updateSpritePositions(1);
 	}
 
 	public function updateSpritePositions(elapsed:Float):Void
 	{
+		CtUtil.centerSpriteOnSprite(bg, upperBar, false, true);
+		bg.y += yOffset;
+
 		CtUtil.centerSpriteOnSprite(unitGraphic, bg, true, true);
-		CtUtil.centerSpriteOnSprite(bgOutline, bg, true, true);
+
+		CtUtil.centerSpriteOnSprite(shadow, bg, true, true);
+		shadow.y += 10;
+		shadow.alpha = .3 * alpha;
 
 		lightening = CtUtil.lerpThing(lightening, targetLightening, elapsed, 12);
 
 		bg.color = ogColor.getLightened(lightening);
 
 		unitGraphic.alpha = (FlxMath.bound(1 - lightening, 0.3, 1) * alpha);
+
+		var offset:Float = 15;
+
+		if(selected){
+			yOffset = CtUtil.lerpThing(yOffset, offset, elapsed);
+		} else {
+			yOffset = CtUtil.lerpThing(yOffset, 0, elapsed);
+		}
+
+		CtUtil.centerSpriteOnSprite(pointer, bg, true, false);
+		pointer.alpha = yOffset / offset * alpha;
+		pointer.y = bg.y - pointer.height - 15;
 	}
 
 	public function updateCurrentTurn(unit:Unit):Void
 	{
 		if (unit != null && curUnit.uniqueUnitID == unit.uniqueUnitID)
 		{
+			selected = true;
 			targetLightening = 0;
 		}
 		else
 		{
+			selected = false;
 			targetLightening = 0.9;
 		}
 	}
@@ -81,26 +113,13 @@ class TurnOrderIcon extends FlxSpriteGroup
 	{
 		if (id == uniqueID)
 		{
+			selected = true;
 			targetLightening = 0;
 		}
 		else
 		{
+			selected = false;
 			targetLightening = 0.9;
 		}
-	}
-
-	public function resize(scaleFactor:Float):Void
-	{
-		this.scaleFactor = scaleFactor;
-
-		for (spr in [bg, bgOutline])
-		{
-			spr.scale.x = (scaleFactor);
-			spr.updateHitbox();
-		}
-
-		unitGraphic.scale.x = scaleFactor + 1;
-
-		updateSpritePositions(1);
 	}
 }

@@ -8,8 +8,6 @@ class TurnOrderDisplay extends FlxSpriteGroup
 	var upperBarDark:CtSprite;
 	var upperBarOverlay:CtSprite;
 
-	var incomingCalls:CtSprite;
-
     var iconAmount:Int;
     
     var icons:Array<TurnOrderIcon> = [];
@@ -41,14 +39,16 @@ class TurnOrderDisplay extends FlxSpriteGroup
         iconAmount = Std.int((gridSize.x * gridSize.y) * 2);
         
         for(i in 0...iconAmount){
-            var icon = new TurnOrderIcon();
-            //add(icon);
-            
+            var icon = new TurnOrderIcon(upperBarDark);
+            add(icon);
+             
             icon.kill();
             
             icons.push(icon);
         }
 
+		icons.reverse();
+		
 		updateTurnOrderDisplay([]);
 		topBar.updateCurrentUnit(null);
     }
@@ -69,37 +69,25 @@ class TurnOrderDisplay extends FlxSpriteGroup
 
 			icons[i].uniqueID = i;
         }
-        
-		for (i in icons)
-		{
-			if (i.alive)
-			{
-				i.resize(1);
+
+		var bgs:Array<CtSprite> = [];
+
+		for(i in icons){
+			if(i.alive){
+				bgs.push(i.bg);
 			}
 		}
 
-		var beyondX:Bool = true;
+		// resize stuff here
 
-		while (beyondX)
-		{
-			var xpos = positionIcons();
+		var spacing:Float = 20;
+		var centered:Bool = false;
 
-			if (xpos > FlxG.width)
-			{
-				beyondX = true;
+		while(!centered || bgs.length > 0 && bgs[0].x < (upperBarOverlay.x + upperBarOverlay.width + 5)){
+			CtUtil.centerGroup(X, cast bgs, spacing, (upperBarDark.x + upperBarDark.width / 2) + upperBarOverlay.width / 2);
+			spacing -= 0.1;
 
-				for (i in icons)
-				{
-					if (i.alive)
-					{
-						i.resize(i.scaleFactor - .001);
-					}
-				}
-			}
-			else
-			{
-				beyondX = false;
-			}
+			centered = true;
 		}
 
 		if(turnOrder.length > 0){
@@ -114,19 +102,6 @@ class TurnOrderDisplay extends FlxSpriteGroup
 			upperBarDark.updateHitbox();
 		}
 	}
-
-	function positionIcons():Float
-	{
-		var xpos = Constants.turnOrderDisplayStartingX;
-
-		for (i in aliveIcons)
-		{
-			i.x = xpos;
-			xpos += i.width;
-		}
-
-		return xpos;
-    }
 
 	public function updateCurrentTurn(unit:Unit):Void
 	{ 

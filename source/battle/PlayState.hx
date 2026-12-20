@@ -785,7 +785,8 @@ class PlayState extends FlxState
 				
 		bottomBar.updateCurrentUnit(null);
 		turnOrderDisplay.topBar.updateCurrentUnit(null);
-		
+		turnOrderDisplay.updateCurrentTurn(null);
+
 		roundAnim.doAnim("Round " + roundNum, function():Void
 		{
 			if (enableUI)
@@ -799,6 +800,7 @@ class PlayState extends FlxState
 
 					bottomBar.updateCurrentUnit(null);
 					turnOrderDisplay.topBar.updateCurrentUnit(null);
+					turnOrderDisplay.updateCurrentTurn(null);
 
 					for (ui in [bottomBar, turnOrderDisplay])
 					{

@@ -9,7 +9,9 @@ class InitState extends FlxState{
 		#if release // show the mouse for the debugger
 		openfl.ui.Mouse.hide();
 		#end 
-				
+		
+		FlxG.stage.quality = LOW;
+
 		initRegistry();
 
 		initControls();

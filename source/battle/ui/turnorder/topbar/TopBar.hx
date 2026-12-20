@@ -2,8 +2,6 @@ package battle.ui.turnorder.topbar;
 
 class TopBar extends FlxSpriteGroup
 {
-    var incomingCalls:CtSprite;
-
     var unitDisplaySprites:Array<FlxSprite> = [];
     var topBarTalkerAnimPath:CtSprite;
     var topText:CtText;
@@ -19,9 +17,6 @@ class TopBar extends FlxSpriteGroup
         super();
 
         this.turnOrderDisplay = turnOrderDisplay;
-        
-        incomingCalls = new CtSprite().createFromImage(Constants.turnOrderDisplayIncomingCallsGraphicPath);
-		add(incomingCalls);
 
         // setup unit display
 
@@ -66,8 +61,6 @@ class TopBar extends FlxSpriteGroup
         this.curUnit = unit;
 
 		if (unit != null){
-            incomingCalls.visible = false;
-
             for(spr in unitDisplaySprites){
                 spr.visible = true;
             }
@@ -108,15 +101,13 @@ class TopBar extends FlxSpriteGroup
 
             updateBars();
         } else {
-            incomingCalls.visible = true;
-
             for(spr in unitDisplaySprites){
                 spr.visible = false;
             }
 
             topBarTalkerAnimPath.animation.pause();
 
-            turnOrderDisplay.upperBar.createFromImage(Constants.turnOrderDisplayUpperBarDarkGraphicPath);
+            turnOrderDisplay.upperBar.createFromImage(Constants.turnOrderDisplayUpperBarGraphicPath);
             turnOrderDisplay.upperBar.setGraphicSize(Constants.turnOrderDisplayStartingX, turnOrderDisplay.upperBar.height);
             turnOrderDisplay.upperBar.updateHitbox();
             turnOrderDisplay.upperBar.x = 0;
