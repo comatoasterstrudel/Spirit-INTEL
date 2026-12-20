@@ -50,7 +50,7 @@ class SmallerIcon extends FlxSpriteGroup
     public function updateBox():Void{
         switch(type){
             case MOVE:
-                allowed = Save.allowMovement;
+                allowed = Save.allowMovement && !PlayState.movedThisTurn;
             case ITEM:
                 allowed = Save.allowItems && PlayState.checkItemValidity();
         }

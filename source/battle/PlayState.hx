@@ -90,6 +90,8 @@ class PlayState extends FlxState
 	var disableInspectButton:Bool = false;
 	var disableEndTurnButton:Bool = false;
 
+	var selectedSkill:SkillData;
+
 	// EXIT
 	var exitProgress:Float = 0;
 	
@@ -128,7 +130,8 @@ class PlayState extends FlxState
 	var itemsMenuBg:CtSprite;
 	var currentItem:String = "";
 
-	var selectedSkill:SkillData;
+	// MOVEMENT
+	public static var movedThisTurn:Bool = false;
 
 	override public function create()
 	{
@@ -564,6 +567,16 @@ class PlayState extends FlxState
 		}
 	}
 
+	function moveUnit(unit:Unit, grid:Grid, position:FlxPoint):Void{
+		unit.grid.removeUnit(unit);
+
+		unit.position = position;
+
+		grid.placeUnit(unit);
+
+		unit.doEntranceAnimation();
+	}
+
 	/**
 	 * Call this to remove a unit!!! this will delete its hp bar, its slot in the turn order and remove it from its grid
 	 * @param unit the unit to remove from tjhe game
@@ -704,6 +717,8 @@ class PlayState extends FlxState
 					if(disableInspectButton){
 						bottomBar.inspect.kill();
 					}
+					movedThisTurn = false;
+					bottomBar.move.updateBox();
 				}
 
 				turnAttentionAnim.doAnim(currentTurnUnit);
@@ -805,19 +820,49 @@ class PlayState extends FlxState
 	 */
 	function startAllyTurn():Void
 	{
+		movedThisTurn = false;
+
 		uiStatus = SELECTING_SKILLS;
 		
+		setAllyMenuOptions();
+
+		menuManagerPlayerUI.enable(true);
+		
+		menuManagerPlayerUI.playScrollSelectedSound = false;
+		menuManagerPlayerUI.changeSelection(Save.allowMovement ? 1 : 0);
+		menuManagerPlayerUI.playScrollSelectedSound = true;
+
+		cameraTrackerType = UNIT;
+
+		executeScriptFunction("onStartPlayerTurn", []);
+	}
+
+	function setAllyMenuOptions():Void{
 		var menuOptions:Array<Array<CtMenuOption>> = [[]];
 
 		// movement
 
-		if(Save.allowMovement){
+		bottomBar.move.updateBox();
+
+		if(Save.allowMovement && !movedThisTurn){
 			menuOptions[0].push({
 				sprite: bottomBar.move.outlineSprite,
 				cursorDirection: UP,
 				clickFunction: function(spr:FlxSprite):Void{
-					//
-				},
+					updateGridSelectorOptions("adjacent", true);
+					
+					if(gridSelectorOptions.length > 0){
+						uiStatus = GRID_MOVING;
+						menuManagerPlayerUI.disable(false);
+
+						new FlxTimer().start(0.001, function(f):Void{
+							addGridSelector();
+						});
+					} else {
+						bottomBar.updateText("No available spaces!");
+						bottomBar.shakeText();
+					}
+				}, 
 				hoverFunction: function(f):Void{
 					bottomBar.updateText("Move to an adjacent tile");
 				}
@@ -896,16 +941,6 @@ class PlayState extends FlxState
 		}
 
 		menuManagerPlayerUI.setMenuOptions(menuOptions);
-
-		menuManagerPlayerUI.enable(true);
-		
-		menuManagerPlayerUI.playScrollSelectedSound = false;
-		menuManagerPlayerUI.changeSelection(Save.allowMovement ? 1 : 0);
-		menuManagerPlayerUI.playScrollSelectedSound = true;
-
-		cameraTrackerType = UNIT;
-
-		executeScriptFunction("onStartPlayerTurn", []);
 	}
 
 	/**
@@ -1407,6 +1442,10 @@ class PlayState extends FlxState
 						case "ally_center": (unit.grid == grid && space.position.x == 1 && space.position.y == 1); // center enemy
 						case "ally_all": (unit.grid == grid); // all allies
 						case "enemy_all": (unit.grid != grid); // all enemies
+						case "adjacent": (unit.grid == grid && (
+							space.position.x == unit.position.x && (space.position.y == unit.position.y - 1 || space.position.y == unit.position.y + 1) ||
+							space.position.y == unit.position.y && (space.position.x == unit.position.x - 1 || space.position.x == unit.position.x + 1)
+							));
 						default: (true); // by default, add all spaces
 					})
 					spaces.push(space);
@@ -1523,6 +1562,10 @@ class PlayState extends FlxState
 			new FlxTimer().start(0.001, function(f):Void{
 				openItemsMenu();
 			});
+		} else if(uiStatus == GRID_MOVING){
+			uiStatus = SELECTING_SKILLS;
+			cameraTrackerType = UNIT;
+			menuManagerPlayerUI.enable(false);
 		}
 
 		for (grid in grids)
@@ -1539,9 +1582,20 @@ class PlayState extends FlxState
 	 * Call this to adjust what grid spaces will be in the grid selector
 	 * @param type 
 	 */
-	function updateGridSelectorOptions(type:String = ""):Void
+	function updateGridSelectorOptions(type:String = "", ?unoccupied:Bool = false):Void
 	{
 		gridSelectorSpaces = getAvailableSpacesForSkillType(type, currentTurnUnit, grids);
+
+		if(unoccupied){
+			var ogSpaces = [];
+
+			for(space in gridSelectorSpaces){
+				if(space.unit == null) ogSpaces.push(space);
+			}
+
+			gridSelectorSpaces = ogSpaces;
+		}
+
 
 		gridSelectorOptions = [];
 
@@ -1629,6 +1683,20 @@ class PlayState extends FlxState
 								}
 							}
 						}
+					} else if(uiStatus == GRID_MOVING){
+						moveUnit(currentTurnUnit, currentTurnUnit.grid, space.position);
+
+						allyGrid.updateHighlightedSpace(0xFFD7FFBA, currentTurnUnit);
+
+						movedThisTurn = true;
+
+						cameraTrackerType = CENTERED;
+
+						removeGridSelector();
+							
+						uiStatus = SELECTING_SKILLS;
+						setAllyMenuOptions();
+						menuManagerPlayerUI.enable(true);
 					}
 				},
 				cancelFunction: function(sprite):Void
@@ -1672,11 +1740,13 @@ class PlayState extends FlxState
 						} else {
 							bottomBar.status.kill();
 						}
+					} else if(uiStatus == GRID_MOVING){
+						space.toggleFlashSprite(true);
 					}
 				},
 				nonHoverFunction: function(sprite):Void
 				{
-					if (uiStatus == GRID_INSPECT || uiStatus == GRID_PLACER_INSPECT)
+					if (uiStatus == GRID_INSPECT || uiStatus == GRID_PLACER_INSPECT || uiStatus == GRID_MOVING)
 					{
 						space.toggleFlashSprite(false);
 					}

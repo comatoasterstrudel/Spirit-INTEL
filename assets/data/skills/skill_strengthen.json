@@ -1,6 +1,6 @@
 {
     "name": "Strengthen",
-    "description": "Strengthen an Ally for 2 turns.",
+    "description": "Strengthen an Ally for 2 turns",
     "iconGraphic": "strengthen",
     "selectType": "ally_all",
     "effects": {
