@@ -84,8 +84,27 @@ class TopBar extends FlxSpriteGroup
             levelText.text = "LVL " + unit.level;
             levelText.setPosition(topText.x + topText.width + 20, topText.y + topText.height - levelText.height);
 
-            hpBar.changeWidth(Constants.topBarStatDisplayMinWidth + curUnit.maxHp.value);
-            mpBar.changeWidth(Constants.topBarStatDisplayMinWidth + curUnit.maxMp.value);
+            topText.scale.set(1,1);
+            levelText.scale.set(1,1);
+            
+            var positioned:Bool = false;
+
+            while(!positioned || topText.x + topText.width + 20 + levelText.width >= Constants.turnOrderDisplayStartingX - 40){
+                if(positioned){
+                    topText.scale.x -= 0.001;
+                    levelText.scale.x -= 0.001;
+                    topText.updateHitbox();
+                    levelText.updateHitbox();
+                }  
+                
+                topText.setPosition(20, 5);
+                levelText.setPosition(topText.x + topText.width + 20, topText.y + topText.height - levelText.height);
+
+                positioned = true;
+            }
+
+            hpBar.changeWidth(Constants.topBarStatDisplayMinWidth + Std.int(curUnit.maxHp.value / 2));
+            mpBar.changeWidth(Constants.topBarStatDisplayMinWidth + Std.int(curUnit.maxMp.value / 2));
 
             updateBars();
         } else {

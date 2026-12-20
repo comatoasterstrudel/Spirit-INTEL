@@ -6,6 +6,7 @@ class TurnOrderDisplay extends FlxSpriteGroup
 
 	public var upperBar:CtSprite;
 	var upperBarDark:CtSprite;
+	var upperBarOverlay:CtSprite;
 
 	var incomingCalls:CtSprite;
 
@@ -30,6 +31,10 @@ class TurnOrderDisplay extends FlxSpriteGroup
 		upperBarDark.updateHitbox();
 		add(upperBarDark);
 
+		upperBarOverlay = new CtSprite(upperBar.x + upperBar.width, upperBar.y).createFromImage(Constants.turnOrderDisplayUpperBarOverlayGraphicPath);
+		upperBarOverlay.updateHitbox();
+		add(upperBarOverlay);
+
 		topBar = new TopBar(this);
 		add(topBar);
         
@@ -37,7 +42,7 @@ class TurnOrderDisplay extends FlxSpriteGroup
         
         for(i in 0...iconAmount){
             var icon = new TurnOrderIcon();
-            add(icon);
+            //add(icon);
             
             icon.kill();
             
@@ -98,7 +103,7 @@ class TurnOrderDisplay extends FlxSpriteGroup
 		}
 
 		if(turnOrder.length > 0){
-			upperBarDark.color = 0xFFA9A9A9;
+			upperBarDark.color = 0xFFDADADA;
 			upperBarDark.createFromImage(Constants.turnOrderDisplayUpperBarDarkGraphicPath);
 			upperBarDark.setGraphicSize(FlxG.width - Constants.turnOrderDisplayStartingX, upperBar.height);
 			upperBarDark.updateHitbox();
