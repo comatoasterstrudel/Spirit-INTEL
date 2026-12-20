@@ -102,9 +102,12 @@ class Constants
 	// BottomBar
 	public static final bottomBarGraphicPath:String = "assets/images/bottombar/bar/bottombar_";
 	public static final unitUiGraphicPath:String = "assets/images/unitportraits/portrait_";
-	public static final skillOutlineGraphicPath:String = "assets/images/skills/box/box_outline.png";
-	public static final skillBackgroundGraphicPath:String = "assets/images/skills/box/box_bg.png";
-	public static final skillIconGraphicPath:String = "assets/images/skills/icons/icon_";
+	public static final skillOutlineGraphicPath:String = "assets/images/bottombar/box/box_outline.png";
+	public static final skillBackgroundGraphicPath:String = "assets/images/bottombar/box/box_bg.png";
+	public static final smallBoxOutlineGraphicPath:String = "assets/images/bottombar/box/smallbox_outline.png";
+	public static final smallBoxBgGraphicPath:String = "assets/images/bottombar/box/smallbox_bg.png";
+	public static final smallBoxImgGraphicPath:String = "assets/images/bottombar/smallbox/smallbox_";
+	public static final skillIconGraphicPath:String = "assets/images/skills/icon_";
 	public static final inspectButtonGraphicPath:String = "assets/images/bottombar/inspect.png";
 	public static final inspect2ButtonGraphicPath:String = "assets/images/bottombar/inspect2.png";
 	public static final endTurnButtonGraphicPath:String = "assets/images/bottombar/endturn.png";
@@ -113,7 +116,8 @@ class Constants
 	public static final statusButtonGraphicPath:String = "assets/images/bottombar/status.png";
 	public static final bottomBarTextMiddle:String = "assets/images/bottombar/desctext_bgMiddle.png";
 	public static final bottomBarTextEdge:String = "assets/images/bottombar/desctext_bgEdge.png";
-	public static final endTurnPositionX:Float = 1100;
+	public static final inspectPositionX:Float = 1040;
+	public static final endTurnPositionX:Float = 1150;
 	public static final itemButtonPositionX:Float = 950;
 	// Cursors
 	public static final cursorArrowGraphic:String = "assets/images/cursors/cursor_arrow.png";

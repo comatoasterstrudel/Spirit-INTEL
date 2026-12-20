@@ -13,7 +13,7 @@ class SkillIcon extends FlxSpriteGroup
 	/**
 	 * The sprite that will change depedning on the skill. If blank, this sprite will be hidden.
 	 */
-    public var skillSprite:CtSprite;
+    public var skillSprite:CtSprite; 
 	/**
 	 * The outline to be shown above the other sprites
 	 */
@@ -77,6 +77,8 @@ class SkillIcon extends FlxSpriteGroup
 
 		this.enabled = enabled;
 
+		antialiasing = false;
+		
 		if (enabled)
 		{
 			this.currentSkill = skill;

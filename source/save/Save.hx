@@ -27,6 +27,7 @@ class Save
 	public static var allowSpirits:Bool = false;
 	public static var allowItems:Bool = false;
 	public static var allowPatches:Bool = false;
+	public static var allowMovement:Bool = false;
 
 	// opened chests
 	public static var openedChests:Array<String> = [];
@@ -88,6 +89,7 @@ class Save
 		allowSpirits = false;
 		allowItems = false;
 		allowPatches = false;
+		allowMovement = false;
 
 		//items
 		Items.clearItems();
@@ -166,6 +168,7 @@ class Save
 		save.data.allowSpirits = allowSpirits;
 		save.data.allowItems = allowItems;
 		save.data.allowPatches = allowPatches;
+		save.data.allowMovement = allowMovement;
 
 		//items
 		save.data.items = new Map<String, Int>();
@@ -293,6 +296,7 @@ class Save
 		if(save.data.allowSpirits != null) allowSpirits = save.data.allowSpirits;
 		if(save.data.allowItems != null) allowItems = save.data.allowItems;
 		if(save.data.allowPatches != null) allowPatches = save.data.allowPatches;
+		if(save.data.allowMovement != null) allowMovement = save.data.allowMovement;
 
 		//items
 		if(save.data.items != null){

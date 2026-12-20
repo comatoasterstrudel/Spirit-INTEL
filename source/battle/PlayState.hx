@@ -694,8 +694,6 @@ class PlayState extends FlxState
 
 				itemsActive = checkItemValidity();
 				
-				bottomBar.itemsActive = itemsActive;
-
 				if (currentTurnUnit.controllable){
 					bottomBar.addMenu();
 					if(disableEndTurnButton){
@@ -809,6 +807,44 @@ class PlayState extends FlxState
 		
 		var menuOptions:Array<Array<CtMenuOption>> = [[]];
 
+		// movement
+
+		if(Save.allowMovement){
+			menuOptions[0].push({
+				sprite: bottomBar.move.outlineSprite,
+				cursorDirection: UP,
+				clickFunction: function(spr:FlxSprite):Void{
+					//
+				},
+				hoverFunction: function(f):Void{
+					bottomBar.updateText("Move to an adjacent tile");
+				}
+			});
+		}
+
+		// skills
+
+		for(i in getSkillIconMenuOptions()){
+			menuOptions[0].push(i);
+		}
+
+		// items
+
+		if(itemsAllowed && itemsActive){
+			menuOptions[0].push({
+				sprite: bottomBar.item.outlineSprite,
+				cursorDirection: UP,
+				clickFunction: function(spr:FlxSprite):Void{
+					openItemsMenu();
+				},
+				hoverFunction: function(f):Void{
+					bottomBar.updateText("Use an item");
+				}
+			});
+		}
+
+		// inspect
+
 		if(!disableInspectButton){
 			menuOptions[0].push({
 				sprite: bottomBar.inspect,
@@ -834,27 +870,7 @@ class PlayState extends FlxState
 			});
 		}
 
-		for(i in getSkillIconMenuOptions()){
-			menuOptions[0].push(i);
-		}
-
-		if(itemsAllowed){
-			menuOptions[0].push({
-				sprite: bottomBar.item,
-				cursorDirection: UP,
-				clickFunction: function(spr:FlxSprite):Void{
-					if(itemsActive){
-						openItemsMenu();
-					} else {
-						bottomBar.updateText("[[GRAY]](NO ITEMS!)[[GRAY]]");
-						bottomBar.shakeText();
-					}
-				},
-				hoverFunction: function(f):Void{
-					bottomBar.updateText("Use an item");
-				}
-			});
-		}
+		// end turn 
 
 		if(!disableEndTurnButton){
 			menuOptions[0].push({
@@ -882,7 +898,7 @@ class PlayState extends FlxState
 		menuManagerPlayerUI.enable(true);
 		
 		menuManagerPlayerUI.playScrollSelectedSound = false;
-		menuManagerPlayerUI.changeSelection(disableInspectButton ? 0 : 1);
+		menuManagerPlayerUI.changeSelection(Save.allowMovement ? 1 : 0);
 		menuManagerPlayerUI.playScrollSelectedSound = true;
 
 		cameraTrackerType = UNIT;
@@ -2075,7 +2091,7 @@ class PlayState extends FlxState
 	/**
 	 * check if items should be usable this turn
 	**/
-	function checkItemValidity():Bool{
+	public static function checkItemValidity():Bool{
 		var list = Items.getListOfAvailableBattleItems();
 
 		return list.length > 0; 

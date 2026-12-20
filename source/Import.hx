@@ -26,6 +26,8 @@ import battle.tutorial.*;
 import battle.ui.UIStatus;
 import battle.ui.bottombar.BottomBar;
 import battle.ui.bottombar.SkillIcon;
+import battle.ui.bottombar.SmallerIcon;
+import battle.ui.bottombar.SmallerIconType;
 import battle.ui.damagetext.DamageText;
 import battle.ui.minihealthbar.MiniHealthBar;
 import battle.ui.minihealthbar.MiniHealthBars;
