@@ -101,7 +101,7 @@ class SkillData extends CtJsonLoader
 		
 		var range:SkillRange = {
 			rangeX: data.range.rangeX ?? 1,
-			rangeY: data.effects.rangeY ?? 1,
+			rangeY: data.range.rangeY ?? 1,
 		};
 
 		return range;
