@@ -204,7 +204,7 @@ function onStartPlayerTurn():Void{
             menuManagerPlayerUI.disable();
 
             startDialogue(["factory/hallway/tutorial/dialogue_tut_8"], function():Void{
-                tutorialZoomer.goHere(270, 550, 130, 130, 1.5, function():Void{ // inspect
+                tutorialZoomer.goHere(1010, 550, 130, 130, 1.5, function():Void{ // inspect
                     startDialogue(["factory/hallway/tutorial/dialogue_tut_9"], function():Void{
                         tutorialProgress = 7;
 

@@ -109,7 +109,7 @@ class PlayState extends FlxState
 	// STATUS INSPECTOR
 	var currentStatusInspectorUnit:Unit;
 
-	// groverhouse
+	// groverhaus
 	var loadBearingUnitKilled:Bool = false;
 
 	//ITEMS
@@ -127,6 +127,8 @@ class PlayState extends FlxState
 	var itemsMenu:PlayerMenuPageItems;
 	var itemsMenuBg:CtSprite;
 	var currentItem:String = "";
+
+	var selectedSkill:SkillData;
 
 	override public function create()
 	{
@@ -1000,6 +1002,8 @@ class PlayState extends FlxState
 					},
 					hoverFunction: function(spr:FlxSprite):Void
 					{
+						selectedSkill = i.currentSkill;
+
 						if(uiStatus == SELECTING_SKILLS){
 							for (grid in grids)
 							{
@@ -1561,7 +1565,7 @@ class PlayState extends FlxState
 						var allowEmptySpaces:Bool = false;
 
 						if(uiStatus == GRID_SKILL){
-							skill = currentTurnUnit.skills[menuManagerPlayerUI.curSelected - (disableInspectButton ? 0 : 1)];
+							skill = selectedSkill;
 
 							range = skill.range;
 							effects = skill.effects;
@@ -1638,7 +1642,7 @@ class PlayState extends FlxState
 					
 					if (uiStatus == GRID_SKILL)
 					{
-						space.grid.updateFlashingSprites(getAffectedSpacesForSkill(currentTurnUnit.skills[menuManagerPlayerUI.curSelected - (disableInspectButton ? 0 : 1)].range,
+						space.grid.updateFlashingSprites(getAffectedSpacesForSkill(selectedSkill.range,
 							currentTurnUnit, space.grid, FlxPoint.get(space.position.x, space.position.y)));
 					}
 					else if(uiStatus == GRID_ITEM)
