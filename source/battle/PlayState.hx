@@ -1692,11 +1692,13 @@ class PlayState extends FlxState
 
 						cameraTrackerType = CENTERED;
 
+						uiStatus = INACTIVE;
+						
 						removeGridSelector();
 							
-						uiStatus = SELECTING_SKILLS;
-						setAllyMenuOptions();
-						menuManagerPlayerUI.enable(true);
+						new FlxTimer().start(1, function(f):Void{
+							endPlayerTurn();
+						});
 					}
 				},
 				cancelFunction: function(sprite):Void
