@@ -19,6 +19,16 @@ class Constants
 	public static final color_mpLoss:FlxColor = color_mp.getDarkened(0.8);
 	public static final color_sp:FlxColor = 0xFFCB52E3;
 	public static final color_spLoss:FlxColor = color_sp.getDarkened(0.6);
+	public static var color_ally(get, never):FlxColor;
+	public static function get_color_ally():FlxColor
+	{
+		return FlxColor.LIME;
+	}
+	public static var color_enemy(get, never):FlxColor;
+	public static function get_color_enemy():FlxColor
+	{
+		return FlxColor.RED;
+	}
 	// SOUND
 	public static final sfxPath:String = "assets/sounds/sfx_";
 	public static final sfx_ui_volUp:String = sfxPath + "ui_volUp";
@@ -57,6 +67,7 @@ class Constants
     public static final gridSize:Int = 80;
 	public static final unitGridGraphicPath:String = "assets/images/units/unit_";
 	public static final gridBackgroundSpriteNum:Int = 15;
+	public static final gridHighlightVal:Float = .65;
 	// Units
 	public static final unitDataFolder:String = "assets/data/units/";
 	public static final unitDataPrefix:String = "unit_";

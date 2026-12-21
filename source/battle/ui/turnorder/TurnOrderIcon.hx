@@ -60,7 +60,7 @@ class TurnOrderIcon extends FlxSpriteGroup
 		unitGraphic.scale.set(2,2);
 		unitGraphic.updateHitbox();
 
-		ogColor = curUnit.controllable ? FlxColor.LIME : FlxColor.RED;
+		ogColor = curUnit.controllable ? Constants.color_ally : Constants.color_enemy;
 
 		updateSpritePositions(1);
 	}

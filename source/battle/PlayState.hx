@@ -723,8 +723,8 @@ class PlayState extends FlxState
 
 				turnAttentionAnim.doAnim(currentTurnUnit);
 
-				allyGrid.updateHighlightedSpace(0xFFD7FFBA, currentTurnUnit);
-				enemyGrid.updateHighlightedSpace(0xFFFFBABA, currentTurnUnit);
+				allyGrid.updateHighlightedSpace(Constants.color_ally.getLightened(Constants.gridHighlightVal), currentTurnUnit);
+				enemyGrid.updateHighlightedSpace(Constants.color_enemy.getLightened(Constants.gridHighlightVal), currentTurnUnit);
 				
 				cameraTrackerType = UNIT;
 				
@@ -780,8 +780,8 @@ class PlayState extends FlxState
 
 		cameraTrackerType = CENTERED;
 
-		allyGrid.updateHighlightedSpace(0xFFD7FFBA, null);
-		enemyGrid.updateHighlightedSpace(0xFFFFBABA, null);
+		allyGrid.updateHighlightedSpace(Constants.color_ally.getLightened(Constants.gridHighlightVal), null);
+		enemyGrid.updateHighlightedSpace(Constants.color_enemy.getLightened(Constants.gridHighlightVal), null);
 				
 		bottomBar.updateCurrentUnit(null);
 		turnOrderDisplay.topBar.updateCurrentUnit(null);
@@ -1688,7 +1688,7 @@ class PlayState extends FlxState
 					} else if(uiStatus == GRID_MOVING){
 						moveUnit(currentTurnUnit, currentTurnUnit.grid, space.position);
 
-						allyGrid.updateHighlightedSpace(0xFFD7FFBA, currentTurnUnit);
+						allyGrid.updateHighlightedSpace(Constants.color_ally.getLightened(Constants.gridHighlightVal), currentTurnUnit);
 
 						movedThisTurn = true;
 
