@@ -127,6 +127,11 @@ class MainMenuState extends FlxState
 			eraseText.alpha = .25;
 		}
 
+		addOption("Config", function():Void
+		{
+			//
+		});
+
 		addOption("Quit", function():Void
 		{
 			Sys.exit(1);
@@ -166,9 +171,11 @@ class MainMenuState extends FlxState
 
 	function addOption(text:String, onClick:Void->Void):CtText
 	{
-		var text = new CtText(140, Constants.mainMenuStartingY + (60 * texts.members.length), text, Constants.fontName, 50);
+		var text = new CtText(140, 0, text, Constants.fontName, 50);
 		text.antialiasing = false;
 		texts.add(text);
+
+		CtUtil.centerGroup(Y, cast texts.members, 3, FlxG.height / 2 + 110);
 
 		menuOptions.push([
 			{
