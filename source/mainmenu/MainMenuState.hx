@@ -13,9 +13,16 @@ class MainMenuState extends FlxState
     
 	var statusText:CtText;
 
+	var configMenu:ConfigMenu;
+
+	var camMenu:CtCamera;
+	var blur = new BlurFilter();
+
     override function create():Void{
         super.create();
         
+		initCamera();
+
 		bg = new CtSprite().createFromImage(Constants.mainMainBgPath);
 		bg.screenCenter();
 		bg.antialiasing = false;
@@ -42,15 +49,32 @@ class MainMenuState extends FlxState
 		statusText.setPosition(FlxG.width - statusText.width - 3, FlxG.height - statusText.height - 3);
 		add(statusText);
 
+		configMenu = new ConfigMenu();
+		configMenu.onStart.add(function():Void{
+			menuManager.disable();
+			camMenu.filters.push(blur);
+		});
+		configMenu.onExit.add(function():Void{
+			menuManager.enable(false);
+			camMenu.filters.remove(blur);
+		});
+
 		doIntroAnim();
 
 		addMusic();
     }
+
 	override function update(elapsed:Float):Void
 	{
 		super.update(elapsed);
 
 		menuManager.update();
+	}
+
+	function initCamera():Void{
+		camMenu = new CtCamera();
+		camMenu.filters = [];
+		FlxG.cameras.add(camMenu, true);
 	}
 
 	/**
@@ -81,6 +105,8 @@ class MainMenuState extends FlxState
 
 			saveloadmenu.leaveSignal.add(removeMusic);
 
+			destroySubStates = true;
+
 			openSubState(saveloadmenu);
 		});
 
@@ -99,6 +125,8 @@ class MainMenuState extends FlxState
 
 				saveloadmenu.leaveSignal.add(removeMusic);
 
+				destroySubStates = true;
+
 				openSubState(saveloadmenu);
 			}
 		});
@@ -108,6 +136,8 @@ class MainMenuState extends FlxState
 			if (allowContinue)
 			{
 				menuManager.disable();
+
+				destroySubStates = true;
 
 				openSubState(new SaveLoadMenu(ERASE, "mainmenu", function():Void
 				{
@@ -129,7 +159,13 @@ class MainMenuState extends FlxState
 
 		addOption("Config", function():Void
 		{
-			//
+			destroySubStates = false;
+
+			openSubState(configMenu);
+
+			new FlxTimer().start(.001, function(f):Void{
+				configMenu.start();
+			});
 		});
 
 		addOption("Quit", function():Void
@@ -148,6 +184,8 @@ class MainMenuState extends FlxState
 			});
 
 			saveloadmenu.leaveSignal.add(removeMusic);
+			
+			destroySubStates = true;
 			
 			openSubState(saveloadmenu);
 		});
@@ -232,5 +270,11 @@ class MainMenuState extends FlxState
 			FlxG.sound.music.destroy();
 			FlxG.sound.music = null;
 		});
+	}
+
+	override function destroy():Void{
+		configMenu.destroy();
+
+		super.destroy();
 	}
 }
