@@ -74,7 +74,7 @@ class TurnOrderIcon extends FlxSpriteGroup
 
 		CtUtil.centerSpriteOnSprite(shadow, bg, true, true);
 		shadow.y += 10;
-		shadow.alpha = .3 * alpha;
+		shadow.alpha = .15 * alpha;
 
 		lightening = CtUtil.lerpThing(lightening, targetLightening, elapsed, 12);
 
