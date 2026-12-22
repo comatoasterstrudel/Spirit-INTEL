@@ -14,6 +14,8 @@ class InitState extends FlxState{
 
 		initRegistry();
 
+		initConfig();
+
 		initControls();
 
 		initMenuManager();
@@ -71,6 +73,11 @@ class InitState extends FlxState{
 
 	function initRegistry():Void{
 		Registry.initRegistry();
+	}
+
+	function initConfig():Void
+	{
+		Config.initOptions();
 	}
 
 	function initControls():Void

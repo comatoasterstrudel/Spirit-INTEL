@@ -10,7 +10,7 @@ class ConfigMenu extends FlxSubState
     var camConfig:CtCamera;
 
     // bg
-    var bg:CtSprite;
+    var bg:PlayerMenuPageBg;
 
     // menu manager
     var menuManager:CtMenuManager;
@@ -24,8 +24,9 @@ class ConfigMenu extends FlxSubState
 
         initCamera();
 
-        bg = new CtSprite().createColorBlock(FlxG.width, FlxG.height, FlxColor.BLACK);
-        bg.alpha = .93;
+        bg = new PlayerMenuPageBg();
+        bg.makeBg(Std.int(FlxG.width / 1.3), Std.int(FlxG.height / 1.3));
+        bg.position(Std.int(FlxG.width / 2 - bg.bgCenter.width / 2));
         bg.camera = camConfig;
         add(bg);
 
@@ -58,7 +59,7 @@ class ConfigMenu extends FlxSubState
         var menuOptions:Array<Array<CtMenuOption>> = [];
 
         for (name => option in Config.options){
-            menuOptions.push([{sprite: addText(option.name), cursorDirection: LEFT, cancelFunction: function(f):Void{
+            menuOptions.push([{sprite: addText(option.base.name), cursorDirection: LEFT, cancelFunction: function(f):Void{
                 menuManager.disable();
                 close();
             }}]);
@@ -68,8 +69,8 @@ class ConfigMenu extends FlxSubState
     }
 
     function addText(text:String):CtText{
-        var txt = new CtText(140,0,text);
-        txt.setFormat(Constants.fontName, 50);
+        var txt = new CtText(bg.bgCenter.x + 80,0,text);
+        txt.setFormat(Constants.fontName, 50, FlxColor.BLACK);
         txt.camera = camConfig;
         add(txt);
 

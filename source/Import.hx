@@ -138,6 +138,7 @@ import overworld.interactables.InteractableOutcome;
 import overworld.lighting.*;
 import overworld.money.*;
 import overworld.playermenu.PlayerMenu;
+import overworld.playermenu.PlayerMenuPageBg;
 import overworld.playermenu.pages.*;
 import overworld.playermenu.pages.items.*;
 import overworld.playermenu.pages.main.*;

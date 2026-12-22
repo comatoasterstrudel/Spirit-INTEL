@@ -353,6 +353,8 @@ class Constants
 	public static final mainMenuLogoPath:String = "assets/images/mainmenu/gameLogo.png";
 	public static final mainMainBgPath:String = "assets/images/mainmenu/bg.png";
 	public static final mainMenuIntroTime:Float = .5;
+	// Config
+	public static final configMenuArrowPath:String = "assets/images/config/configarrow.png";
 	//
 	// SAVE !!! STUFF !!!
 	//

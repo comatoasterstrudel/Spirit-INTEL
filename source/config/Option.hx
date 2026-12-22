@@ -1,7 +1,20 @@
 package config;
 
-typedef Option =
+typedef Option = 
 {
-    var name:String;
-    var description:String; 
+   var base:OptionBase;
+   var type:OptionType;
+
+   // Bool
+   var ?boolDefaultValue:Bool;
+
+   // Int
+   var ?intMinValue:Int;
+   var ?intMaxValue:Int;
+   var ?intIncreaseValue:Int;
+   var ?intDefaultValue:Int;
+
+   // String
+   var ?stringPossibleValues:Array<String>;
+   var ?stringDefaultValue:Int;
 }
