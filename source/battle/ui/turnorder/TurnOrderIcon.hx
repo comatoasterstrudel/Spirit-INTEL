@@ -92,7 +92,7 @@ class TurnOrderIcon extends FlxSpriteGroup
 
 		CtUtil.centerSpriteOnSprite(pointer, bg, true, false);
 		pointer.alpha = yOffset / offset * alpha;
-		pointer.y = bg.y - pointer.height - 15;
+		pointer.y = bg.y - pointer.height - 10;
 	}
 
 	public function updateCurrentTurn(unit:Unit):Void

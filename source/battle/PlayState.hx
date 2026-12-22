@@ -407,8 +407,10 @@ class PlayState extends FlxState
 		add(itemsMenuBg);
 
 		itemsMenu = new PlayerMenuPageItems(null, true);
-		itemsMenu.setActivePage();
-		itemsMenu.removeActivePage();
+		if(Save.allowItems && checkItemValidity()){
+			itemsMenu.setActivePage();
+			itemsMenu.removeActivePage();
+		}
         itemsMenu.camera = camUI;
         itemsMenu.kill();
 		add(itemsMenu);

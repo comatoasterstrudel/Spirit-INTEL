@@ -392,10 +392,12 @@ class PlayerMenuPageItems extends PlayerMenuPage
         updateAvailableItems(curCategory);
         updateTabPositions(true);
 
-        new FlxTimer().start(0.0001, function(f):Void{
-            menuManager.enable();
-            menuManagerHoriz.enable();
-        });
+        if(menuManager.menuOptions.length > 0){
+            new FlxTimer().start(0.0001, function(f):Void{
+                menuManager.enable();
+                menuManagerHoriz.enable();
+            });
+        }
     }
     
     override function removeActivePage():Void{

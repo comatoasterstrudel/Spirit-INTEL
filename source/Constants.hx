@@ -22,12 +22,26 @@ class Constants
 	public static var color_ally(get, never):FlxColor;
 	public static function get_color_ally():FlxColor
 	{
-		return FlxColor.LIME;
+		var color:FlxColor = FlxColor.LIME;
+
+		switch(Config.checkStringOption("colorblind")){
+			case "Blue/Orange": color = FlxColor.BLUE;
+			default: color = FlxColor.LIME;
+		}
+
+		return color;
 	}
 	public static var color_enemy(get, never):FlxColor;
 	public static function get_color_enemy():FlxColor
 	{
-		return FlxColor.RED;
+		var color:FlxColor = FlxColor.RED;
+
+		switch(Config.checkStringOption("colorblind")){
+			case "Blue/Orange": color = FlxColor.ORANGE;
+			default: color = FlxColor.RED;
+		}
+
+		return color;
 	}
 	// SOUND
 	public static final sfxPath:String = "assets/sounds/sfx_";

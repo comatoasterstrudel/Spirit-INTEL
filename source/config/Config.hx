@@ -12,9 +12,10 @@ class Config
         optionList = [];
         options = [];
 
-        addBoolOption({id: "bool", name: "Bool Option", description: "I am a bool option"}, true);
-        addIntOption({id: "int", name: "Int Option", description: "I am an int option"}, 0, 10, 1, 1);
-        addStringOption({id: "string", name: "String Option", description: "I am a string option"}, ["Option 1", "Option 2"], 0);
+        addStringOption({id: "colorblind", name: "Ally/Enemy Colors"}, ["Lime/Red", "Blue/Orange"], 0);
+        addBoolOption({id: "fullscreen", name: "Fullscreen"}, false, function(val):Void{
+            FlxG.fullscreen = val;
+        });
     }
 
     // ADDING

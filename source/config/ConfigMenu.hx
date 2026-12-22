@@ -156,7 +156,7 @@ class ConfigMenu extends FlxSubState
                     if(value > curOption.intMaxValue) value = curOption.intMinValue;
                     else if(value < curOption.intMinValue) value = curOption.intMaxValue;
 
-                    Config.optionValues.set(curOption.base.id, value);
+                    Config.setOption(curOption.base.id, value);
                 case STRING:
                     var value = Config.optionValues.get(curOption.base.id);
                     value += (left ? -1 : 1);
@@ -164,9 +164,9 @@ class ConfigMenu extends FlxSubState
                     if(value >= curOption.stringPossibleValues.length) value = 0;
                     else if(value < 0) value = curOption.stringPossibleValues.length - 1;
 
-                    Config.optionValues.set(curOption.base.id, value);
+                    Config.setOption(curOption.base.id, value);
                 case BOOL:
-                    Config.optionValues.set(curOption.base.id, !Config.optionValues.get(curOption.base.id));
+                    Config.setOption(curOption.base.id, !Config.optionValues.get(curOption.base.id));
             }
 
             rightTexts.get(curOption.base.id).updateText();
