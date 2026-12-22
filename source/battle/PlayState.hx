@@ -714,12 +714,7 @@ class PlayState extends FlxState
 				
 				if (currentTurnUnit.controllable){
 					bottomBar.addMenu();
-					if(disableEndTurnButton){
-						bottomBar.endTurn.kill();
-					}
-					if(disableInspectButton){
-						bottomBar.inspect.kill();
-					}
+					killDisabledButtons();
 					movedThisTurn = false;
 					bottomBar.move.updateBox();
 				}
@@ -1538,6 +1533,7 @@ class PlayState extends FlxState
 				turnOrderDisplay.topBar.updateCurrentUnit(currentTurnUnit);
 				turnOrderDisplay.updateCurrentTurnWithID(turnNum);
 				bottomBar.addMenu();
+				killDisabledButtons();
 			}
 			
 			uiStatus = SELECTING_SKILLS;
@@ -1851,6 +1847,15 @@ class PlayState extends FlxState
 		});
 	}
 	
+	function killDisabledButtons():Void{
+		if(disableEndTurnButton){
+			bottomBar.endTurn.kill();
+		}
+		if(disableInspectButton){
+			bottomBar.inspect.kill();
+		}
+	}
+
 	function setUpScripts():Void
 	{
 		for (script in battleData.script)

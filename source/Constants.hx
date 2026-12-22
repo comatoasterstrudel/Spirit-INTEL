@@ -141,6 +141,7 @@ class Constants
 	public static final bottomBarTextEdge:String = "assets/images/bottombar/desctext_bgEdge.png";
 	public static final inspectPositionX:Float = 1040;
 	public static final endTurnPositionX:Float = 1150;
+	public static final statusPositionX:Float = 1075;
 	// Cursors
 	public static final cursorArrowGraphic:String = "assets/images/cursors/cursor_arrow.png";
 	// LevelSelectorState

@@ -316,8 +316,10 @@ function doBookAftermathCutscene():Void{
 
                 CtSound.play(Constants.sfxPath + "keycard.ogg");
 
-                new FlxTimer().start(1, function(f):Void{
-                    OverworldState.eventManager.finishTransaction("walk");
+                addItems(["managerusb"], function():Void{
+                    new FlxTimer().start(.5, function(f):Void{
+                        OverworldState.eventManager.finishTransaction("walk");
+                    });
                 });
             });
         });

@@ -345,7 +345,9 @@ class PlayerMenuPageItems extends PlayerMenuPage
 
         itemName.text = data.name;
 
-        inBattleText.text = "[[GRAY]]In Battle[[GRAY]]\n" + data.description;
+        var prefix:String = data.usableInBattle ? "[[GRAY]]In Battle[[GRAY]]\n" : "\n";
+
+        inBattleText.text = prefix + data.description;
 
         if(notBattleText != null){
             if(data.usableInOverworld){

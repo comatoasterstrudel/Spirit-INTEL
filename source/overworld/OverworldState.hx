@@ -1457,13 +1457,14 @@ class OverworldState extends FlxState
 		}));
 	}
 	
-	function addItems(items:Array<String>):Void{
+	function addItems(items:Array<String>, ?onComplete:Void->Void):Void{
 		for(item in items){
 				Items.addItem(item);
 			}
 
 		startDialogue(["general/chest/dialogue_item"], function():Void{
 			CtSound.play(Constants.sfx_itemget);
+			if(onComplete != null) onComplete();
 		}, [["[[ITEM]]", Chest.generateChestDialogue(items)]]);
 	}
 

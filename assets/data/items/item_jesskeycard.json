@@ -1,0 +1,11 @@
+{
+    "name": "Jess' Keycard",
+    "description": "Use this to enter the basement in the Factory",
+    "bigIcon": "jesskeycard",
+    "smallIcon": "key",
+    "categories": [
+        "Key"
+    ],
+    "single": true,
+    "sort": 1000
+}

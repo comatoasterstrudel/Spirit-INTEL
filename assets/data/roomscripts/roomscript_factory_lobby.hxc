@@ -698,8 +698,14 @@ function doCorpseCutscene():Void{
 
 			CtSound.play(Constants.sfxPath + "keycard.ogg");
 
-			new FlxTimer().start(2, function(f):Void{
-				OverworldState.eventManager.finishTransaction("pickup key cardd");
+			new FlxTimer().start(1, function(f):Void{
+				Save.allowItems = true;
+				addItems(["jesskeycard"], function():Void{
+					character_player.lockAnims = false;
+					new FlxTimer().start(1, function(f):Void{
+						OverworldState.eventManager.finishTransaction("pickup key cardd");
+					});
+				});
 			});
 		});
 	});
@@ -712,11 +718,7 @@ function doCorpseCutscene():Void{
 		startDialogue(["factory/lobby/jesscorpse/dialogue_corpsescene5"], function():Void
 		{
 			new FlxTimer().start(.5, function(f):Void{
-				character_player.lockAnims = false;
-
-				new FlxTimer().start(.5, function(f):Void{
-					OverworldState.eventManager.finishTransaction("dialogue");
-				});
+				OverworldState.eventManager.finishTransaction("dialogue");
 			});
 		});
 	});

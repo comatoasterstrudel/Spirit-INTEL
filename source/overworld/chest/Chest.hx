@@ -98,10 +98,10 @@ class Chest extends Interactable
 			var data:ItemData = cast Registry.get(ItemData, itemList[i]);
 			
 			var amount:Int = itemMap.get(itemList[i]);
-			var amountText:String = amount > 1 ? Std.string(amount) : "a";
+			var amountText:String = data.single ? "" : (amount > 1 ? Std.string(amount) + " " : "a ");
 			var amountSuffix:String = amount > 1 ? "s" : "";
 
-			var itemName:String = amountText + " " + data.name + amountSuffix;
+			var itemName:String = amountText + data.name + amountSuffix;
 
 			if(last && i == 0){ // single
 				baseMessage += " " + itemName + "."; 

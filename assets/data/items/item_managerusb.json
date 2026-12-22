@@ -1,0 +1,11 @@
+{
+    "name": "Steven's USB",
+    "description": "Use this to access the Managers PC in the basement of the Factory",
+    "bigIcon": "managerusb",
+    "smallIcon": "key",
+    "categories": [
+        "Key"
+    ],
+    "single": true,
+    "sort": 1010
+}

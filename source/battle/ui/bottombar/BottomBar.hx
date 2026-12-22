@@ -62,7 +62,7 @@ class BottomBar extends FlxSpriteGroup
 		endTurn.antialiasing = false;
 		add(endTurn);
 
-		status = new CtSprite(Constants.endTurnPositionX, 567).createFromImage(Constants.statusButtonGraphicPath);
+		status = new CtSprite(Constants.statusPositionX, 567).createFromImage(Constants.statusButtonGraphicPath);
 		status.kill();
 		status.antialiasing = false;
 		add(status);
@@ -91,7 +91,7 @@ class BottomBar extends FlxSpriteGroup
 
 		descriptionText = new CtText(0, 665, "", Constants.fontName, 35, false);
 		descriptionText.setFormat(Constants.fontName, 35, FlxColor.BLACK, CENTER, SHADOW, FlxColor.GRAY);
-		descriptionText.kill();
+		descriptionText.kill(); 
 		add(descriptionText);
 		updateCurrentUnit(null);
 	}

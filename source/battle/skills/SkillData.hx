@@ -72,6 +72,15 @@ class SkillData extends CtJsonLoader
 	public static function mapSkillEffects(data:Dynamic):SkillEffects
 	{
 		var thing:Array<StatusParams> = [];
+
+		if(data.effects == null) return {
+			eff_damage: 0, 
+			eff_heal: 0, 
+			eff_mpheal: 0, 
+			eff_statuses: thing, 
+			eff_hpleech: 0,
+			eff_exactdamage: 0
+		};
 		
 		var effects:SkillEffects = {
 			eff_damage: data.effects.eff_damage ?? 0,
@@ -87,6 +96,8 @@ class SkillData extends CtJsonLoader
 
 	public static function mapPassiveSkillEffects(data:Dynamic):PassiveSkillEffects
 	{		
+		if(data.passiveEffects == null) return {eff_damageDealt: 0, eff_damageTaken: 0};
+
 		var effects:PassiveSkillEffects = {
 			eff_damageDealt: data.passiveEffects.eff_damageDealt == null ? 0 : data.passiveEffects.eff_damageDealt,
 			eff_damageTaken: data.passiveEffects.eff_damageTaken == null ? 0 : data.passiveEffects.eff_damageTaken,

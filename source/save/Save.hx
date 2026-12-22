@@ -326,8 +326,24 @@ class Save
 	}
 
 	public static function adjustSaveCompatability():Void{
+		//Prologue demo didn't have the "allowSpirits" toggle.
 		if(Save.storyFlags.get("factory_scarymode").val_bool && !allowSpirits){
 			allowSpirits = true;
+		}
+
+		//Items didnt exist in the prologue demo, so we need to give the player the 2 key items that were added there
+		if(!Save.allowItems){
+			if(Save.storyFlags.get("factory_seenJessCorpse").val_bool){
+				Save.allowItems = true;
+
+				Items.addItem("jesskeycard");
+			}
+
+			if(Save.storyFlags.get("factory_doneBookCutscene").val_bool){
+				Save.allowItems = true;
+
+				Items.addItem("managerusb");
+			}
 		}
 	}
 
