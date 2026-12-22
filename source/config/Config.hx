@@ -13,8 +13,13 @@ class Config
         options = [];
 
         addStringOption({id: "colorblind", name: "Ally/Enemy Colors"}, ["Lime/Red", "Blue/Orange"], 0);
+
         addBoolOption({id: "fullscreen", name: "Fullscreen"}, false, function(val):Void{
             FlxG.fullscreen = val;
+        });
+
+        addBoolOption({id: "autopause", name: "Auto Pause"}, true, function(val):Void{
+            FlxG.autoPause = val;
         });
     }
 
