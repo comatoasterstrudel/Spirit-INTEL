@@ -17,4 +17,7 @@ typedef Option =
    // String
    var ?stringPossibleValues:Array<String>;
    var ?stringDefaultValue:Int;
+
+   // On change
+   var ?onChange:Dynamic->Void;
 }

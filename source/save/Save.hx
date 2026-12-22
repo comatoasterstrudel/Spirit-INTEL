@@ -365,4 +365,12 @@ class Save
 			realUnit.destroy();
 		}
 	}
+
+	public static function saveConfig():Void{
+		Config.save();
+	}
+
+	public static function loadConfig():Void{
+		Config.load();
+	}
 }

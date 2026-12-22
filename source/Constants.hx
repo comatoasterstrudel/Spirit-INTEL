@@ -355,6 +355,7 @@ class Constants
 	public static final mainMenuIntroTime:Float = .5;
 	// Config
 	public static final configMenuArrowPath:String = "assets/images/config/configarrow.png";
+	public static final configMenuMiddlePos:Float = 750;
 	//
 	// SAVE !!! STUFF !!!
 	//
@@ -381,4 +382,5 @@ class Constants
 	//
 	public static final saveFileName:String = "s";
 	public static final maxSaveFiles:Int = 2;
+	public static final configFileName:String = "c";
 }

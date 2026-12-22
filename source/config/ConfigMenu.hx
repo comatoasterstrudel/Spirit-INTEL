@@ -18,6 +18,15 @@ class ConfigMenu extends FlxSubState
 
     // texts
     var texts:Array<CtText> = [];
+    var rightTexts:Map<String, ConfigRightText> = [];
+
+    // arrows
+    var lArrow:CtSprite;
+    var rArrow:CtSprite;
+    
+    var curOption:Option;
+
+    var changesMade:Bool = false;
 
     override function create():Void{
         super.create();
@@ -33,12 +42,16 @@ class ConfigMenu extends FlxSubState
         setUpMenu();
 
         makeTexts();
+
+        addArrows();
     }
 
     override function update(elapsed:Float):Void{
         super.update(elapsed);
 
         menuManager.update();
+
+        handleInput();
     }
 
     function initCamera():Void{
@@ -59,10 +72,26 @@ class ConfigMenu extends FlxSubState
         var menuOptions:Array<Array<CtMenuOption>> = [];
 
         for (name => option in Config.options){
-            menuOptions.push([{sprite: addText(option.base.name), cursorDirection: LEFT, cancelFunction: function(f):Void{
-                menuManager.disable();
-                close();
-            }}]);
+            var lText = addText(option.base.name);
+            var rText = addRightText(option, lText);
+
+            menuOptions.push([{sprite: lText, cursorDirection: LEFT, 
+                cancelFunction: function(f):Void{
+                    menuManager.disable();
+                    close();
+                    if(changesMade) Save.saveConfig();
+                }, 
+                hoverFunction: function(f):Void{
+                    setCurrentOption(option);
+                    for(arrow in [lArrow, rArrow]){
+                        CtUtil.centerSpriteOnSprite(arrow, rightTexts.get(option.base.id), false, true);
+                    }
+                }
+            }]);
+        }
+
+        for (name => option in Config.options){
+            rightTexts.get(name).updateText();
         }
 
         menuManager.setMenuOptions(menuOptions);
@@ -81,16 +110,89 @@ class ConfigMenu extends FlxSubState
         return txt;
     }
 
+    function addRightText(option:Option, leftText:CtText):ConfigRightText{
+        var txt = new ConfigRightText(option, leftText, bg.bgCenter);
+        txt.camera = camConfig;
+        add(txt);
+
+        rightTexts.set(option.base.id, txt);
+
+        return txt;
+    }
+
+    function addArrows():Void{
+        lArrow = new CtSprite().createFromImage(Constants.configMenuArrowPath);
+        lArrow.camera = camConfig;
+        lArrow.antialiasing = false;
+        lArrow.kill();
+        add(lArrow);
+
+        rArrow = new CtSprite().createFromImage(Constants.configMenuArrowPath);
+        rArrow.camera = camConfig;
+        rArrow.antialiasing = false;
+        rArrow.flipX = true;
+        rArrow.kill();
+        add(rArrow);
+
+        for(arrow in [lArrow, rArrow]) arrow.x = bg.bgCenter.x + Constants.configMenuMiddlePos - arrow.width / 2;
+        lArrow.x -= 200;
+        rArrow.x += 200;
+    }
+
+    function setCurrentOption(option:Option):Void{
+        curOption = option;
+    }
+
+    function handleInput():Void{
+        var left = CtControls.checkInput("left", JUSTPRESSED);
+        var right = CtControls.checkInput("right", JUSTPRESSED);
+
+        if(left || right){
+            switch(curOption.type){
+                case INT:
+                    var value = Config.optionValues.get(curOption.base.id);
+                    value += (left ? -curOption.intIncreaseValue : curOption.intIncreaseValue);
+
+                    if(value > curOption.intMaxValue) value = curOption.intMinValue;
+                    else if(value < curOption.intMinValue) value = curOption.intMaxValue;
+
+                    Config.optionValues.set(curOption.base.id, value);
+                case STRING:
+                    var value = Config.optionValues.get(curOption.base.id);
+                    value += (left ? -1 : 1);
+
+                    if(value >= curOption.stringPossibleValues.length) value = 0;
+                    else if(value < 0) value = curOption.stringPossibleValues.length - 1;
+
+                    Config.optionValues.set(curOption.base.id, value);
+                case BOOL:
+                    Config.optionValues.set(curOption.base.id, !Config.optionValues.get(curOption.base.id));
+            }
+
+            rightTexts.get(curOption.base.id).updateText();
+
+            changesMade = true;
+
+            CtSound.play(Constants.sfx_ui_scroll);
+        }
+    }
+
     public function start():Void{
         if(menuManager != null) menuManager.enable();
 
         onStart.dispatch();
 
-        trace("hello");
+        changesMade = false;
+
+        lArrow.revive();
+        rArrow.revive();
     }
 
     override function close():Void{
         super.close();
         onExit.dispatch();
+
+        lArrow.kill();
+        rArrow.kill();
     }
 }

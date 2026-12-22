@@ -78,6 +78,8 @@ class InitState extends FlxState{
 	function initConfig():Void
 	{
 		Config.initOptions();
+		
+		Save.loadConfig();
 	}
 
 	function initControls():Void
