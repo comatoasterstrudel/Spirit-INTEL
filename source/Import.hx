@@ -163,7 +163,7 @@ import save.saveloadmenu.*;
 import save.storyflags.*;
 import save.time.*;
 import sys.thread.Thread;
-import texteffects.BlueEffect;
+import texteffects.color.*;
 #if debug
 #if ctDialogueEditor
 import ctDialogueBox.editor.*;

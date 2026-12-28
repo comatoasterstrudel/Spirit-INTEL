@@ -155,6 +155,8 @@ class InitState extends FlxState{
 		CtDialogueBox.preloadFont(CtDialogueBox.defaultSettings.font, CtDialogueBox.defaultSettings.fontSize);
 
 		CtDialogueBox.addTextEffect({typableStartText: "[[BLUE]]", typableEndText: "[[ENDBLUE]]", startText: "@[NUM]331640A", endText: "@[NUM]0", effectClass: BlueEffect});
+		CtDialogueBox.addTextEffect({typableStartText: "[[ITEMBASIC]]", typableEndText: "[[ENDITEMBASIC]]", startText: "@[NUM]331640A", endText: "@[NUM]0", effectClass: ItemBasicEffect});
+		CtDialogueBox.addTextEffect({typableStartText: "[[ITEMKEY]]", typableEndText: "[[ENDITEMKEY]]", startText: "@[NUM]331640A", endText: "@[NUM]0", effectClass: ItemKeyEffect});
 
 		WaveEffect.effect = .6;
 

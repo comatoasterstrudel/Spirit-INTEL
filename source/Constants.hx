@@ -43,6 +43,8 @@ class Constants
 
 		return color;
 	}
+	public static final color_item_basic:FlxColor = 0xFF52E3B5;
+	public static final color_item_key:FlxColor = 0xFF5252E3;
 	// SOUND
 	public static final sfxPath:String = "assets/sounds/sfx_";
 	public static final sfx_ui_volUp:String = sfxPath + "ui_volUp";

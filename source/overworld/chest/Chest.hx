@@ -101,7 +101,18 @@ class Chest extends Interactable
 			var amountText:String = data.single ? "" : (amount > 1 ? Std.string(amount) + " " : "a ");
 			var amountSuffix:String = amount > 1 ? "s" : "";
 
-			var itemName:String = amountText + data.name + amountSuffix;
+			var colorStart:String = "";
+			var colorEnd:String = "";
+
+			if(data.categories.contains("Key")){
+				colorStart = "[[ITEMKEY]]";
+				colorEnd = "[[ENDITEMKEY]]";
+			} else {
+				colorStart = "[[ITEMBASIC]]";
+				colorEnd = "[[ENDITEMBASIC]]";
+			}
+
+			var itemName:String = amountText + colorStart + data.name + amountSuffix + colorEnd;
 
 			if(last && i == 0){ // single
 				baseMessage += " " + itemName + "."; 

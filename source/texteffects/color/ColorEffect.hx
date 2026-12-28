@@ -1,21 +1,17 @@
-package texteffects;
+package texteffects.color;
 
-import flixel.util.FlxColor;
-
-class BlueEffect implements IEffect
+class ColorEffect implements IEffect
 {
     private var active:Bool;
-    public function new()
+    public function new(color:FlxColor)
     {
-        color = new FlxColor(FlxColor.WHITE);
+        this.color = new FlxColor(color);
         active = false;
     }
 
     public function reset(arg1:Int, arg2:Int, arg3:Int, nthCharacter:Int):Void
     {
-        color.red = arg1;
-        color.green = arg2;
-        color.blue = arg3;
+        //
     }
 
     public function update(elapsed:Float):Void
@@ -24,7 +20,7 @@ class BlueEffect implements IEffect
 
     public function apply(text:Text):Void
     {
-        text.color = FlxColor.BLUE;
+        text.color = color;
     }
 
     public function setActive(active:Bool):Void
