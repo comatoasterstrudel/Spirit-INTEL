@@ -29,7 +29,7 @@ class StatusEffectIcon extends FlxSpriteGroup
 		fillSprite.alpha = .4;
 		add(fillSprite);
         
-        iconSprite = new CtSprite(0,0, false);
+        iconSprite = new CtSprite(0,0);
         add(iconSprite);
         
         kill();
