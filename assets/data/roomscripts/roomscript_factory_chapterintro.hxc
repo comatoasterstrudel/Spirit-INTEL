@@ -1,3 +1,15 @@
+var sfx_getofftrain:String = Constants.sfxPath + "getofftrain.ogg";
+var mus_chapterintro_0:String = Constants.musicPath + "chapterintro_0.ogg";
+
+function cacheAudio():Array<String>{
+	var audio:Array<String> = [
+		sfx_getofftrain,
+		mus_chapterintro_0
+	];
+
+	return audio;
+}
+
 // bg shit
 var bg_back:CtSprite;
 
@@ -84,7 +96,7 @@ function create():Void{
 	black.scrollFactor.set(0,0);
 	add(black);
 
-	CtSound.play(Constants.sfxPath + "getofftrain.ogg");
+	CtSound.play(sfx_getofftrain);
 
 	new FlxTimer().start(9, function(f):Void{
 		doMusicScene();
@@ -104,7 +116,7 @@ function doMusicScene():Void{
 
 	FlxTween.tween(camOverlay.scroll, {y: -100}, 11.5, {ease: FlxEase.smoothStepOut});
 
-	conductor = new CtConductor(175, CtSound.play(Constants.musicPath + "chapterintro_0.ogg"));
+	conductor = new CtConductor(175, CtSound.play(mus_chapterintro_0));
 	conductor.start();
 
 	new FlxTimer().start(4.5, function(f):Void{

@@ -77,22 +77,16 @@ class CharacterLevel
         baseExp = baseExp * (Constants.levelExpScaling * (level / Constants.maxLevel));
 
         return Std.int(baseExp);
-    }
+    } 
 
     public static function getExpFromLevel(level:Int):Int
     {
-        var exp:Int = 0;
+        var result:Int = 0;
 
-        var done:Bool = false;
-
-        while(!done){
-            if(getLevelFromExp(exp) != level){
-                exp += 1;
-            } else {
-                done = true;
-            }
+        for(i in 0...level){
+            result += CharacterLevel.getExpForNextLevel(i);
         }
 
-        return exp;
+        return result;
     }
 }

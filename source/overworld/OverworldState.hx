@@ -1,7 +1,5 @@
 package overworld;
 
-import overworld.footstep.FootstepSprite;
-
 class OverworldState extends FlxState
 {
 	public static var eventManager:CtEventManager;
@@ -133,6 +131,8 @@ class OverworldState extends FlxState
 		setupPlayerMenu();
 		loadMap();
 		selectRandomEncounter();
+
+		cacheAudio();
 
 		if(!lockMusic) setUpMusic(getMusicPathFromRoom(roomData), roomData.musicTransitionTime == -1 ? lastTransitionTime : roomData.musicTransitionTime);
 		if (leftForBattle)
@@ -1882,6 +1882,60 @@ class OverworldState extends FlxState
 		scripts = [];
 				
 		super.destroy();
+	}
+
+	function cacheAudio():Void{
+		var audio:Array<String> = Constants.baseCachableAudios;
+		
+		// base overworld sounds
+		audio = audio.concat([
+			Constants.sfx_encounter,
+			Constants.sfx_encounterdone,
+			Constants.sfx_ui_openMenu,
+			Constants.sfx_bossflare,
+			Constants.sfx_bat_heal,
+			Constants.sfx_itemget
+		]);
+
+		// add things from props..... this is here since a lot of the props have sounds tied to them lol..
+		for(prop in props){
+			// add door sfx
+			if(prop is Door){
+				var data:DoorData = cast(prop, Door).data;
+				
+				if(data.openUpSound != "") audio.push(Constants.doorOpenUpSoundPath + data.openUpSound + ".ogg");
+				if(data.openDownSound != "") audio.push(Constants.doorOpenDownSoundPath + data.openDownSound + ".ogg");
+				if(data.lockSound != "") audio.push(Constants.doorLockSoundPath + data.lockSound + ".ogg");
+			}
+
+			// add save spot sfx
+			if(prop is SaveSpot){
+				var data:SaveSpotData = cast(prop, SaveSpot).data;
+
+				if(data.sound != "") audio.push(Constants.sfx_saveSoundPath + data.sound + ".ogg");
+			}
+		}
+
+		// room music
+		if(FlxG.sound.music == null && roomData.music != "") audio.push(Constants.roomMusicPath + roomData.music + ".ogg");
+
+		// battle music
+		for(encounter in roomData.encounters){
+			var battle = Registry.get(BattleData, encounter.battleName);
+
+			if(battle.music != "") audio.push(Constants.battleDataMusicPath + battle.music + ".ogg"); 
+		}
+
+		// add from scripts
+		for(script in scripts){
+			var result = script.executeFunction("cacheAudio", []);
+
+			if(result is Array){
+				audio = audio.concat(result);
+			}
+		}
+
+		CtCache.cacheAudio(audio);
 	}
 
 	#if debug

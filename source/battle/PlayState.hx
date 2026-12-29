@@ -135,9 +135,6 @@ class PlayState extends FlxState
 
 	override public function create()
 	{
-		//no more lag on victory screen
-		CtCache.cacheAudio([Constants.mus_victory]);
-
 		persistentUpdate = true;
 		
 		eventManager = new CtEventManager();
@@ -154,10 +151,12 @@ class PlayState extends FlxState
 		setUpUI();
 		setUpMenus();
 		addInitialUnits();
-
-		if(FlxG.sound.music == null && battleData.music != "") setUpMusic(battleData);
 		
 		setUpScripts();
+
+		cacheAudio();
+
+		if(FlxG.sound.music == null && battleData.music != "") setUpMusic(battleData);
 
 		doIntroAnim();
 		
@@ -2224,6 +2223,46 @@ class PlayState extends FlxState
 		super.destroy();
 	}
 	
+	function cacheAudio():Void{
+		// base battle sounds
+		var audio:Array<String> = Constants.baseCachableAudios;
+		
+		audio = audio.concat([
+			Constants.mus_victory,
+			Constants.sfx_bat_damage,
+			Constants.sfx_bat_death,
+			Constants.sfx_bat_placeunit,
+			Constants.sfx_bossflare,
+			Constants.sfx_vic_crash,
+			Constants.sfx_resultphone,
+			Constants.sfx_levelup,
+			Constants.sfx_gridPlace,
+			Constants.sfx_ui_gridSelect,
+			Constants.sfx_ui_gridScroll
+		]);
+
+		// music
+		if(FlxG.sound.music == null && battleData.music != "") audio.push(Constants.battleDataMusicPath + battleData.music + ".ogg");
+
+		// add status effect sfx
+		for(status in StatusEffect.getListOfStatusEffects()){
+			var data = Registry.get(StatusEffectData, status);
+
+			if(data.sound != "") audio.push(Constants.sfx_statusPath + data.sound + ".ogg");
+		}
+
+		// add from scripts
+		for(script in scripts){
+			var result = script.executeFunction("cacheAudio", []);
+
+			if(result is Array){
+				audio = audio.concat(result);
+			}
+		}
+
+		CtCache.cacheAudio(audio);
+	}
+
 	#if debug
 	function addDebugFunctions():Void
 	{

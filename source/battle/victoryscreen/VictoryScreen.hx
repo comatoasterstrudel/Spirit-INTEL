@@ -41,6 +41,14 @@ class VictoryScreen extends FlxSubState
     var moneyBox:MoneyBox;
     var moneyReward:Float;
 
+    // calculated exp
+    var exptogive:Int = 0;
+    var targetRobin:Int = 0;
+    var targetUnits:Map<String, Int> = [];
+
+    var expReady:Bool = false;
+    var expCalculated:Bool = false;
+
     public function new (unitsToAdd:Array<String>, expReward:Int, moneyReward:Float, onComplete:Void->Void){
         super();
 
@@ -61,6 +69,9 @@ class VictoryScreen extends FlxSubState
         #end
 
         this.onComplete = onComplete;
+        
+        // DO THIS NOW
+        calculateExp(this.expReward);
 
         victoryCam = new CtCamera();
         victoryCam.bgColor.alpha = 0;
@@ -167,12 +178,7 @@ class VictoryScreen extends FlxSubState
             doFadeIn();
 
             new FlxTimer().start(3.5, function(f):Void{
-                distributeExp(this.expReward, function():Void{
-                    new FlxTimer().start(.5, function(f):Void{
-                        continueText.visible = true;
-                        menuManager.enable();
-                    });
-                });
+                expReady = true;
             });
         });
     }
@@ -181,6 +187,17 @@ class VictoryScreen extends FlxSubState
         super.update(elapsed);
 
         menuManager.update();
+
+        if(expReady && expCalculated){
+            expReady = false;
+
+            distributeExp(function():Void{
+            new FlxTimer().start(.5, function(f):Void{
+                continueText.visible = true;
+                menuManager.enable();
+            });
+        });
+        }
     }
 
     function addFloatingText(text:String, color:FlxColor, baseSprite:FlxSprite):Void{
@@ -264,18 +281,27 @@ class VictoryScreen extends FlxSubState
         });
     }
 
-    function distributeExp(exp:Int, ending:Void->Void):Void{
-        var time:Float = 2 + (5 * FlxMath.bound(exp / 3000, 0, 1));
+    function calculateExp(exp:Int):Void{
+        exptogive = Std.int(FlxMath.bound(exp / FlxMath.bound(unitsToAdd.length, 1), 1));
 
-        var exptogive = Std.int(FlxMath.bound(exp / FlxMath.bound(unitsToAdd.length, 1), 1));
+        // this runs on a thread because my shitty code freezes the game if it doesnst LMAOOA
+        Thread.create(() -> {
+            targetRobin = Std.int(FlxMath.bound(Save.levelRobin.exp + exptogive, 0, CharacterLevel.getExpFromLevel(Constants.maxLevel)));
+            for(unit in unitsToAdd){
+                targetUnits.set(unit, Std.int(FlxMath.bound(Save.levelUnits.get(unit).exp + exptogive, 0, CharacterLevel.getExpFromLevel(Constants.maxLevel))));
+            }
+            expCalculated = true;
+        });
+    }
 
-        var targetRobin = Std.int(FlxMath.bound(Save.levelRobin.exp + exptogive, 0, CharacterLevel.getExpFromLevel(Constants.maxLevel)));
+    function distributeExp(ending:Void->Void):Void{        
+        var time:Float = 2 + (5 * FlxMath.bound(exptogive / 3000, 0, 1));
 
         // robin
         FlxTween.tween(Save.levelRobin, {exp: targetRobin, expFloat: targetRobin}, time);
 
         for(unit in unitsToAdd){
-            var targetUnit = Std.int(FlxMath.bound(Save.levelUnits.get(unit).exp + exptogive, 0, CharacterLevel.getExpFromLevel(Constants.maxLevel)));
+            var targetUnit = targetUnits.get(unit);
 
             FlxTween.tween(Save.levelUnits.get(unit), {exp: targetUnit, expFloat: targetUnit}, time);
         }

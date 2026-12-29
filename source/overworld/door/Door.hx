@@ -2,7 +2,7 @@ package overworld.door;
 
 class Door extends Interactable
 {
-	var data:DoorData;
+	public var data:DoorData;
 	
 	var player:Player;
 

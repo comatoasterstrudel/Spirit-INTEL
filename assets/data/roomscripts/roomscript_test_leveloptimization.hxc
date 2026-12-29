@@ -1,0 +1,12 @@
+function create(){
+    trace("Current:");
+    trace(CharacterLevel.getExpFromLevel(25));
+    trace("New:");
+    var result:Int = 0;
+
+    for(i in 0...25){
+        result += CharacterLevel.getExpForNextLevel(i);
+    }
+
+    trace(result);
+}

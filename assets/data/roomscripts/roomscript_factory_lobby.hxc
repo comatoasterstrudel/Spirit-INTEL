@@ -1,3 +1,24 @@
+var sfx_checkjess:String = Constants.sfxPath + "checkjess.ogg";
+var sfx_lobbymonsterecho:String = Constants.sfxPath + "lobbymonsterecho.ogg";
+var sfx_lobbydoorstuck:String = Constants.sfxPath + "lobbydoorstuck.ogg";
+var sfx_crouch:String = Constants.sfxPath + "crouch.ogg";
+var sfx_keycard:String = Constants.sfxPath + "keycard.ogg";
+
+var mus_factorymonster:String = Constants.roomMusicPath + "factorymonster.ogg";
+
+function cacheAudio():Array<String>{
+	var audio:Array<String> = [
+		sfx_checkjess,
+		sfx_lobbymonsterecho,
+		sfx_lobbydoorstuck,
+		sfx_crouch,
+		sfx_keycard,
+		mus_factorymonster
+	];
+
+	return audio;
+}
+
 var character_player:Player;
 var character_lobbysecretary:Character;
 var character_laurin:Character;
@@ -279,7 +300,7 @@ function setUpScary():Void{
 	frontdoor.kill();
 	jessdialogue.disabled = true;
 	new FlxTimer().start(0.01, function(f):Void{
-		OverworldState.setUpMusic(Constants.roomMusicPath + "factorymonster.ogg", 2, true);
+		OverworldState.setUpMusic(mus_factorymonster, 2, true);
 	});
 	character_lobbysecretary.kill();
 }
@@ -416,7 +437,7 @@ function doCorpseCutscene():Void{
 
 		new FlxTimer().start(.5, function(f):Void{
 			FlxTween.shake(factoryjesscorpse, 0.05, .2, 0x01);
-			CtSound.play(Constants.sfxPath + "checkjess.ogg");
+			CtSound.play(sfx_checkjess);
 		});
 
 		OverworldState.eventManager.finishTransaction("checkpulse");
@@ -523,7 +544,7 @@ function doCorpseCutscene():Void{
 	{
 		OverworldState.eventManager.startTransaction("monster scream");
 
-		CtSound.play(Constants.sfxPath + "lobbymonsterecho.ogg");
+		CtSound.play(sfx_lobbymonsterecho);
 
 		new FlxTimer().start(.35, function(f):Void{
 			FlxTween.shake(character_player, 0.05, .2, 0x01);
@@ -598,7 +619,7 @@ function doCorpseCutscene():Void{
 		OverworldState.eventManager.startTransaction("walktodoor");
 
 		new FlxTimer().start(.4, function(f):Void{
-			CtSound.play(Constants.sfxPath + "lobbydoorstuck.ogg");
+			CtSound.play(sfx_lobbydoorstuck);
 			
 			character_player.lockAnims = true;
 
@@ -690,13 +711,13 @@ function doCorpseCutscene():Void{
 		character_player.lockAnims = true;
 		character_player.animation.play("crouch_left");
 
-		CtSound.play(Constants.sfxPath + "crouch.ogg");
+		CtSound.play(sfx_crouch);
 
 		new FlxTimer().start(1, function(f):Void{
 			character_player.animation.play("left_lanyard");
 			keycard.kill();
 
-			CtSound.play(Constants.sfxPath + "keycard.ogg");
+			CtSound.play(sfx_keycard);
 
 			new FlxTimer().start(1, function(f):Void{
 				Save.allowItems = true;
@@ -781,7 +802,7 @@ function setUpFullArt():Void
 	fullart_robin.camera = camOverlay;
 	fullart_robin.visible = false;
 	fullart_robin.scrollFactor.set(.8,.8);
-	add(fullart_robin);
+	add(fullart_robin); 
 
 	fullart_jess = new CtSprite().createFromImage(Constants.overworldCutsceneGraphicPath + "jesscorpse_jess.png");
 	fullart_jess.screenCenter();

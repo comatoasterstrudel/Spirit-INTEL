@@ -1,0 +1,5 @@
+{
+    "name": "test_leveloptimization",
+    "map": "test_leveloptimization",
+    "script": ["test_leveloptimization"]
+}

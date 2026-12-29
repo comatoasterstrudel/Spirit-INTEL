@@ -2,7 +2,7 @@ package overworld.savespot;
 
 class SaveSpot extends Interactable
 {
-	var data:SaveSpotData;
+	public var data:SaveSpotData;
 	    
 	public function new(name:String, saveName:String, tag:String, x:Int, y:Int):Void
 	{

@@ -132,6 +132,7 @@ import overworld.chest.*;
 import overworld.door.*;
 import overworld.following.*;
 import overworld.footstep.FootstepData;
+import overworld.footstep.FootstepSprite;
 import overworld.footstep.FootstepTileData;
 import overworld.interactables.Interactable;
 import overworld.interactables.InteractableOutcome;

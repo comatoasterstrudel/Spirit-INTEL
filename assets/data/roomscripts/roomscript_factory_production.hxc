@@ -1,3 +1,57 @@
+var sfx_gotowork:String = Constants.sfxPath + "gotowork.ogg";
+var sfx_machineon:String = Constants.sfxPath + "machineon.ogg";
+var sfx_checkjess:String = Constants.sfxPath + "checkjess.ogg";
+var sfx_soapplace1:String = Constants.sfxPath + "soapplace1.ogg";
+var sfx_soapplace2:String = Constants.sfxPath + "soapplace2.ogg";
+var sfx_soapplace3:String = Constants.sfxPath + "soapplace3.ogg";
+var sfx_managercrash:String = Constants.sfxPath + "managercrash.ogg";
+var sfx_managerambience:String = Constants.sfxPath + "managerambience.ogg";
+var sfx_managerstep1:String = Constants.sfxPath + "managerstep1.ogg";
+var sfx_managerstep2:String = Constants.sfxPath + "managerstep2.ogg";
+var sfx_managerstep3:String = Constants.sfxPath + "managerstep3.ogg";
+var sfx_managercrawl1:String = Constants.sfxPath + "managercrawl1.ogg";
+var sfx_managercrawl2:String = Constants.sfxPath + "managercrawl2.ogg";
+var sfx_managercrawl3:String = Constants.sfxPath + "managercrawl3.ogg";
+var sfx_managergetup:String = Constants.sfxPath + "managergetup.ogg";
+
+var mus_chase:String = Constants.roomMusicPath + "chase.ogg";
+var mus_factorymonster:String = Constants.roomMusicPath + "factorymonster.ogg";
+var mus_factorydistort:String = Constants.roomMusicPath + "factorydistort.ogg";
+
+function cacheAudio():Array<String>{
+	var audio:Array<String> = [
+		sfx_gotowork,
+		sfx_machineon,
+		sfx_checkjess,
+		sfx_soapplace1,
+		sfx_soapplace2,
+		sfx_soapplace3,
+		sfx_managercrash,
+		sfx_managerambience,
+		sfx_managerstep1,
+		sfx_managerstep2,
+		sfx_managerstep3,
+		sfx_managercrawl1
+		sfx_managercrawl2
+		sfx_managercrawl3
+		sfx_managergetup
+	];
+
+	// add factory distortion music but only if youre going to load this cutscene
+	if(Save.storyFlags.get("factory_sawproductioncutscene").val_bool == false || InitState.init_forceCutscene == "production"){
+		audio.push(mus_factorydistort);
+	}
+
+	// add music for the chase scene
+	if (Save.storyFlags.get("factory_sawproductioncutscene").val_bool && Save.storyFlags.get("factory_startedmonstercutscene").val_bool && !Save.storyFlags.get("factory_monsterscene1").val_bool){
+		audio.push(mus_chase);
+		audio.push(mus_factorymonster);
+	}
+
+
+	return audio;
+}
+
 var lightingCover:LightingSprite;
 
 var dialogueBox:CtDialogueBox;
@@ -101,7 +155,7 @@ function create():Void
 	
 	if (Save.storyFlags.get("factory_sawproductioncutscene").val_bool == false || InitState.init_forceCutscene == "production")
 	{
-		newMusic = CtSound.loadEmbedded(Constants.roomMusicPath + "factorydistort.ogg", true);
+		newMusic = CtSound.loadEmbedded(mus_factorydistort, true);
 		FlxG.sound.list.add(newMusic);
 		stopConveyors();
 	}
@@ -117,7 +171,7 @@ function create():Void
 	{
 		if (tag == "Yes")
 		{
-			CtSound.play(Constants.sfxPath + "gotowork.ogg", .5);
+			CtSound.play(sfx_gotowork, .5);
 			
 			baseVolume1 = FlxG.sound.music.volume;
 			baseVolume2 = newMusic.volume;
@@ -141,9 +195,7 @@ function create():Void
 		}
 	});
 	set_encountersDisabled(true);
-	if (Save.storyFlags.get("factory_sawproductioncutscene").val_bool
-		&& Save.storyFlags.get("factory_startedmonstercutscene").val_bool
-		&& !Save.storyFlags.get("factory_monsterscene1").val_bool)
+	if (Save.storyFlags.get("factory_sawproductioncutscene").val_bool && Save.storyFlags.get("factory_startedmonstercutscene").val_bool && !Save.storyFlags.get("factory_monsterscene1").val_bool)
 	{
 		startMonsterCutscene();
 	}
@@ -253,7 +305,7 @@ function doProductionCutscene():Void
 
 		new FlxTimer().start(.5, function(f):Void
 		{
-			CtSound.play(Constants.sfxPath + "machineon.ogg");
+			CtSound.play(sfx_machineon);
 
 			startConveyors();
 			new FlxTimer().start(1.5, function(f):Void
@@ -470,7 +522,7 @@ function doProductionCutscene():Void
 		newMusic.destroy();
 		FlxG.sound.music.volume = baseVolume1;
 
-		CtSound.play(Constants.sfxPath + "checkjess.ogg");
+		CtSound.play(sfx_checkjess);
 
 		FlxTween.tween(lightingCover, {alpha: 0}, .5, {
 			ease: FlxEase.quartOut,
@@ -827,11 +879,11 @@ function addProductionObject(id:Int, ?sprite:FlxSprite):Void
 
 		robinanimstatus = true;
 
-		CtSound.play(Constants.sfxPath + "soapplace" + FlxG.random.int(2,3) + ".ogg").pitch = .6;
+		CtSound.play([sfx_soapplace1, sfx_soapplace2, sfx_soapplace3][FlxG.random.int(1,2)]).pitch = .6;
 
 		new FlxTimer().start(1, function(F):Void
 		{
-			CtSound.play(Constants.sfxPath + "soapplace" + FlxG.random.int(2,3) + ".ogg");
+			CtSound.play([sfx_soapplace1, sfx_soapplace2, sfx_soapplace3][FlxG.random.int(1,2)]);
 
 			if (prod_horiz[obj.ID])
 			{
@@ -913,7 +965,7 @@ function startMonsterCutscene():Void
 		FlxG.sound.music.destroy();
 		FlxG.sound.music = null;
 	}
-	OverworldState.setUpMusic(Constants.roomMusicPath + "factorymonster.ogg", 2);
+	OverworldState.setUpMusic(mus_factorymonster, 2);
 
 	monsterCutsceneEnabled = true;
 	
@@ -965,7 +1017,7 @@ function startEvilMonsterBit():Void
 	{
 		OverworldState.eventManager.startTransaction("snd");
 
-		CtSound.play(Constants.sfxPath + "managercrash.ogg");
+		CtSound.play(sfx_managercrash);
 		
 		if(FlxG.sound.music != null){
 			FlxG.sound.music.stop();
@@ -1000,7 +1052,7 @@ function startEvilMonsterBit():Void
 	{
 		OverworldState.eventManager.startTransaction("sbd2");
 
-		CtSound.play(Constants.sfxPath + "managerambience.ogg");
+		CtSound.play(sfx_managerambience);
 
 		new FlxTimer().start(3, function(f):Void
 		{
@@ -1023,7 +1075,7 @@ function startEvilMonsterBit():Void
 	{
 		OverworldState.eventManager.startTransaction("mamamove");
 
-		CtSound.play(Constants.sfxPath + "managerambience.ogg", .4).pitch = .7;
+		CtSound.play(sfx_managerambience, .4).pitch = .7;
 		
 		moveManagerChain(3, 1, 2, "right", function():Void
 		{
@@ -1040,7 +1092,7 @@ function startEvilMonsterBit():Void
 
 						new FlxTimer().start(0.5, function(F):Void
 						{
-							CtSound.play(Constants.sfxPath + "managerstep" + FlxG.random.int(1,3) + ".ogg", 0.35);
+							CtSound.play([sfx_managerstep1, sfx_managerstep2, sfx_managerstep3][FlxG.random.int(0,2)], 0.35);
 
 							character_player.movementSpeed = .3;
 							character_player.animation.play("shocked_stepback");
@@ -1085,7 +1137,7 @@ function startEvilMonsterBit():Void
 
 		new FlxTimer().start(0.5, function(F):Void
 		{
-			CtSound.play(Constants.sfxPath + "managerstep" + FlxG.random.int(1,3) + ".ogg", 0.35);
+			CtSound.play([sfx_managerstep1, sfx_managerstep2, sfx_managerstep3][FlxG.random.int(0,2)], 0.35);
 
 			character_player.movementSpeed = .3;
 			character_player.animation.play("shocked_stepback");
@@ -1116,16 +1168,16 @@ function startEvilMonsterBit():Void
 	{
 		OverworldState.eventManager.startTransaction("standup");
 
-		OverworldState.setUpMusic(Constants.roomMusicPath + "chase.ogg");
+		OverworldState.setUpMusic(mus_chase);
 		OverworldState.lockMusic = true;
 
-		CtSound.play(Constants.sfxPath + "managergetup.ogg");
+		CtSound.play(sfx_managergetup);
 
 		character_managerscary.animation.onFrameChange.add(function(name:String, frameNum:Int, frameIndex:Int):Void
 		{
 			if (name == "standup")
 			{
-				CtSound.play(Constants.sfxPath + "managerstep" + FlxG.random.int(1,3) + ".ogg", 0.3);
+				CtSound.play([sfx_managerstep1, sfx_managerstep2, sfx_managerstep3][FlxG.random.int(0,2)], 0.3);
 
 				FlxTween.shake(character_managerscary, 0.05, .2, 0x01);
 
@@ -1151,7 +1203,7 @@ function startEvilMonsterBit():Void
 
 		set_lockCamera(true);
 
-		CtSound.play(Constants.sfxPath + "managerstep" + FlxG.random.int(1,3) + ".ogg", 0.35);
+		CtSound.play([sfx_managerstep1, sfx_managerstep2, sfx_managerstep3][FlxG.random.int(0,2)], 0.35);
 
 		character_player.animation.play("shocked_stepback");
 
@@ -1264,7 +1316,7 @@ function moveManager(tiles:Int, direction:String, ?onComplete:Void->Void):Void
 		}
 	});
 
-	CtSound.play(Constants.sfxPath + "managercrawl" + FlxG.random.int(1,3) + ".ogg").pitch = .5;
+	CtSound.play([sfx_managercrawl1, sfx_managercrawl2, sfx_managercrawl3][FlxG.random.int(0,2)]).pitch = .5;
 }
 
 function spawnBloodStain(xGrid:Int, yGrid:Int):Void

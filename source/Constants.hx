@@ -363,6 +363,7 @@ class Constants
 	public static final dialogueNameBoxLeftEndGraphicPath:String = "nameBoxLeft";
 	public static final dialogueNameBoxRightEndGraphicPath:String = "nameBoxRight";
 	public static final dialogueGraphicsPath:String = "assets/images/dialogue/";
+	public static final dialogueSoundPath:String = "assets/sounds/dialogue/";
 	//
 	// MAIN MENU
 	//
@@ -400,4 +401,24 @@ class Constants
 	public static final saveFileName:String = "s";
 	public static final maxSaveFiles:Int = 2;
 	public static final configFileName:String = "c";
+	//
+	// PRELOAD SHIT
+	//
+	public static var baseCachableAudios(get, never):Array<String>;
+	public static function get_baseCachableAudios():Array<String>
+	{
+		var audios:Array<String> = [];
+
+		// ui sfx
+		audios.push(sfx_ui_select);
+		audios.push(sfx_ui_back);
+		audios.push(sfx_ui_scroll);
+
+		// dialogue. should be cached always since dialogue is pretty much everywhere
+		for(sfx in CtUtil.findFilesInPath(Constants.dialogueSoundPath, [".ogg"], true, true)){
+			audios.push(sfx);
+		}
+
+		return audios;
+	}
 }

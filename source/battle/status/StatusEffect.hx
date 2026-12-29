@@ -14,7 +14,7 @@ class StatusEffect
 	public var changed = new FlxTypedSignal<StatusEffect->Void>();
 
     public function new(id:String, turns:Int):Void{
-        this.id = id;
+        this.id = id; 
         
         this.data = Registry.get(StatusEffectData, id);
         
@@ -47,4 +47,9 @@ class StatusEffect
             };
         }));
     }
+
+    public static function getListOfStatusEffects():Array<String>
+	{
+		return CtUtil.stripTextFromStrings(CtUtil.findFilesInPath(Constants.statusEffectDataFolder, [".json"], false, false), [Constants.statusEffectDataPrefix, ".json"]);
+	}
 }

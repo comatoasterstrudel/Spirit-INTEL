@@ -58,6 +58,8 @@ class MainMenuState extends FlxState
 
 		doIntroAnim();
 
+		cacheAudio();
+
 		addMusic();
     }
 
@@ -268,6 +270,16 @@ class MainMenuState extends FlxState
 		});
 	}
 
+	function cacheAudio():Void{
+		var audio:Array<String> = Constants.baseCachableAudios;
+
+		audio = audio.concat([
+			Constants.mus_title,
+		]);
+
+		CtCache.cacheAudio(audio);
+	}
+	
 	override function destroy():Void{
 		configMenu.destroy();
 
