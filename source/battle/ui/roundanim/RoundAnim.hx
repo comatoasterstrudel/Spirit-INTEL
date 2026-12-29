@@ -36,7 +36,7 @@ class RoundAnim extends FlxSpriteGroup
             new FlxTimer().start(0.095 * i, function(f):Void{
 				bg.alpha = .9 * (i / (trueText.length - 1));
                 
-				var letter = new CtText(0, 0, trueText[i], Constants.fontName, 50, false);
+				var letter = new CtText(0, 0, trueText[i], Constants.fontName, 50);
 				letter.setFormat(Constants.fontName, 120, FlxColor.WHITE, CENTER, SHADOW, FlxColor.BLACK);
 				letter.borderSize = 8;
                 letter.lerpManager.lerpScaleX = true;
@@ -44,7 +44,6 @@ class RoundAnim extends FlxSpriteGroup
                 letter.lerpManager.lerpSpeed = 8;
                 letter.lerpManager.targetScale.set(1, 1);
                 letter.scale.set(1.5, 1.5);
-                letter.antialiasing = false;
                 letter.screenCenter(Y);
                 add(letter);
                 letters.push(letter);

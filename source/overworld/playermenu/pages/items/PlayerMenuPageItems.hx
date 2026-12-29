@@ -59,11 +59,9 @@ class PlayerMenuPageItems extends PlayerMenuPage
         createTopTexts();
 
         arrowL = new CtSprite().createFromImage(Constants.itemMenuArrowPath);
-        arrowL.antialiasing = false;
         add(arrowL);
 
         arrowR = new CtSprite().createFromImage(Constants.itemMenuArrowPath);
-        arrowR.antialiasing = false;
         arrowR.flipX = true;
         add(arrowR);
 
@@ -73,26 +71,21 @@ class PlayerMenuPageItems extends PlayerMenuPage
         add(rightBg);
 
         realRightBg = new CtSprite().createFromImage(Constants.itemMenuBgPath);
-        realRightBg.antialiasing = false;
         add(realRightBg);
 
         topRight = new CtSprite().createFromImage(Constants.itemMenuTopRightPath);
-        topRight.antialiasing = false;
         add(topRight);
 
         itemIconShadow = new CtSprite();
-        itemIconShadow.antialiasing = false;
         itemIconShadow.alpha = .6;
         add(itemIconShadow);
 
         itemIcon = new CtSprite();
-        itemIcon.antialiasing = false;
         add(itemIcon);
 
         itemName = new CtText();
         itemName.setFormat(Constants.fontName, 45, FlxColor.WHITE, CENTER, SHADOW, FlxColor.GRAY.getDarkened(.5));
         itemName.borderSize = 3;
-        itemName.antialiasing = false;
         add(itemName);
 
         inBattleText = new CtText();
@@ -111,7 +104,6 @@ class PlayerMenuPageItems extends PlayerMenuPage
         noItemsText.setFormat(Constants.fontName, 25, FlxColor.GRAY);
         noItemsText.alpha = .5;
         noItemsText.kill();
-        noItemsText.antialiasing = false;
         add(noItemsText);
 
         updateAvailableItems(curCategory);
@@ -166,7 +158,6 @@ class PlayerMenuPageItems extends PlayerMenuPage
             var text = new CtText(0,0,category);
             text.setFormat(Constants.fontName, 33, FlxColor.BLACK, SHADOW, FlxColor.GRAY.getDarkened(.5));
             text.updateHitbox();
-            text.antialiasing = false;
             add(text);
 
             topTexts.push(text);

@@ -38,12 +38,10 @@ class VictoryScreenUnitLevelCell extends FlxSpriteGroup
         var unitData = Registry.get(UnitData, unit);
 
         unitIcon = new CtSprite().createFromImage(Constants.unitGridGraphicPath + unitData.gridGraphic + ".png");
-        unitIcon.antialiasing = false;
         add(unitIcon);
 
         unitNameText = new CtText(0,0,unitData.name);
         unitNameText.setFormat(Constants.fontName, 30, FlxColor.BLACK);
-        unitNameText.antialiasing = false;
         add(unitNameText);
 
         expBar = new FlxBar(0,0,LEFT_TO_RIGHT, Std.int(baseSprite.width - unitIcon.width - 10), 20, this, "progress", 0, 1);
@@ -56,7 +54,6 @@ class VictoryScreenUnitLevelCell extends FlxSpriteGroup
 
         levelText = new CtText(0,0,"HAHA");
         levelText.setFormat(Constants.fontName, 20, FlxColor.BLACK);
-        levelText.antialiasing = false;
         levelText.updateHitbox();
         add(levelText);
 

@@ -24,7 +24,6 @@ class SmallerIcon extends FlxSpriteGroup
         super();
 
         bgSprite = new CtSprite(x, y, false).createFromImage(Constants.smallBoxBgGraphicPath);
-		bgSprite.antialiasing = false;
 		add(bgSprite);
 
         var iconGraphic:String;
@@ -37,11 +36,9 @@ class SmallerIcon extends FlxSpriteGroup
         }
 
 		realSprite = new CtSprite(x, y, false).createFromImage(Constants.smallBoxImgGraphicPath + iconGraphic + ".png");
-        realSprite.antialiasing = false;
         add(realSprite);
         
 		outlineSprite = new CtSprite(x, y, false).createFromImage(Constants.smallBoxOutlineGraphicPath);
-        outlineSprite.antialiasing = false;
         add(outlineSprite); 
 
         updateBox();

@@ -25,7 +25,6 @@ class MainMenuState extends FlxState
 
 		bg = new CtSprite().createFromImage(Constants.mainMainBgPath);
 		bg.screenCenter();
-		bg.antialiasing = false;
 		add(bg);
 		
 		setUpMenu();
@@ -33,11 +32,9 @@ class MainMenuState extends FlxState
 		addTexts(Constants.mainMenuIntroTime);
 
 		logo = new CtSprite(30, 40).createFromImage(Constants.mainMenuLogoPath, .7);
-		logo.antialiasing = false;
 		add(logo);
 
 		statusText = new CtText(0, 0, "", Constants.fontName, 30);
-		statusText.antialiasing = false;
 		statusText.alpha = .5;
 
 		if(GameStatus.isPrologueDemo()){
@@ -210,7 +207,6 @@ class MainMenuState extends FlxState
 	function addOption(text:String, onClick:Void->Void):CtText
 	{
 		var text = new CtText(140, 0, text, Constants.fontName, 50);
-		text.antialiasing = false;
 		texts.add(text);
 
 		CtUtil.centerGroup(Y, cast texts.members, 3, FlxG.height / 2 + 110);

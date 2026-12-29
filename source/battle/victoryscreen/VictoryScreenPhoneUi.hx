@@ -55,7 +55,6 @@ class VictoryScreenPhoneUi extends FlxSkewedSprite
 
     function setupScreen():Void{
         bg = new CtSprite(70, 20).createFromImage(Constants.vsPhoneBgPath);
-        bg.antialiasing = false;
         bg.camera = bgCamera;
         FlxG.state.add(bg);
 

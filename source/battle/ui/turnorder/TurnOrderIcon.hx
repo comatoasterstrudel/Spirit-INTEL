@@ -40,10 +40,6 @@ class TurnOrderIcon extends FlxSpriteGroup
         
 		pointer = new CtSprite().createFromImage(Constants.turnOrderPointer);
 		add(pointer);
-		
-		bg.antialiasing = false;
-		unitGraphic.antialiasing = false;
-		shadow.antialiasing = false;
     }
     
     override function update(elapsed:Float):Void{

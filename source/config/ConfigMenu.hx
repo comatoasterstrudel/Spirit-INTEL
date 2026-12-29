@@ -123,13 +123,11 @@ class ConfigMenu extends FlxSubState
     function addArrows():Void{
         lArrow = new CtSprite().createFromImage(Constants.configMenuArrowPath);
         lArrow.camera = camConfig;
-        lArrow.antialiasing = false;
         lArrow.kill();
         add(lArrow);
 
         rArrow = new CtSprite().createFromImage(Constants.configMenuArrowPath);
         rArrow.camera = camConfig;
-        rArrow.antialiasing = false;
         rArrow.flipX = true;
         rArrow.kill();
         add(rArrow);

@@ -38,15 +38,12 @@ class GridUnitPlacerBottomBar extends FlxSpriteGroup
 
         text = new CtText(bar.x + 30, bar.y + 4);
         text.setFormat(Constants.fontName, 25, fillColor.getDarkened(.5), LEFT, SHADOW, fillColor.getDarkened(.7));
-        text.antialiasing = false;
         add(text);
 
         lEdge = new CtSprite().createFromImage(Constants.gridUnitPlacerBarEdge);
-        lEdge.antialiasing = false;
         add(lEdge);
 
         rEdge = new CtSprite().createFromImage(Constants.gridUnitPlacerBarEdge);
-        rEdge.antialiasing = false;
         rEdge.flipX = true;
         add(rEdge);
     }

@@ -6,9 +6,7 @@ class GridUnitPlacerRobin extends CtSprite
         super();
         
         createFromImage(getGraphicName());
-        
-        antialiasing = false;
-        
+                
         color = FlxColor.GRAY;
     }
     

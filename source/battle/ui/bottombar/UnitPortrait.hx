@@ -14,7 +14,6 @@ class UnitPortrait extends CtSprite
         lerpManager.lerpX = true;
 		lerpManager.lerpSpeed = 8;
         
-        antialiasing = false;
 		visible = false;
 
 		outline = new UnitPortraitOutlineEffect();

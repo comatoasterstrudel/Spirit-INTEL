@@ -30,7 +30,6 @@ class GridUnitPlacerUnitIcon extends FlxSpriteGroup
         add(bg);
         
         unitGraphic = new CtSprite().createFromImage(Constants.unitGridGraphicPath + Registry.get(UnitData, unit).gridGraphic + ".png");
-        unitGraphic.antialiasing = false;
         add(unitGraphic);
         
         updatePositions();

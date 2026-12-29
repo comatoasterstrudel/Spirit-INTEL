@@ -73,7 +73,6 @@ class VictoryScreen extends FlxSubState
 
         topBar = new CtSprite().createFromImage(Constants.vsBarPath);
         topBar.angle = 180;
-        topBar.antialiasing = false;
         topBar.camera = victoryCam;
         topBar.setGraphicSize(FlxG.width, FlxG.height);
         topBar.updateHitbox();
@@ -81,7 +80,6 @@ class VictoryScreen extends FlxSubState
         add(topBar);
 
         bottomBar = new CtSprite().createFromImage(Constants.vsBarPath);
-        bottomBar.antialiasing = false;
         bottomBar.camera = victoryCam;
         bottomBar.setGraphicSize(FlxG.width, FlxG.height);
         bottomBar.updateHitbox();
@@ -93,7 +91,6 @@ class VictoryScreen extends FlxSubState
         bottomBar.y += barDistance;
 
         robinblank = new CtSprite().createFromImage(Constants.vsRobinBlankPath);
-        robinblank.antialiasing = false;
         robinblank.camera = victoryCam;
         robinblank.screenCenter();
         robinblank.alpha = 0;
@@ -101,7 +98,6 @@ class VictoryScreen extends FlxSubState
         add(robinblank);
 
         robin = new CtSprite().createFromImage(Constants.vsRobinPath);
-        robin.antialiasing = false;
         robin.camera = victoryCam;
         robin.screenCenter();
         robin.alpha = 0;
@@ -109,7 +105,6 @@ class VictoryScreen extends FlxSubState
         add(robin);
 
         topText = new CtSprite().createFromImage(Constants.vsTopTextPath);
-        topText.antialiasing = false;
         topText.camera = victoryCam;
         topText.alpha = 0;
         add(topText);
@@ -212,7 +207,6 @@ class VictoryScreen extends FlxSubState
         continueText.setFormat(Constants.fontName, 50, FlxColor.WHITE);
         continueText.camera = victoryCam;
         continueText.setPosition(unitLevelUi.bg.x + cursor.width + 30, unitLevelUi.bg.y - continueText.height - 30);
-        continueText.antialiasing = false;
         continueText.visible = false;
         add(continueText);
 

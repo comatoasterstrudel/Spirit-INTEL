@@ -17,7 +17,6 @@ class MoneyBox extends FlxSpriteGroup
         super();
 
         box = new CtSprite().createFromImage(Constants.moneyBoxBg);
-        box.antialiasing = false;
         box.screenCenter();
         add(box);
 

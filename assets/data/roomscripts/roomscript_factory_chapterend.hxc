@@ -32,7 +32,6 @@ function create():Void{
 	spr_bg = new CtSprite().createFromSparrow(Constants.chapterEndGraphicPath + "prologue_speed.png", Constants.chapterEndGraphicPath + "prologue_speed.xml");
 	spr_bg.animation.addByPrefix("idle", "idle", 7);
 	spr_bg.animation.play("idle");
-	spr_bg.antialiasing = false;
 	spr_bg.camera = camOverlay;
 	spr_bg.screenCenter();
 	spr_bg.scrollFactor.set(.85, .85);
@@ -40,14 +39,12 @@ function create():Void{
 	add(spr_bg);
 
 	spr_fg = new CtSprite().createFromImage(Constants.chapterEndGraphicPath + "prologue_fg.png");
-	spr_fg.antialiasing = false;
 	spr_fg.camera = camOverlay;
 	spr_fg.screenCenter();
 	add(spr_fg);
 
 	//cg
 	spr_cg = new CtSprite().createFromImage(Constants.chapterEndGraphicPath + "prologue_endcg.png");
-	spr_cg.antialiasing = false;
 	spr_cg.camera = camOverlay;
 	spr_cg.screenCenter();
 	spr_cg.visible = false;
@@ -64,7 +61,6 @@ function create():Void{
 	bottom = new CtSprite().createFromImage(Constants.chapterIntroGraphicPath + "bottom.png");
 	bottom.screenCenter();
 	bottom.y = FlxG.height - bottom.height;
-	bottom.antialiasing = false;
 	bottom.camera = camUI;
 	bottom.alpha = 0;
 	add(bottom);

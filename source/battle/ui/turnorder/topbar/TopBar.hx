@@ -30,12 +30,10 @@ class TopBar extends FlxSpriteGroup
 
         topText = new CtText(20, 5);
         topText.setFormat(Constants.fontName, 50, FlxColor.BLACK);
-        topText.antialiasing = false;
         add(topText);
 
         levelText = new CtText(20, 20);
         levelText.setFormat(Constants.fontName, 35, FlxColor.GRAY);
-        levelText.antialiasing = false;
         add(levelText);
 
         hpBar = new TopBarStatDisplay(20, 60, Constants.color_hp, Constants.color_hpLoss, "HP");

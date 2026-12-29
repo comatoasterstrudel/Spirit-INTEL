@@ -65,7 +65,6 @@ function setCode(newCode:Array<Int>):Void{
         var text = new CtText();
         text.setFormat(Constants.fontName, 60, 0xFFFFFFFF);
         text.text = "0";
-        text.antialiasing = false;
         numbers.add(text);
 
         text.screenCenter();
@@ -199,14 +198,12 @@ function initMenu():Void{
     menuManager = new CtMenuManager();
 
     arrowDown = new CtSprite().createFromImage(Constants.overworldMiscGraphicPath + "arrow.png");
-    arrowDown.antialiasing = false;
     arrowDown.camera = camUI;
     arrowDown.kill();
     arrowDown.flipY = true;
     add(arrowDown);
 
     arrowUp = new CtSprite().createFromImage(Constants.overworldMiscGraphicPath + "arrow.png");
-    arrowUp.antialiasing = false;
     arrowUp.camera = camUI;
     arrowUp.kill();
     add(arrowUp);

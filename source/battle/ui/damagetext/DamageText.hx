@@ -27,7 +27,5 @@ class DamageText extends CtText
         
         borderStyle = FlxTextBorderStyle.SHADOW;
         borderSize = 5;
-
-        antialiasing = false;
     }
 }

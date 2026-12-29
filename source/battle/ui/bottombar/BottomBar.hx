@@ -33,7 +33,6 @@ class BottomBar extends FlxSpriteGroup
         
 		bottomCover = new CtSprite().createFromImage(Constants.bottomBarGraphicPath + style + ".png");
 		bottomCover.y = FlxG.height - bottomCover.height;
-        bottomCover.antialiasing = false;
         add(bottomCover);
         
 		unitPortrait = new UnitPortrait();
@@ -54,17 +53,14 @@ class BottomBar extends FlxSpriteGroup
 
 		inspect = new CtSprite(Constants.inspectPositionX, 575).createFromImage(Constants.inspectButtonGraphicPath);
 		inspect.kill();
-		inspect.antialiasing = false;
 		add(inspect);
 		
 		endTurn = new CtSprite(Constants.endTurnPositionX, 567).createFromImage(Constants.endTurnButtonGraphicPath);
 		endTurn.kill();
-		endTurn.antialiasing = false;
 		add(endTurn);
 
 		status = new CtSprite(Constants.statusPositionX, 567).createFromImage(Constants.statusButtonGraphicPath);
 		status.kill();
-		status.antialiasing = false;
 		add(status);
 
 		var firstOutline = skillIcons[0].outlineSprite;

@@ -671,7 +671,6 @@ function doSceneFade(time:Float, ?onComplete:Void->Void):Void
 
 	var spr:CtSprite = new CtSprite();
 	spr = CtUtil.renderFlxCameraToCtSprite(spr, camGame);
-	spr.antialiasing = false;
 	spr.camera = camUI;
 	add(spr);
 
@@ -807,7 +806,6 @@ function addProductionObject(id:Int, ?sprite:FlxSprite):Void
 	obj.scale.set(Constants.overworldPixelScale, Constants.overworldPixelScale);
 	obj.updateHitbox();
 	obj.ID = id;
-	obj.antialiasing = false;
 	productionObjects.add(obj);
 
 	var disableAnimsAfter:Bool = false;
@@ -1286,7 +1284,6 @@ function spawnBloodStain(xGrid:Int, yGrid:Int):Void
 	bloodStain.scale.set(Constants.overworldPixelScale, Constants.overworldPixelScale);
 	bloodStain.alpha = 0;
 	bloodStain.updateHitbox();
-	bloodStain.antialiasing = false;
 	spr_behindProps.add(bloodStain);
 
 	for (i in 0...3)

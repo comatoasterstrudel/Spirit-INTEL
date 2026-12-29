@@ -55,7 +55,6 @@ class UnitSelectorTab extends FlxSpriteGroup
         }
         
         unitIcon = new CtSprite().createFromImage(Constants.unitGridGraphicPath + unitData.gridGraphic + ".png", 1.5);
-        unitIcon.antialiasing = false;
         add(unitIcon);
 
         nameText = new CtText(0,0,unitData.name);

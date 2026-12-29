@@ -153,7 +153,6 @@ class Unit extends CtSprite
 			FlxG.log.error("Can't find unit grid graphic \"" + path + "\".");
 			createColorBlock(40, 40, FlxColor.BLUE);
 		}        
-		antialiasing = false;
     }
 
 	public function doEntranceAnimation():Void

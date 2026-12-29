@@ -23,7 +23,6 @@ class PlayerMenuPageBg extends FlxSpriteGroup{
         ];
         
         for(i in bgSprites){
-            i.antialiasing = false;
             add(i);
         }        
     }

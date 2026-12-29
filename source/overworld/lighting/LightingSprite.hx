@@ -13,7 +13,6 @@ class LightingSprite extends FlxSpriteGroup
         
         alpha = roomData.lighting; 
         
-		antialiasing = false;  
 
     }
     

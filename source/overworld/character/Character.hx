@@ -104,8 +104,6 @@ class Character extends CtSprite
 
 		scale.set(Constants.overworldPixelScale, Constants.overworldPixelScale);
 		updateHitbox();
-
-		antialiasing = false;
 	}
 
 	public function changeAnimationPrefix(prefix:String):Void

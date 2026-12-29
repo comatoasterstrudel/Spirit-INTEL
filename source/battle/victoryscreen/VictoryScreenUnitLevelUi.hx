@@ -90,26 +90,22 @@ class VictoryScreenUnitLevelUi extends FlxSpriteGroup
     function setupBg():Void{
         bg_topLeft = new CtSprite().createFromImage(Constants.vsUnitLevelUiBgCornerPath);
         bg_topLeft.alpha = 0;
-        bg_topLeft.antialiasing = false;
         add(bg_topLeft);
 
         bg_topRight = new CtSprite().createFromImage(Constants.vsUnitLevelUiBgCornerPath);
         bg_topRight.alpha = 0;
         bg_topRight.flipX = true;
-        bg_topRight.antialiasing = false;
         add(bg_topRight);
 
         bg_bottomLeft = new CtSprite().createFromImage(Constants.vsUnitLevelUiBgCornerPath);
         bg_bottomLeft.alpha = 0;
         bg_bottomLeft.flipY = true;
-        bg_bottomLeft.antialiasing = false;
         add(bg_bottomLeft);
 
         bg_bottomRight = new CtSprite().createFromImage(Constants.vsUnitLevelUiBgCornerPath);
         bg_bottomRight.alpha = 0;
         bg_bottomRight.flipX = true;
         bg_bottomRight.flipY = true;
-        bg_bottomRight.antialiasing = false;
         add(bg_bottomRight);
 
         bg_top = new CtSprite().createColorBlock(10,10,FlxColor.WHITE);
@@ -210,14 +206,12 @@ class VictoryScreenUnitLevelUi extends FlxSpriteGroup
         doodleTopLeft = new CtSprite();
         doodleTopLeft.alpha = 0;
         doodleTopLeft.color = thecolor;
-        doodleTopLeft.antialiasing = false;
         doodles.add(doodleTopLeft);
 
         doodleBottomRight = new CtSprite();
         doodleBottomRight.alpha = 0;
         doodleBottomRight.angle = 180;
         doodleBottomRight.color = thecolor;
-        doodleBottomRight.antialiasing = false;
         doodles.add(doodleBottomRight);
 
         var doodles = [doodleTopLeft, doodleBottomRight];

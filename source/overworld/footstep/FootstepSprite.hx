@@ -23,7 +23,6 @@ class FootstepSprite extends CtSprite
 		CtUtil.centerSpriteOnSprite(this, character, true, false);
 		y = character.y + character.height - height;
 		setPosition(CtUtil.roundToMultiple(x, Constants.overworldPixelScale), CtUtil.roundToMultiple(y, Constants.overworldPixelScale));
-		antialiasing = false;
 		switch(character.facing){
 			case LEFT:
 				angle = 90;

@@ -25,7 +25,6 @@ class Chest extends Interactable
         animation.addByPrefix("open", "open", 1);
         animation.addByPrefix("closed", "closed", 0);
 		resize(Constants.overworldPixelScale);
-        antialiasing = false;
         visible = true;
 
 		configChest();

@@ -49,8 +49,6 @@ class Prop extends CtSprite
         
             createFromImage(path, Constants.overworldPixelScale);
         }
-
-        antialiasing = false;        
     }
 
     public override function kill():Void{

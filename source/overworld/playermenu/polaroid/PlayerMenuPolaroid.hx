@@ -17,20 +17,16 @@ class PlayerMenuPolaroid extends FlxSpriteGroup
         this.bgCenter = bgCenter;
         
         bordershadow = new CtSprite().createFromImage(Constants.playerMenuPolaroidBorderShadowPath);
-        bordershadow.antialiasing = false;
         bordershadow.alpha = .5;
         add(bordershadow);
         
         bg = new CtSprite();
-        bg.antialiasing = false;
         add(bg);
         
         pola = new CtSprite();
-        pola.antialiasing = false;
         add(pola);
         
         border = new CtSprite().createFromImage(Constants.playerMenuPolaroidBorderPath);
-        border.antialiasing = false;
         add(border);
 
         updatePhoto();

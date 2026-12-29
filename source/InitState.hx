@@ -11,6 +11,7 @@ class InitState extends FlxState{
 		#end 
 		
 		FlxG.stage.quality = LOW;
+		FlxSprite.defaultAntialiasing = #if enableAntialiasing true; #else false; #end
 
 		initRegistry();
 

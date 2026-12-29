@@ -539,25 +539,21 @@ function setupPcBg():Void{
     pcBg = new CtSprite().createFromImage(Constants.overworldMiscGraphicPath + "managerpc.png");
     pcBg.camera = camOverlay;
     pcBg.kill();
-    pcBg.antialiasing = false;
     add(pcBg);
 
     pcBg_calendar = new CtSprite().createFromImage(Constants.overworldMiscGraphicPath + "managerpc_calendar.png");
     pcBg_calendar.camera = camOverlay;
     pcBg_calendar.kill();
-    pcBg_calendar.antialiasing = false;
     add(pcBg_calendar);
 
     pcBg_emails = new CtSprite().createFromImage(Constants.overworldMiscGraphicPath + "managerpc_emails.png");
     pcBg_emails.camera = camOverlay;
     pcBg_emails.kill();
-    pcBg_emails.antialiasing = false;
     add(pcBg_emails);
 
     pcBg_messages = new CtSprite().createFromImage(Constants.overworldMiscGraphicPath + "managerpc_messages.png");
     pcBg_messages.camera = camOverlay;
     pcBg_messages.kill();
-    pcBg_messages.antialiasing = false;
     add(pcBg_messages);
 
     fullart_bg = new CtSprite().createFromImage(Constants.overworldCutsceneGraphicPath + "officepc_bgColor.png");
@@ -574,7 +570,6 @@ function setupPcBg():Void{
 	fullart_robin1.screenCenter();
 	fullart_robin1.camera = camOverlay;
 	fullart_robin1.visible = false;
-	fullart_robin1.antialiasing = false;
 	add(fullart_robin1);
 
     fadeSpr = new CtSprite().createColorBlock(FlxG.width, FlxG.height, 0xFF000000);

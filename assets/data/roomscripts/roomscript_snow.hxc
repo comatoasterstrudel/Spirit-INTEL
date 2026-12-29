@@ -82,7 +82,6 @@ function addSnowflake(randomY:Bool = false):Void{
 		randomY ? Std.int((FlxG.random.float(minY,
 			maxY))) : minY).createFromImage(Constants.overworldMiscGraphicPath + "snowflake" + FlxG.random.int(1, 4) + ".png");
     snowflake.angle = FlxG.random.int(0, 360);
-	snowflake.antialiasing = false;
     
     var speed:Float = 1;
     

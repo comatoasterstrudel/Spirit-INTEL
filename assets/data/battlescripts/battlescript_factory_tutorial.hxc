@@ -276,7 +276,6 @@ function doEndScene():Void
                             laurinGun = new CtSprite().createFromImage(Constants.battleMiscGraphicPath + "lauringun.png");
                             CtUtil.centerSpriteOnSprite(laurinGun, laurinGrid.spaces[0].baseSprite, true, true);
                             laurinGun.x += 200;
-                            laurinGun.antialiasing = false;
                             laurinGun.camera = camGame;
                             add(laurinGun);
 

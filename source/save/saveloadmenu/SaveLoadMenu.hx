@@ -96,7 +96,6 @@ class SaveLoadMenu extends FlxSubState
     function setupUI():Void{
 		bg = new CtSprite().createFromImage(Constants.saveLoadMenuBgGraphicPath + bgName + ".png");
 		bg.screenCenter();
-		bg.antialiasing = false;
         bg.camera = camUI;
         add(bg);
         
@@ -104,12 +103,10 @@ class SaveLoadMenu extends FlxSubState
         saveWindow.camera = camUI;
         saveWindow.screenCenter(Y);
         saveWindow.x = FlxG.width - saveWindow.width;
-        saveWindow.antialiasing = false;
         add(saveWindow);   
         
 		saveWindowArrow = new CtSprite(saveWindow.x + 30, 40).createFromImage(Constants.saveLoadMenuSaveWindowArrowGraphicPath);
         saveWindowArrow.camera = camUI;
-        saveWindowArrow.antialiasing = false;
         add(saveWindowArrow);
         
 		topText = new CtText(saveWindow.x + 430, saveWindow.y + 70, "", Constants.fontName, 30);

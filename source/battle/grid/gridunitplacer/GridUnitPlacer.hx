@@ -96,13 +96,11 @@ class GridUnitPlacer extends FlxSpriteGroup
 		add(uiBgAnim);
          
         uiBgLeftEdge = new CtSprite().createFromImage(Constants.gridUnitPlacerLeftEdge);
-        uiBgLeftEdge.antialiasing = false;
         uiBgLeftEdge.x = uiBg.x - uiBgLeftEdge.width;
         uiBgLeftEdge.alpha = 0;
         add(uiBgLeftEdge);
 
         uiBgRightEdge = new CtSprite().createFromImage(Constants.gridUnitPlacerLeftEdge);
-        uiBgRightEdge.antialiasing = false;
         uiBgRightEdge.x = uiBg.x + uiBg.width;
         uiBgRightEdge.alpha = 0;
         uiBgRightEdge.flipX = true;
@@ -189,10 +187,8 @@ class GridUnitPlacer extends FlxSpriteGroup
 		for (buttonName in ["finish", "inspect", "reuse"])
 		{
 			var button = new CtSprite().createFromImage((buttonName == "reuse" && !reuseEnabled) ? Constants.gridUnitPlacerButtonPath + buttonName + "_locked.png" : Constants.gridUnitPlacerButtonPath + buttonName + ".png");
-
 			button.y = 20;
 			button.alpha = 0;
-			button.antialiasing = false;
 			add(button);
 
 			topButtons.push(button);

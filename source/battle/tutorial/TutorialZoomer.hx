@@ -28,7 +28,6 @@ class TutorialZoomer extends FlxSpriteGroup
         for(i in 0...4)
         {
             var edge = new CtSprite().createFromImage(Constants.tutorialZoomerPath);
-            edge.antialiasing = false;
             add(edge);
             edges.push(edge);
 

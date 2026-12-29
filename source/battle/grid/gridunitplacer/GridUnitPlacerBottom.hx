@@ -27,7 +27,6 @@ class GridUnitPlacerBottom extends FlxSpriteGroup
 
         bottomSprite = new CtSprite().createFromSparrow(Constants.gridUnitPlacerBubble + ".png", Constants.gridUnitPlacerBubble + ".xml");
         bottomSprite.alpha = 0;
-        bottomSprite.antialiasing = false;
         for(anim in ["blank", "finish", "inspect", "reuse", "badreuse"]){
             bottomSprite.animation.addByPrefix(anim, anim, 1, true);
         }

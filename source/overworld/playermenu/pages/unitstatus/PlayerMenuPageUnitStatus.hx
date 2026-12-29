@@ -30,7 +30,7 @@ class PlayerMenuPageUnitStatus extends PlayerMenuPage
 
     public function new(playerMenu:PlayerMenu):Void{
         super(playerMenu, "unitstatus");
-        makeBg(650, 500);
+        makeBg(800, 500);
 
         nameText = new CtText(0, 0, "");
 		nameText.setFormat(Constants.fontName, 60, FlxColor.BLACK);
@@ -45,7 +45,6 @@ class PlayerMenuPageUnitStatus extends PlayerMenuPage
 		add(numText);
 
         unitSprite = new CtSprite();
-        unitSprite.antialiasing = false;
         unitSprite.color = 0xFFCDDAF9;
         unitSprite.alpha = .13;
         add(unitSprite);
@@ -176,7 +175,7 @@ class PlayerMenuPageUnitStatus extends PlayerMenuPage
                 skillText.scale.set(1, 1);
                 skillText.updateHitbox();
 
-                while(skillText.width >= bg.bgCenter.width - 20){
+                while(skillText.width >= bg.bgCenter.width - 10){
                     skillText.scale.x -= 0.01;
                     skillText.updateHitbox();
                 }
@@ -218,7 +217,7 @@ class PlayerMenuPageUnitStatus extends PlayerMenuPage
         statText.setPosition(biggerText.x, biggerText.y + biggerText.height + 4);
 
         skillText.y = statText.y + statText.height + 20;
-        CtUtil.centerSpriteOnSprite(skillText, bg.bgCenter, true, false);
+        CtUtil.centerSpriteOnSprite(skillText, bg.bgCenter, true, false); 
 
         textBgMiddle.setPosition(skillText.x, skillText.y - 10);
         textBgLeftEdge.setPosition(skillText.x - textBgLeftEdge.width, textBgMiddle.y);

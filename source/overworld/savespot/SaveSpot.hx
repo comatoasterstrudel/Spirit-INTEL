@@ -12,7 +12,6 @@ class SaveSpot extends Interactable
 		addManually(x, y, 16, 16, INTERACT, tag, "", "", 0, "", "", true, saveName, data.bgName);
 		createFromImage(Constants.saveSpotGraphicPath + data.graphic + ".png");
         resize(Constants.overworldPixelScale);
-        antialiasing = false;
         visible = true;
 
 		triggerSignal.add(function():Void{

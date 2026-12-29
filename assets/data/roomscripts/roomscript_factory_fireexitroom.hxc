@@ -395,7 +395,6 @@ function doPostManagerBossScene():Void{
         OverworldState.eventManager.startTransaction("blood");
 
         var bloodSplatter = new CtSprite().createFromImage(Constants.overworldMiscGraphicPath + "managerbloodsplatter.png");
-        bloodSplatter.antialiasing = false;
         bloodSplatter.scale.set(Constants.overworldPixelScale, Constants.overworldPixelScale);
 	    bloodSplatter.updateHitbox();
         spr_behindProps.add(bloodSplatter);
@@ -595,7 +594,6 @@ function setUpFullArt():Void
 	fullart_bgreal.screenCenter();
 	fullart_bgreal.camera = camOverlay;
 	fullart_bgreal.visible = false;
-	fullart_bgreal.antialiasing = false;
     fullart_bgreal.scrollFactor.set(.5,.5);
 	add(fullart_bgreal);
 
@@ -603,7 +601,6 @@ function setUpFullArt():Void
 	fullart_robin.screenCenter();
 	fullart_robin.camera = camOverlay;
 	fullart_robin.visible = false;
-	fullart_robin.antialiasing = false;
     fullart_robin.scrollFactor.set(.7,.7);
 	add(fullart_robin);
 
@@ -611,7 +608,6 @@ function setUpFullArt():Void
 	fullart_manager.screenCenter();
 	fullart_manager.camera = camOverlay;
 	fullart_manager.visible = false;
-	fullart_manager.antialiasing = false;
 	add(fullart_manager);
 
 	fullart_fade = new CtSprite().createColorBlock(FlxG.width, FlxG.height, 0xFF000000);

@@ -23,7 +23,6 @@ class Door extends Interactable
         animation.addByPrefix("closed", "closed", 0);
         animation.play("closed");
         resize(Constants.overworldPixelScale);
-        antialiasing = false;
         visible = true;
         triggerSignal.add(function():Void{
 			openDoor();
@@ -31,8 +30,6 @@ class Door extends Interactable
 		lerpManager.lerpAlpha = true;
 		lerpManager.lerpSpeed = 3;
 		this.horizontal = horizontal;
-
-		antialiasing = false;
 
 		this.facingDownwards = facingDownwards;
 	}

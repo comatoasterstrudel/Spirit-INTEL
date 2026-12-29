@@ -18,9 +18,7 @@ class LightSourceSprite extends CtSprite
         createFromImage(Constants.lightSourceGraphicPath + data.graphic + ".png");
         setGraphicSize(width * Constants.overworldPixelScale, height * Constants.overworldPixelScale);
 		updateHitbox();
-        
-        antialiasing = false; 
-        
+                
         setPosition(x, y);
         
 		this.tag = tag;

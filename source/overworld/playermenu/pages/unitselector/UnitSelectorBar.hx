@@ -39,7 +39,6 @@ class UnitSelectorBar extends FlxSpriteGroup
         add(bar);
 
         overlay = new CtSprite().createFromImage(Constants.playerMenuUnitSelectorBarOverlayPath);
-        overlay.antialiasing = false;
         add(overlay);
 
         text = new CtText();

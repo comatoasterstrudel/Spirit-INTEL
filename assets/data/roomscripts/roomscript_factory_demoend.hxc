@@ -13,7 +13,6 @@ function create():Void{
 	OverworldState.lastTransitionTime = 0;
 
 	spr_bg = new CtSprite().createFromImage(Constants.chapterEndGraphicPath + "prologue_credit.png");
-	spr_bg.antialiasing = false;
 	spr_bg.camera = camUI;
 	spr_bg.screenCenter();
 	add(spr_bg);
@@ -21,7 +20,6 @@ function create():Void{
 	spr_chibi = new CtSprite().createFromSparrow(Constants.chapterEndGraphicPath + "prologue_chibi.png", Constants.chapterEndGraphicPath + "prologue_chibi.xml");
 	spr_chibi.animation.addByPrefix("idle", "idle", 1);
 	spr_chibi.animation.play("idle");
-	spr_chibi.antialiasing = false;
 	spr_chibi.screenCenter();
 	spr_chibi.camera = camUI;
 	add(spr_chibi);

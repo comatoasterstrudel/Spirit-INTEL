@@ -18,18 +18,14 @@ class TopBarStatDisplay extends FlxSpriteGroup{
         this.prefix = prefix;
 
         bgLeft = new CtSprite(x, y).createFromImage(Constants.topBarStatDisplayLeft);
-        bgLeft.antialiasing = false;
 
         bgMid = new CtSprite(x, y).createFromImage(Constants.topBarStatDisplayMid);
-        bgMid.antialiasing = false;
 
         bgRight = new CtSprite(x, y).createFromImage(Constants.topBarStatDisplayRight);
-        bgRight.antialiasing = false;
 
         bar = new FlxBar(x + 1, y + 1, LEFT_TO_RIGHT, 100, Std.int(bgLeft.height - 2), this, "progress", 0, 1, false);
         bar.createColoredFilledBar(color);
         bar.createColoredEmptyBar(lossColor);
-        bar.antialiasing = false;
         add(bar);
 
         add(bgLeft);
@@ -38,7 +34,6 @@ class TopBarStatDisplay extends FlxSpriteGroup{
 
         text = new CtText();
         text.setFormat(Constants.fontName, 30, color.getDarkened(.5), LEFT, SHADOW, color.getDarkened(.8));
-        text.antialiasing = false;
         add(text);
     }
 

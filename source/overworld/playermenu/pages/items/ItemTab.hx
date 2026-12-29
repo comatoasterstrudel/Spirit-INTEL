@@ -43,7 +43,6 @@ class ItemTab extends FlxSpriteGroup
 
         if(data.smallIcon != ""){
             smallIcon = new CtSprite().createFromImage(Constants.itemSmallIconPath + data.smallIcon + ".png");
-            smallIcon.antialiasing = false;
             add(smallIcon);
         }
 

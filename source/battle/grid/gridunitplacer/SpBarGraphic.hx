@@ -20,7 +20,6 @@ class SpBarGraphic extends FlxSpriteGroup{
         this.type = type;
 
         bad = new CtSprite().createFromImage(Constants.spBarBadPath);
-        bad.antialiasing = false;
         bad.setGraphicSize(bad.width, bar.height);
         bad.updateHitbox();
         bad.color = FlxColor.BLACK;
@@ -30,17 +29,14 @@ class SpBarGraphic extends FlxSpriteGroup{
         top.animation.addByPrefix("normal", "normal");
         top.animation.addByPrefix("angry", "angry");
         top.animation.play("normal");
-        top.antialiasing = false;
         add(top);
 
         mid = new CtSprite().createFromImage(type == SHADOW ? Constants.spBarMidPathBlank : Constants.spBarMidPath);
-        mid.antialiasing = false;
         mid.setGraphicSize(mid.width, bar.height - 47);
         mid.updateHitbox();
         add(mid);
 
         bottom = new CtSprite().createFromImage(type == SHADOW ? Constants.spBarBottomPathBlank : Constants.spBarBottomPath);
-        bottom.antialiasing = false;
         bottom.color = Constants.color_sp.getLightened(.7);
         add(bottom);
 

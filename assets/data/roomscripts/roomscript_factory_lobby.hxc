@@ -781,14 +781,12 @@ function setUpFullArt():Void
 	fullart_robin.camera = camOverlay;
 	fullart_robin.visible = false;
 	fullart_robin.scrollFactor.set(.8,.8);
-	fullart_robin.antialiasing = false;
 	add(fullart_robin);
 
 	fullart_jess = new CtSprite().createFromImage(Constants.overworldCutsceneGraphicPath + "jesscorpse_jess.png");
 	fullart_jess.screenCenter();
 	fullart_jess.camera = camOverlay;
 	fullart_jess.visible = false;
-	fullart_jess.antialiasing = false;
 	add(fullart_jess);
 	
 	fullart_panel1 = new CtSprite().createFromImage(Constants.overworldCutsceneGraphicPath + "jesscorpse_panelL.png");
@@ -796,7 +794,6 @@ function setUpFullArt():Void
 	fullart_panel1.camera = camOverlay;
 	fullart_panel1.visible = false;
 	fullart_panel1.scrollFactor.set(0,0);
-	fullart_panel1.antialiasing = false;
 	add(fullart_panel1);
 
 	fullart_panel2 = new CtSprite().createFromImage(Constants.overworldCutsceneGraphicPath + "jesscorpse_panelR.png");
@@ -804,7 +801,6 @@ function setUpFullArt():Void
 	fullart_panel2.camera = camOverlay;
 	fullart_panel2.visible = false;
 	fullart_panel2.scrollFactor.set(0,0);
-	fullart_panel2.antialiasing = false;
 	add(fullart_panel2);
 
 	fullart_bg2 = new CtSprite().createFromImage(Constants.overworldCutsceneGraphicPath + "jesscorpse_bgColor.png");

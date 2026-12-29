@@ -364,7 +364,6 @@ class PlayState extends FlxState
 		inspectingSpr.lerpManager.lerpSpeed = 15;
 		inspectingSpr.lerpManager.lerpAlpha = true;
 		inspectingSpr.camera = camUI;
-		inspectingSpr.antialiasing = false;
 		add(inspectingSpr);
 
 		damageTexts = new FlxTypedGroup<DamageText>();
@@ -392,7 +391,6 @@ class PlayState extends FlxState
 
 		dialogueBox = new CtDialogueBox();
 		dialogueBox.camera = camDialogue;
-		dialogueBox.antialiasing = false;
 		add(dialogueBox);
 		dialogueBox.onComplete.add(endDialogues);
 

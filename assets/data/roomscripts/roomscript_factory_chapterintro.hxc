@@ -33,35 +33,29 @@ function create():Void{
 	// bg 
 
 	spr_6 = new CtSprite().createFromImage(Constants.chapterIntroGraphicPath + "prologue_6.png");
-	spr_6.antialiasing = false;
 	spr_6.camera = camOverlay;
 	spr_6.scrollFactor.set(0, 0);
 	add(spr_6);
 	
 	spr_5 = new CtSprite().createFromImage(Constants.chapterIntroGraphicPath + "prologue_5.png");
-	spr_5.antialiasing = false;
 	spr_5.camera = camOverlay;
 	spr_5.scrollFactor.set(.8, .8);
 	add(spr_5);
 
 	spr_4 = new CtSprite().createFromImage(Constants.chapterIntroGraphicPath + "prologue_4.png");
-	spr_4.antialiasing = false;
 	spr_4.camera = camOverlay;
 	spr_4.scrollFactor.set(.9, .9);
 	add(spr_4);
 
 	spr_3 = new CtSprite().createFromImage(Constants.chapterIntroGraphicPath + "prologue_3.png");
-	spr_3.antialiasing = false;
 	spr_3.camera = camOverlay;
 	add(spr_3);
 
 	spr_2 = new CtSprite().createFromImage(Constants.chapterIntroGraphicPath + "prologue_2.png");
-	spr_2.antialiasing = false;
 	spr_2.camera = camOverlay;
 	add(spr_2);
 
 	spr_1 = new CtSprite().createFromImage(Constants.chapterIntroGraphicPath + "prologue_1.png");
-	spr_1.antialiasing = false;
 	spr_1.camera = camOverlay;
 	spr_1.scrollFactor.set(1.2, 1.2);
 	add(spr_1);
@@ -77,7 +71,6 @@ function create():Void{
 	bottom = new CtSprite().createFromImage(Constants.chapterIntroGraphicPath + "bottom.png");
 	bottom.screenCenter();
 	bottom.y = FlxG.height - bottom.height;
-	bottom.antialiasing = false;
 	bottom.camera = camUI;
 	add(bottom);
 

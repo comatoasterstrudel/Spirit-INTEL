@@ -562,7 +562,6 @@ class OverworldState extends FlxState
 	{
 		dialogueBox = new CtDialogueBox();
 		dialogueBox.camera = camUI;
-		dialogueBox.antialiasing = false;
 		add(dialogueBox);
 		dialogueBox.onComplete.add(endDialogues);		
 	}
@@ -696,7 +695,6 @@ class OverworldState extends FlxState
 				var tilesetData = Registry.get(TilesetData, layer.tileset);
 				var tiles = map.loadTilemap(Constants.tilesetGraphicPath + tilesetData.graphic + ".png", layer.name);
 				tiles.scale.set(Constants.overworldPixelScale, Constants.overworldPixelScale);
-				tiles.antialiasing = false;
 				for (i in 0...tilesetData.collisions.length)
 				{
 					var val = tilesetData.collisions[i];

@@ -18,7 +18,5 @@ class GridUnitPlacerGhostUnit extends CtSprite
 		lerpManager.targetScale.set(1, 1);
 		scale.set(10, 10);
         lerpManager.lerpSpeed = 8;
-        
-        antialiasing = false;
     }
 }

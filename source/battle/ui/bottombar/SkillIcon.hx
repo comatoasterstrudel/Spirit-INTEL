@@ -43,15 +43,12 @@ class SkillIcon extends FlxSpriteGroup
         super();
         
 		bgSprite = new CtSprite(0, 575, false).createFromImage(Constants.skillBackgroundGraphicPath);
-		bgSprite.antialiasing = false;
 		add(bgSprite);
 
 		skillSprite = new CtSprite(0, 575, false).createColorBlock(40, 40, FlxColor.BLUE);
-        skillSprite.antialiasing = false;
         add(skillSprite);
         
 		outlineSprite = new CtSprite(0, 575, false).createFromImage(Constants.skillOutlineGraphicPath);
-        outlineSprite.antialiasing = false;
         add(outlineSprite);        
 		visible = false;
 
@@ -76,8 +73,6 @@ class SkillIcon extends FlxSpriteGroup
 		resetShakeTween();
 
 		this.enabled = enabled;
-
-		antialiasing = false;
 		
 		if (enabled)
 		{
