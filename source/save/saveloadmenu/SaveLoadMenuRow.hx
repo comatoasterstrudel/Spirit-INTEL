@@ -47,7 +47,7 @@ class SaveLoadMenuRow extends FlxSpriteGroup{
             divider.y = y + 160;
             add(divider);
 		}     
-		roomText = new CtText(10, 10, "sd", Constants.fontName, 35, false);
+		roomText = new CtText(10, 10, "sd", Constants.fontName, 35);
 		baseSprites.add(roomText);
 
 		if (!enabled)
@@ -142,15 +142,15 @@ class SaveLoadMenuRow extends FlxSpriteGroup{
 
 	function initConfirmation():Void
 	{
-		confirmText = new CtText(10, 10, "sd", Constants.fontName, 50, false);
+		confirmText = new CtText(10, 10, "sd", Constants.fontName, 50);
 		confirmText.color = FlxColor.BLACK;
 		confirmSprites.add(confirmText);
 
-		confirmYes = new CtText(10, 10, "Yes", Constants.fontName, 40, false);
+		confirmYes = new CtText(10, 10, "Yes", Constants.fontName, 40);
 		confirmYes.color = FlxColor.BLACK;
 		confirmSprites.add(confirmYes);
 
-		confirmNo = new CtText(10, 10, "No", Constants.fontName, 40, false);
+		confirmNo = new CtText(10, 10, "No", Constants.fontName, 40);
 		confirmNo.color = FlxColor.BLACK;
 		confirmSprites.add(confirmNo);
 
