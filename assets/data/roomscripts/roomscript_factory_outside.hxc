@@ -4,12 +4,16 @@ var sfx_checkjess:String = Constants.sfxPath + "checkjess.ogg";
 var sfx_snowstep:String = Constants.sfxPath + "snowstep.ogg";
 
 function cacheAudio():Array<String>{
-	var audio:Array<String> = [
-		sfx_phoneClose,
-        sfx_volorappear,
-        sfx_checkjess,
-        sfx_snowstep
-	];
+	var audio:Array<String> = [];
+
+    if(Save.storyFlags.get("factory_killedmanager").val_bool && !Save.storyFlags.get("factory_seenLaurinOutside").val_bool || InitState.init_forceCutscene == "laurinOutsideScene"){
+        audio = audio.concat([
+            sfx_phoneClose,
+            sfx_volorappear,
+            sfx_checkjess,
+            sfx_snowstep
+        ]);
+    }
 
 	return audio;
 }

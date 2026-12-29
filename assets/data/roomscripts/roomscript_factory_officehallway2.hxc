@@ -1,3 +1,17 @@
+var sfx_firedoorlock:String = Constants.sfxPath + "firedoorlock.ogg";
+
+function cacheAudio():Array<String>{
+	var audio:Array<String> = [];
+
+	if(!Save.storyFlags.get("factory_sawFireDoorLocked").val_bool){
+		audio = audio.concat([
+			sfx_firedoorlock
+		]);
+	}
+
+	return audio;
+}
+
 var doorTopLeft:Door;
 var bottomDoor:Door;
 
@@ -78,7 +92,7 @@ function doFireDoorLockedCutscene():Void{
 	{
         OverworldState.eventManager.startTransaction("jossle");
 
-        CtSound.play(Constants.sfxPath + "firedoorlock.ogg");
+        CtSound.play(sfx_firedoorlock);
                 
         character_player.lockAnims = true;
 

@@ -1,3 +1,13 @@
+var mus_spirittrainmuffled:String = Constants.roomMusicPath + "spirittrainmuffled.ogg";
+
+function cacheAudio():Array<String>{
+	var audio:Array<String> = [
+		mus_spirittrainmuffled
+	];
+
+	return audio;
+}
+
 var spr_bg:CtSprite;
 var spr_fg:CtSprite;
 
@@ -66,7 +76,7 @@ function create():Void{
 	add(bottom);
 
 	// music for cg
-	newMusic = CtSound.loadEmbedded(Constants.roomMusicPath + "spirittrainmuffled.ogg", true);
+	newMusic = CtSound.loadEmbedded(mus_spirittrainmuffled, true);
 	FlxG.sound.list.add(newMusic);
 
 	doScroll();

@@ -1,3 +1,30 @@
+var sfx_clap1:String = Constants.sfxPath + "clap_1.ogg";
+var sfx_clap2:String = Constants.sfxPath + "clap_1.ogg";
+var sfx_clap3:String = Constants.sfxPath + "clap_1.ogg";
+var sfx_clap4:String = Constants.sfxPath + "clap_1.ogg";
+var sfx_pop:String = Constants.sfxPath + "pop.ogg";
+
+var mus_party:String = Constants.roomMusicPath + "party.ogg";
+var mus_partyfull:String = Constants.roomMusicPath + "partyfull.ogg";
+
+function cacheAudio():Array<String>{
+	var audio:Array<String> = [];
+
+    if(!Save.storyFlags.get("factory_seenbreakroomcutscene").val_bool || InitState.init_forceCutscene == "breakroomparty"){
+        audio = audio.concat([
+            mus_party,
+			sfx_clap1,
+			sfx_clap2,
+			sfx_clap3,
+			sfx_clap4,
+			sfx_pop,
+			mus_partyfull
+        ]);
+    }
+
+	return audio;
+}
+
 var inTheCutscene:Bool = false;
 var inParty:Bool = false;
 
@@ -76,7 +103,7 @@ function update(elapsed:Float):Void{
 }
 
 function doCutscene():Void{	
-	OverworldState.setUpMusic(Constants.roomMusicPath + "party.ogg", 3);
+	OverworldState.setUpMusic(mus_party, 3);
 
 	set_inCutscene(true);
 	
@@ -158,7 +185,7 @@ function doCutscene():Void{
 				frames += 1;
 				if (frameNum == 1)
 				{
-					CtSound.play(Constants.sfxPath + "clap_" + FlxG.random.int(1, 4) + ".ogg");
+					CtSound.play([clap1, clap2, clap3, clap4][FlxG.random.int(0,3)]);
 				} 
 
 				if (frames >= maxFrames)
@@ -196,7 +223,7 @@ function doCutscene():Void{
 
 		new FlxTimer().start(.65, function(f):Void
 		{
-			CtSound.play(Constants.sfxPath + "pop.ogg");
+			CtSound.play(sfx_pop);
 
 			character_manager.animation.play("popped");
 
@@ -257,7 +284,7 @@ function doCutscene():Void{
 				}
 				else if (frameNum == 1)
 				{
-					CtSound.play(Constants.sfxPath + "clap_" + FlxG.random.int(1, 4) + ".ogg");
+					CtSound.play([clap1, clap2, clap3, clap4][FlxG.random.int(0,3)]);
 				}
 			}
 		});
@@ -409,7 +436,7 @@ function doConfetti(x:Int, y:Int):Void
 
 function startParty():Void
 {
-	OverworldState.setUpMusic(Constants.roomMusicPath + "partyfull.ogg", 0, true);
+	OverworldState.setUpMusic(mus_partyfull, 0, true);
 
 	inParty = true;
 

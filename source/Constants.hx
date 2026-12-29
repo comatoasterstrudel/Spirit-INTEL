@@ -414,11 +414,6 @@ class Constants
 		audios.push(sfx_ui_back);
 		audios.push(sfx_ui_scroll);
 
-		// dialogue. should be cached always since dialogue is pretty much everywhere
-		for(sfx in CtUtil.findFilesInPath(Constants.dialogueSoundPath, [".ogg"], true, true)){
-			audios.push(sfx);
-		}
-
 		return audios;
 	}
 }

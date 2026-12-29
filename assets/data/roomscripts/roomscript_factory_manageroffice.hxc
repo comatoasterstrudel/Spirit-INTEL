@@ -1,3 +1,45 @@
+var sfx_grabbook:String = Constants.sfxPath + "grabbook.ogg";
+var sfx_putbookback:String = Constants.sfxPath + "putbookback.ogg";
+var sfx_bookalive:String = Constants.sfxPath + "bookalive.ogg";
+var sfx_keycard:String = Constants.sfxPath + "keycard.ogg";
+var sfx_plugin:String = Constants.sfxPath + "plugin.ogg";
+var sfx_pcon:String = Constants.sfxPath + "pcon.ogg";
+var sfx_ghostclick:String = Constants.sfxPath + "ghostclick.ogg";
+
+var mus_battle_factory:String = Constants.battleDataMusicPath + "factory.ogg";
+
+function cacheAudio():Array<String>{
+	var audio:Array<String> = [];
+
+    // book cutscene audio
+	if(!Save.storyFlags.get("factory_doneBookCutscene").val_bool){
+		audio = audio.concat([
+			sfx_grabbook,
+            sfx_putbookback,
+            sfx_bookalive,
+            mus_battle_factory
+		]);
+	}
+
+    // post manager cutscene
+    if(Save.storyFlags.get("factory_doneBookCutscene").val_bool && Items.items.get("managerusb") > 0){
+        audio = audio.concat([
+			sfx_keycard
+		]);
+    }
+
+    // using pc
+    if(Save.storyFlags.get("factory_doneBookCutscene").val_bool){
+		audio = audio.concat([
+			sfx_plugin,
+            sfx_pcon,
+            sfx_ghostclick
+		]);
+	}
+
+	return audio;
+}
+
 var snowGroup:FlxSpriteGroup;
 var spr_behindTiles:FlxSpriteGroup;
 var overMap:FlxSpriteGroup;
@@ -101,7 +143,7 @@ function doBookCutscene():Void{
 	{
 		OverworldState.eventManager.startTransaction("getBook");
 
-        CtSound.play(Constants.sfxPath + "grabbook.ogg");
+        CtSound.play(sfx_grabbook);
 
         FlxTween.tween(character_robin.hitbox, {y: character_robin.hitbox.y - 12}, .3, {
             onComplete: function(F):Void
@@ -155,7 +197,7 @@ function doBookCutscene():Void{
 
         character_robin.animation.play("putaway_book");
                 
-        CtSound.play(Constants.sfxPath + "putbookback.ogg");
+        CtSound.play(sfx_putbookback);
 
         FlxTween.tween(character_robin.hitbox, {y: character_robin.hitbox.y - 12}, .6, {
             onComplete: function(F):Void
@@ -164,7 +206,7 @@ function doBookCutscene():Void{
                     FlxTween.shake(character_robin, 0.05, .2, 0x01);
                     character_robin.animation.play("glow_book");
 
-                    CtSound.play(Constants.sfxPath + "bookalive.ogg");
+                    CtSound.play(sfx_bookalive);
 
                     new FlxTimer().start(1, function(f):Void{
                         FlxTween.tween(character_robin.hitbox, {y: character_robin.hitbox.y + 12}, .2, {
@@ -182,7 +224,7 @@ function doBookCutscene():Void{
 		OverworldState.eventManager.startTransaction("walk");
 		OverworldState.eventManager.startTransaction("book");
 
-        CtSound.play(Constants.sfxPath + "bookalive.ogg").pitch = .5;
+        CtSound.play(sfx_bookalive).pitch = .5;
 
         character_robin.animation.play("walk_left");
 
@@ -314,7 +356,7 @@ function doBookAftermathCutscene():Void{
                 passkey.kill();
                 character_robin.lockAnims = false;
 
-                CtSound.play(Constants.sfxPath + "keycard.ogg");
+                CtSound.play(sfx_keycard);
 
                 addItems(["managerusb"], function():Void{
                     new FlxTimer().start(.5, function(f):Void{
@@ -378,13 +420,13 @@ function interactWithComputer():Void{
 function useComputer():Void{
     if(!Save.storyFlags.get("factory_unlockedManagerComputer").val_bool){ // unlock it
         Save.storyFlags.get("factory_unlockedManagerComputer").val_bool = true;
-        CtSound.play(Constants.sfxPath + "plugin.ogg");
+        CtSound.play(sfx_plugin);
         startDialogue(["factory/manageroffice/pc/dialogue_pc_unlock"], function():Void
         {
             useComputer();
         });
     } else { // actually use computer
-        CtSound.play(Constants.sfxPath + "pcon.ogg");
+        CtSound.play(sfx_pcon);
         set_inCutscene(true);
         addPcBg(function():Void{
             var computerDialogues:Array<String> = [];
@@ -513,7 +555,7 @@ function doFinishedPcCutscene():Void{
 
                     fullart_robin1.animation.play("rpossessed");
 
-                    CtSound.play(Constants.sfxPath + "ghostclick.ogg");
+                    CtSound.play(sfx_ghostclick);
 
                     new FlxTimer().start(.65, function(f):Void{
                         startDialogue(["factory/manageroffice/pc/dialogue_pc_content_done2"], function():Void

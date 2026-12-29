@@ -7,14 +7,18 @@ var sfx_keycard:String = Constants.sfxPath + "keycard.ogg";
 var mus_factorymonster:String = Constants.roomMusicPath + "factorymonster.ogg";
 
 function cacheAudio():Array<String>{
-	var audio:Array<String> = [
-		sfx_checkjess,
-		sfx_lobbymonsterecho,
-		sfx_lobbydoorstuck,
-		sfx_crouch,
-		sfx_keycard,
-		mus_factorymonster
-	];
+	var audio:Array<String> = [];
+
+	if(Save.storyFlags.get("factory_scarymode").val_bool && !Save.storyFlags.get("factory_seenJessCorpse").val_bool || InitState.init_forceCutscene == "jesscorpse"){
+		audio = audio.concat([
+			sfx_checkjess,
+			sfx_lobbymonsterecho,
+			sfx_lobbydoorstuck,
+			sfx_crouch,
+			sfx_keycard,
+			mus_factorymonster
+		]);
+	}
 
 	return audio;
 }

@@ -19,33 +19,39 @@ var mus_factorymonster:String = Constants.roomMusicPath + "factorymonster.ogg";
 var mus_factorydistort:String = Constants.roomMusicPath + "factorydistort.ogg";
 
 function cacheAudio():Array<String>{
-	var audio:Array<String> = [
-		sfx_gotowork,
-		sfx_machineon,
-		sfx_checkjess,
-		sfx_soapplace1,
-		sfx_soapplace2,
-		sfx_soapplace3,
-		sfx_managercrash,
-		sfx_managerambience,
-		sfx_managerstep1,
-		sfx_managerstep2,
-		sfx_managerstep3,
-		sfx_managercrawl1
-		sfx_managercrawl2
-		sfx_managercrawl3
-		sfx_managergetup
-	];
+	var audio:Array<String> = [];
 
 	// add factory distortion music but only if youre going to load this cutscene
 	if(Save.storyFlags.get("factory_sawproductioncutscene").val_bool == false || InitState.init_forceCutscene == "production"){
-		audio.push(mus_factorydistort);
+		audio = audio.concat([
+			sfx_gotowork,
+			sfx_machineon,
+			sfx_checkjess,
+			sfx_soapplace1,
+			sfx_soapplace2,
+			sfx_soapplace3,
+			mus_factorydistort
+		]);
 	}
 
 	// add music for the chase scene
 	if (Save.storyFlags.get("factory_sawproductioncutscene").val_bool && Save.storyFlags.get("factory_startedmonstercutscene").val_bool && !Save.storyFlags.get("factory_monsterscene1").val_bool){
 		audio.push(mus_chase);
 		audio.push(mus_factorymonster);
+
+		audio = audio.concat([
+			mus_chase,
+			mus_factorymonster,
+			sfx_managercrash,
+			sfx_managerambience,
+			sfx_managerstep1,
+			sfx_managerstep2,
+			sfx_managerstep3,
+			sfx_managercrawl1
+			sfx_managercrawl2
+			sfx_managercrawl3
+			sfx_managergetup
+		]);
 	}
 
 

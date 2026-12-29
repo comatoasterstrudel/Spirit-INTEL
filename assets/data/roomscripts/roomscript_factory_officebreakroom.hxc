@@ -1,9 +1,40 @@
+var sfx_crunch:String = Constants.sfxPath + "crunch.ogg";
+var sfx_noodle:String = Constants.sfxPath + "noodle.ogg";
+var sfx_fridgeclose:String = Constants.sfxPath + "fridgeclose.ogg";
+var sfx_managerslide:String = Constants.sfxPath + "managerslide.ogg";
+
+var mus_battle_factory:String = Constants.battleDataMusicPath + "factory.ogg";
+
+function cacheAudio():Array<String>{
+	var audio:Array<String> = [
+        sfx_fridgeclose, // im
+        sfx_managerslide // lazy
+    ];
+
+    // havent got noodles yet
+    if(!Save.storyFlags.get("factory_gotNoodles").val_bool){
+        audio = audio.concat([
+			mus_battle_factory,
+            sfx_noodle
+		]);
+    }
+
+    // kitchenette audio
+	if(!Save.storyFlags.get("factory_seenObrKitchenette").val_bool){
+		audio = audio.concat([
+			sfx_crunch,
+		]);
+	}
+
+	return audio;
+}
+
 var snowGroup:FlxSpriteGroup;
 var spr_behindTiles:FlxSpriteGroup;
 var overMap:FlxSpriteGroup;
 
 var character_robin:Player;
-var sparkle:Prop;
+var sparkle:Prop; 
 var hat:Prop;
 
 var openFridge:Prop;
@@ -125,7 +156,7 @@ function kitchenette():Void{
             set_inCutscene(true);
 
             FlxTween.shake(character_robin, 0.05, .2, 0x01);
-            CtSound.play(Constants.sfxPath + "crunch.ogg");
+            CtSound.play(sfx_crunch);
 
             new FlxTimer().start(1.5, function(f):Void{
                 startDialogue(["factory/officebreakroom/dialogue_obr_kitchenette1cont"], function():Void{
@@ -181,7 +212,7 @@ function doNoodleCutscene():Void{
             });
         });
 
-        CtSound.play(Constants.sfxPath + "noodle.ogg").pitch = .6;
+        CtSound.play(sfx_noodle).pitch = .6;
 
         noodles.revive();
         noodles.animation.play("Noodles_Emerge", true);
@@ -228,7 +259,7 @@ function doNoodleAftermathCutscene():Void{
 
         openFridge.kill();
         openFridgeLight.kill();
-        CtSound.play(Constants.sfxPath + "fridgeclose.ogg");
+        CtSound.play(sfx_fridgeclose);
         character_robin.facing = LEFT;
 
         new FlxTimer().start(2, function(f):Void{
@@ -251,7 +282,7 @@ function doNoodleAftermathCutscene():Void{
 	{
         OverworldState.eventManager.startTransaction("talk");
 
-        CtSound.play(Constants.sfxPath + "managerslide.ogg").pitch = 1.5;
+        CtSound.play(sfx_managerslide).pitch = 1.5;
 
         prevolume = FlxG.sound.music.volume;
 

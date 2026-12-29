@@ -1,3 +1,43 @@
+var sfx_securitycamera:String = Constants.sfxPath + "securitycamera.ogg";
+var sfx_radioon:String = Constants.sfxPath + "radioon.ogg";
+var sfx_radiolaugh:String = Constants.sfxPath + "radiolaugh.ogg";
+var sfx_radiocutlaugh:String = Constants.sfxPath + "radiolaughcut.ogg";
+var sfx_putbookback:String = Constants.sfxPath + "putbookback.ogg";
+var sfx_camfallover:String = Constants.sfxPath + "camfallover.ogg";
+var sfx_ghostwhisper:String = Constants.sfxPath + "ghostwhisper.ogg";
+var sfx_managerstep1:String = Constants.sfxPath + "managerstep1.ogg";
+var sfx_managerstep2:String = Constants.sfxPath + "managerstep2.ogg";
+var sfx_managerstep3:String = Constants.sfxPath + "managerstep3.ogg";
+var sfx_managerambience:String = Constants.sfxPath + "managerambience.ogg";
+
+var mus_battle_factory:String = Constants.battleDataMusicPath + "factory.ogg";
+
+function cacheAudio():Array<String>{
+    // all of the security camera stuff needs to be cached lol
+	var audio:Array<String> = [
+        sfx_securitycamera,
+        sfx_putbookback,
+        sfx_camfallover,
+        sfx_ghostwhisper,
+        sfx_managerstep1,
+        sfx_managerstep2,
+        sfx_managerstep3,
+        sfx_managerambience
+    ];
+
+    // radio scene
+    if(!Save.storyFlags.get("factory_seenSecurityPcScene").val_bool){
+        audio = audio.concat([
+			mus_battle_factory,
+            sfx_radioon,
+            sfx_radiolaugh,
+            sfx_radiocutlaugh
+		]);
+    }
+
+	return audio;
+}
+
 var snowGroup:FlxSpriteGroup;
 var spr_behindTiles:FlxSpriteGroup;
 var overMap:FlxSpriteGroup;
@@ -18,7 +58,7 @@ var staticFrame:Int = 0;
 
 var desk:Prop;
 var monsterradio:Prop;
-var radio2:Prop;
+var radio2:Prop; 
 var hat:Prop;
 
 var lightingCover:LightingSprite;
@@ -49,7 +89,7 @@ function create():Void{
 
     lightingCover = get_lightingCover();
 
-    camSound = CtSound.loadEmbedded(Constants.sfxPath + "securitycamera.ogg", true);
+    camSound = CtSound.loadEmbedded(sfx_securitycamera, true);
     FlxG.sound.list.add(camSound);
     cameraVolume = camSound.volume;
     camSound.volume = 0;
@@ -206,14 +246,14 @@ function pcreal():Void{
             monsterradio.kill();
             radio2.revive();
 
-            CtSound.play(Constants.sfxPath + "radioon.ogg");
+            CtSound.play(sfx_radioon);
 
             FlxTween.shake(character_robin, 0.05, .2, 0x01);
 
             new FlxTimer().start(1, function(f):Void{
                 radio2.animation.play("radio_smile");
                 lightingCover.getPropByTag("radio2").animation.play("radio_smile");
-                CtSound.play(Constants.sfxPath + "radiolaugh.ogg", 0.5).pitch = .7;
+                CtSound.play(sfx_radiolaugh, 0.5).pitch = .7;
 
                 new FlxTimer().start(2, function(f):Void{
                     OverworldState.eventManager.finishTransaction("radio");
@@ -231,7 +271,7 @@ function pcreal():Void{
                 radio2.animation.play("radio_jump");
                 lightingCover.getPropByTag("radio2").animation.play("radio_jump");
 
-                CtSound.play(Constants.sfxPath + "radiolaughcut.ogg");
+                CtSound.play(sfx_radiocutlaugh);
 
                 new FlxTimer().start(2, function(f):Void{
                     radio2.animation.stop();
@@ -263,7 +303,7 @@ function postBattleCutscene():Void{
 
         new FlxTimer().start(.5, function(f):Void{
             monsterradio.kill();
-            CtSound.play(Constants.sfxPath + "putbookback.ogg");
+            CtSound.play(sfx_putbookback);
 
             new FlxTimer().start(1, function(f):Void{
                 OverworldState.eventManager.finishTransaction("pause");
@@ -316,14 +356,14 @@ function doCameraCutscene(seen:Bool, onComplete:Void->Void):Void{
                 FlxTween.shake(fullart_manager, 0.024, .2, 0x01);
                 fullart_phone.revive();
 
-                CtSound.play(Constants.sfxPath + "camfallover.ogg");
+                CtSound.play(sfx_camfallover);
 
                 FlxTween.tween(camSound, {pitch: .4}, 4);
 
                 new FlxTimer().start(2.5, function(f):Void{
                     fullart_ghosts.revive();
                     fullart_ghosts.animation.play("idle", true);
-                    CtSound.play(Constants.sfxPath + "ghostwhisper.ogg");
+                    CtSound.play(sfx_ghostwhisper);
 
                     fullart_ghosts.animation.onFinish.add(function(f):Void{
                         fullart_ghosts.kill();
@@ -331,18 +371,18 @@ function doCameraCutscene(seen:Bool, onComplete:Void->Void):Void{
                         new FlxTimer().start(1, function(f):Void{
                             fullart_manager.animation.play("3");
                             FlxTween.shake(fullart_manager, 0.024, .2, 0x01);
-                            CtSound.play(Constants.sfxPath + "managerstep" + FlxG.random.int(1,3) + ".ogg", 0.4);
-                            CtSound.play(Constants.sfxPath + "managerambience.ogg");
+							CtSound.play([sfx_managerstep1, sfx_managerstep2, sfx_managerstep3][FlxG.random.int(0,2)], 0.4);
+                            CtSound.play(sfx_managerambience);
 
                             new FlxTimer().start(1.2, function(f):Void{
                                 fullart_manager.animation.play("4");
                                 FlxTween.shake(fullart_manager, 0.024, .2, 0x01);
-                                CtSound.play(Constants.sfxPath + "managerstep" + FlxG.random.int(1,3) + ".ogg", 0.4);
+							    CtSound.play([sfx_managerstep1, sfx_managerstep2, sfx_managerstep3][FlxG.random.int(0,2)], 0.4);
 
                                 new FlxTimer().start(1.2, function(f):Void{
                                     fullart_manager.animation.play("5");
                                     FlxTween.shake(fullart_manager, 0.024, .2, 0x01);
-                                    CtSound.play(Constants.sfxPath + "managerstep" + FlxG.random.int(1,3) + ".ogg", 0.4);
+							        CtSound.play([sfx_managerstep1, sfx_managerstep2, sfx_managerstep3][FlxG.random.int(0,2)], 0.4);
 
                                     new FlxTimer().start(1.7, function(f):Void{
                                         startDialogue(["factory/officesecurity/cameras/dialogue_cam_2part2" + (seen ? "seen" : "")], function():Void{
