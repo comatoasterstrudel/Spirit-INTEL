@@ -2,6 +2,7 @@
     "gridSizeX": 3,
     "gridSizeY": 3,
     "background": "factory",
+    "music": "factory",
     "allyUnits": [
         {
             "id": "chair",

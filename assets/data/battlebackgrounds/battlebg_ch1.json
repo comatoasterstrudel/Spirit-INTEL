@@ -1,0 +1,16 @@
+{
+    "name": "ch1",
+    "sprites": [
+        {
+            "tag": "back",
+            "type": "color",
+            "x": -300,
+            "y": -300,
+            "scrollX": 0,
+            "scrollY": 0,
+            "color": [18, 64, 99, 200],
+            "colorWidth": 2000,
+            "colorHeight": 2000
+        }
+    ]
+}
