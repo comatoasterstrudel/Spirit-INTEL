@@ -42,13 +42,13 @@ class SkillIcon extends FlxSpriteGroup
     public function new():Void{
         super();
         
-		bgSprite = new CtSprite(0, 575, false).createFromImage(Constants.skillBackgroundGraphicPath);
+		bgSprite = new CtSprite(0, 575).createFromImage(Constants.skillBackgroundGraphicPath);
 		add(bgSprite);
 
-		skillSprite = new CtSprite(0, 575, false).createColorBlock(40, 40, FlxColor.BLUE);
+		skillSprite = new CtSprite(0, 575).createColorBlock(40, 40, FlxColor.BLUE);
         add(skillSprite);
         
-		outlineSprite = new CtSprite(0, 575, false).createFromImage(Constants.skillOutlineGraphicPath);
+		outlineSprite = new CtSprite(0, 575).createFromImage(Constants.skillOutlineGraphicPath);
         add(outlineSprite);        
 		visible = false;
 

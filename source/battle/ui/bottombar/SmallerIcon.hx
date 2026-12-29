@@ -23,7 +23,7 @@ class SmallerIcon extends FlxSpriteGroup
 
         super();
 
-        bgSprite = new CtSprite(x, y, false).createFromImage(Constants.smallBoxBgGraphicPath);
+        bgSprite = new CtSprite(x, y).createFromImage(Constants.smallBoxBgGraphicPath);
 		add(bgSprite);
 
         var iconGraphic:String;
@@ -35,10 +35,10 @@ class SmallerIcon extends FlxSpriteGroup
                 iconGraphic = "item";
         }
 
-		realSprite = new CtSprite(x, y, false).createFromImage(Constants.smallBoxImgGraphicPath + iconGraphic + ".png");
+		realSprite = new CtSprite(x, y).createFromImage(Constants.smallBoxImgGraphicPath + iconGraphic + ".png");
         add(realSprite);
         
-		outlineSprite = new CtSprite(x, y, false).createFromImage(Constants.smallBoxOutlineGraphicPath);
+		outlineSprite = new CtSprite(x, y).createFromImage(Constants.smallBoxOutlineGraphicPath);
         add(outlineSprite); 
 
         updateBox();
